@@ -1,6 +1,6 @@
 {
   "dataset_name": "ExactWatt US Home Backup & LiFePO4 Power Station Benchmarks",
-  "version": "2026-12-04",
+  "version": "2026-12-05",
   "canonical_url": "https://exactwatt.com/methodology/",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "formulas": {
@@ -105,6 +105,21 @@
       "name": "Heated Electric Blanket",
       "running_watts_avg": 100,
       "startup_surge_watts": 100
+    },
+    {
+      "name": "Pellet Stove (auger & blowers, steady burn)",
+      "running_watts_avg": 150,
+      "typical_range_watts": "100-200",
+      "igniter_peak_watts": 460,
+      "min_recommended_inverter_watts": 600,
+      "notes": "Requires pure sine wave AC and 10-20 ms UPS pass-through so exhaust blowers never stall; manual gel/torch ignition skips the 460W startup spike"
+    },
+    {
+      "name": "Home Office UPS Setup (laptop + 27-inch monitor + Wi-Fi router/ONT)",
+      "running_watts_avg": 120,
+      "eight_hour_raw_wh": 960,
+      "startup_surge_watts": 180,
+      "notes": "Laptops ride through 20-30 ms EPS transfer on internal battery; ATX 3.1 desktop PSUs require <=10 ms UPS switchover to avoid reboots"
     }
   ],
   "verified_stations": [
