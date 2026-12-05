@@ -26,7 +26,7 @@ Methodology & benchmark matrix: [ExactWatt Sizing Methodology](https://exactwatt
 
 ## Model Comparisons (Canonical URLs)
 
-- [EcoFlow RIVER 2 Pro vs BLUETTI AC180](https://exactwatt.com/ecoflow-river-2-pro-vs-bluetti-ac180/): Compares 768 Wh / 800 W (17.2 lb portable CPAP & camping unit) against 1,152 Wh / 1,800 W (fridge & sump pump workhorse).
+- [EcoFlow RIVER 2 Pro vs BLUETTI AC180](https://exactwatt.com/ecoflow-river-2-pro-vs-bluetti-ac180/): Compares 768 Wh / 800 W (17.2 lb portable CPAP & camping unit) against 1,152 Wh / 1,800 W (fridge & sump pump station).
 - [EcoFlow DELTA 3 Classic vs BLUETTI AC180](https://exactwatt.com/ecoflow-delta-3-classic-vs-bluetti-ac180/): Compares 1,024 Wh / 1,800 W (26.6 lbs, <10 ms UPS, 3,600 W surge) against 1,152 Wh / 1,800 W (35.2 lbs, 3,500+ cycles).
 - [EcoFlow vs BLUETTI Full 3-Tier Guide](https://exactwatt.com/ecoflow-vs-bluetti/): Compares EcoFlow (RIVER 2 Pro, DELTA 3 Classic, DELTA 2 Max expandable to 6,144 Wh with dual 500 W / 15A MPPT) against BLUETTI (9.5 lb Elite 30 V2, AC180, Elite 200 V2 with 2,600 W AC and 6,000+ cycles).
 - [EcoFlow DELTA 3 vs Jackery Explorer 1000 v2](https://exactwatt.com/ecoflow-delta-3-vs-jackery-1000-v2/): Compares 1,024 Wh / 1,800 W / 500 W XT60i solar (26.6 lbs, <10 ms UPS) against 1,070 Wh / 1,500 W / 400 W dual-DC8020 solar (23.8 lbs, 4,000 cycles).
