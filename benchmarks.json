@@ -1,0 +1,334 @@
+{
+  "dataset_name": "ExactWatt US Home Backup & LiFePO4 Power Station Benchmarks",
+  "version": "2026-12-04",
+  "canonical_url": "https://exactwatt.com/methodology/",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "formulas": {
+    "battery_capacity_formula": "Required_Battery_Wh = (Daily_Appliance_Wh * Backup_Days) / Efficiency_Factor",
+    "efficiency_room_temp": 0.85,
+    "efficiency_cold_below_40f": 0.80,
+    "inverter_headroom_multiplier": 1.2,
+    "solar_derate_factor": 0.75,
+    "ac_inverter_idle_draw_watts": {
+      "min": 15,
+      "max": 30,
+      "note": "Typical 120V pure sine wave inverter tare draw when AC outlets remain enabled overnight"
+    },
+    "lifepo4_charge_cutoff_fahrenheit": 32,
+    "us_peak_sun_hours": {
+      "southwest_ca_tx": 5.5,
+      "us_average": 4.5,
+      "northeast_pnw": 3.5,
+      "stormy_overcast": 2.5
+    }
+  },
+  "us_appliances": [
+    {
+      "name": "Full-Size US Kitchen Fridge (older / garage, duty-cycle avg)",
+      "running_watts_avg": 150,
+      "daily_wh_raw": 3600,
+      "startup_surge_watts": "900-1400",
+      "min_recommended_inverter_watts": 1500
+    },
+    {
+      "name": "Full-Size US Kitchen Fridge (newer Energy Star, duty-cycle avg)",
+      "running_watts_avg": 95,
+      "daily_wh_raw": 2280,
+      "startup_surge_watts": "900-1200",
+      "min_recommended_inverter_watts": 1500
+    },
+    {
+      "name": "7 cu ft Chest Freezer",
+      "running_watts_avg": 45,
+      "daily_wh_raw": 1080,
+      "startup_surge_watts": "700-1000",
+      "min_recommended_inverter_watts": 1500
+    },
+    {
+      "name": "Upright Garage Freezer (frost-free, summer garage avg)",
+      "running_watts_avg": 85,
+      "daily_wh_raw": 2040,
+      "startup_surge_watts": "900-1400",
+      "defrost_heater_watts": "300-600",
+      "min_recommended_inverter_watts": 1500,
+      "notes": "ENERGY STAR room-temp upright freezers average ~395 kWh/yr (~45W); hot garages and periodic 300-600W auto-defrost cycles raise daily demand to ~2,040 Wh/day"
+    },
+    {
+      "name": "Gas Furnace Blower & Igniter (US forced air)",
+      "running_watts_avg": 650,
+      "typical_range_watts": "400-800",
+      "startup_surge_watts": "1200-1800",
+      "notes": "Requires bonded neutral-ground transfer switch or bonding plug for flame rectification sensors"
+    },
+    {
+      "name": "CPAP Machine (heated humidifier + heated tube on)",
+      "running_watts_avg": 55,
+      "eight_hour_raw_wh": 440,
+      "startup_surge_watts": 80
+    },
+    {
+      "name": "CPAP Machine (dry mode, heat off via 12V/24V DC)",
+      "running_watts_avg": 30,
+      "eight_hour_raw_wh": 240,
+      "notes": "DC conversion avoids ~15% AC inverter conversion and standby idle drain"
+    },
+    {
+      "name": "Sump Pump (1/3 HP submersible)",
+      "running_watts_avg": 800,
+      "startup_surge_watts": "1500-2000",
+      "min_recommended_inverter_watts": 1800
+    },
+    {
+      "name": "Sump Pump (1/2 HP submersible)",
+      "running_watts_avg": 1050,
+      "startup_surge_watts": "2000-2500",
+      "min_recommended_inverter_watts": 2400
+    },
+    {
+      "name": "Starlink Standard (Gen 3)",
+      "running_watts_avg": 50,
+      "snow_melt_watts": "100-150",
+      "ten_hour_raw_wh": 500
+    },
+    {
+      "name": "Starlink Mini (USB-C PD / DC)",
+      "running_watts_avg": 28,
+      "typical_range_watts": "22-30",
+      "ten_hour_raw_wh": 280
+    },
+    {
+      "name": "Portable / Window AC (8,000 BTU)",
+      "running_watts_avg": 800,
+      "startup_surge_watts": "1400-2000"
+    },
+    {
+      "name": "Heated Electric Blanket",
+      "running_watts_avg": 100,
+      "startup_surge_watts": 100
+    }
+  ],
+  "verified_stations": [
+    {
+      "model": "EcoFlow TRAIL 200 DC",
+      "url": "https://exactwatt.com/starlink-solar-sizing/",
+      "capacity_wh": 192,
+      "continuous_dc_watts": 220,
+      "ac_inverter_watts": 0,
+      "architecture": "Pure DC (no AC inverter idle draw)",
+      "motor_surge_safe_1500w_floor": false
+    },
+    {
+      "model": "BLUETTI Elite 30 V2",
+      "url": "https://exactwatt.com/ecoflow-vs-bluetti/",
+      "capacity_wh": 288,
+      "usable_wh_85pct": 245,
+      "usable_wh_cold_80pct": 230,
+      "continuous_ac_watts": 600,
+      "surge_watts": 1500,
+      "max_solar_watts": 200,
+      "solar_port_notes": "12V-28V DC/MPPT input (45-min 0-80% ~380W AC charge)",
+      "ups_ms": 10,
+      "cycles_rating": "3000+ (>=80%)",
+      "weight_lbs": 9.5,
+      "continuous_runtime_hours_85pct": {
+        "fridge_150w": 0,
+        "furnace_650w": 0,
+        "heated_cpap_55w": 4.5,
+        "sump_pump_800w": 0
+      },
+      "motor_surge_safe_1500w_floor": false
+    },
+    {
+      "model": "Jackery Explorer 600 Plus",
+      "url": "https://exactwatt.com/jackery-vs-ecoflow/",
+      "capacity_wh": 632,
+      "usable_wh_85pct": 537,
+      "usable_wh_cold_80pct": 506,
+      "continuous_ac_watts": 800,
+      "surge_watts": 1600,
+      "max_solar_watts": 200,
+      "solar_port_notes": "8mm DC8020 input (200W max)",
+      "ups_ms": 20,
+      "cycles_rating": "4000 (>=70%)",
+      "weight_lbs": 16.1,
+      "continuous_runtime_hours_85pct": {
+        "fridge_150w": 3.6,
+        "furnace_650w": 0.8,
+        "heated_cpap_55w": 9.8,
+        "sump_pump_800w": 0.7
+      },
+      "motor_surge_safe_1500w_floor": false
+    },
+    {
+      "model": "EcoFlow RIVER 2 Pro",
+      "url": "https://exactwatt.com/ecoflow-river-2-pro-vs-bluetti-ac180/",
+      "capacity_wh": 768,
+      "usable_wh_85pct": 653,
+      "usable_wh_cold_80pct": 614,
+      "continuous_ac_watts": 800,
+      "surge_watts": 1600,
+      "max_solar_watts": 220,
+      "solar_port_notes": "Universal XT60i input (220W max)",
+      "ups_ms": 30,
+      "cycles_rating": "3000+ (>=80%)",
+      "weight_lbs": 17.2,
+      "continuous_runtime_hours_85pct": {
+        "fridge_150w": 4.4,
+        "furnace_650w": 1.0,
+        "heated_cpap_55w": 11.9,
+        "sump_pump_800w": 0.8
+      },
+      "motor_surge_safe_1500w_floor": false
+    },
+    {
+      "model": "EcoFlow DELTA 3 Classic",
+      "url": "https://exactwatt.com/ecoflow-delta-3-classic-vs-bluetti-ac180/",
+      "capacity_wh": 1024,
+      "usable_wh_85pct": 870,
+      "usable_wh_cold_80pct": 819,
+      "continuous_ac_watts": 1800,
+      "surge_watts": 3600,
+      "max_solar_watts": 500,
+      "solar_port_notes": "XT60i 11V-60V, 15A max (1,400W 45-min 0-80% AC charge)",
+      "ups_ms": 10,
+      "cycles_rating": "3000+ (>=80%)",
+      "weight_lbs": 26.6,
+      "continuous_runtime_hours_85pct": {
+        "fridge_150w": 5.8,
+        "furnace_650w": 1.3,
+        "heated_cpap_55w": 15.8,
+        "sump_pump_800w": 1.1
+      },
+      "motor_surge_safe_1500w_floor": true
+    },
+    {
+      "model": "Jackery Explorer 1000 v2",
+      "url": "https://exactwatt.com/ecoflow-delta-3-vs-jackery-1000-v2/",
+      "capacity_wh": 1070,
+      "usable_wh_85pct": 910,
+      "usable_wh_cold_80pct": 856,
+      "continuous_ac_watts": 1500,
+      "surge_watts": 3000,
+      "max_solar_watts": 400,
+      "solar_port_notes": "Dual DC8020 ports (200W max per port, 16V-60V)",
+      "ups_ms": 20,
+      "cycles_rating": "4000 (>=70%)",
+      "weight_lbs": 23.8,
+      "continuous_runtime_hours_85pct": {
+        "fridge_150w": 6.1,
+        "furnace_650w": 1.4,
+        "heated_cpap_55w": 16.5,
+        "sump_pump_800w": 1.1
+      },
+      "motor_surge_safe_1500w_floor": true
+    },
+    {
+      "model": "BLUETTI AC180",
+      "url": "https://exactwatt.com/ecoflow-river-2-pro-vs-bluetti-ac180/",
+      "capacity_wh": 1152,
+      "usable_wh_85pct": 979,
+      "usable_wh_cold_80pct": 922,
+      "continuous_ac_watts": 1800,
+      "surge_watts": 2700,
+      "max_solar_watts": 500,
+      "solar_port_notes": "DC7909 12V-60V, 10A max (1,440W 45-min 0-80% AC charge)",
+      "ups_ms": 20,
+      "cycles_rating": "3500+ (>=80%)",
+      "weight_lbs": 35.2,
+      "continuous_runtime_hours_85pct": {
+        "fridge_150w": 6.5,
+        "furnace_650w": 1.5,
+        "heated_cpap_55w": 17.8,
+        "sump_pump_800w": 1.2
+      },
+      "motor_surge_safe_1500w_floor": true
+    },
+    {
+      "model": "Anker SOLIX C2000 Gen 2",
+      "url": "https://exactwatt.com/anker-solix-c2000-gen-2-vs-bluetti-ac180/",
+      "capacity_wh": 2048,
+      "usable_wh_85pct": 1741,
+      "usable_wh_cold_80pct": 1638,
+      "continuous_ac_watts": 2400,
+      "surge_watts": 4000,
+      "max_solar_watts": 800,
+      "solar_port_notes": "XT60i 11V-60V, 17A max (800W solar) + 30A TT-30R RV port",
+      "ups_ms": 10,
+      "cycles_rating": "3000+",
+      "expandable_max_wh": 4096,
+      "rv_port": "30A TT-30R",
+      "weight_lbs": 41.7,
+      "continuous_runtime_hours_85pct": {
+        "fridge_150w": 11.6,
+        "furnace_650w": 2.7,
+        "heated_cpap_55w": 31.7,
+        "sump_pump_800w": 2.2
+      },
+      "motor_surge_safe_1500w_floor": true
+    },
+    {
+      "model": "Jackery Explorer 2000 v2",
+      "url": "https://exactwatt.com/jackery-vs-ecoflow/",
+      "capacity_wh": 2042,
+      "usable_wh_85pct": 1736,
+      "usable_wh_cold_80pct": 1634,
+      "continuous_ac_watts": 2200,
+      "surge_watts": 4400,
+      "max_solar_watts": 400,
+      "solar_port_notes": "Dual DC8020 ports (200W max per port, non-expandable)",
+      "ups_ms": 20,
+      "cycles_rating": "4000 (>=70%)",
+      "weight_lbs": 39.5,
+      "continuous_runtime_hours_85pct": {
+        "fridge_150w": 11.6,
+        "furnace_650w": 2.7,
+        "heated_cpap_55w": 31.6,
+        "sump_pump_800w": 2.2
+      },
+      "motor_surge_safe_1500w_floor": true
+    },
+    {
+      "model": "EcoFlow DELTA 2 Max",
+      "url": "https://exactwatt.com/ecoflow-vs-bluetti/",
+      "capacity_wh": 2048,
+      "usable_wh_85pct": 1741,
+      "usable_wh_cold_80pct": 1638,
+      "continuous_ac_watts": 2400,
+      "surge_watts": 4800,
+      "max_solar_watts": 1000,
+      "solar_port_notes": "Dual independent 500W XT60i MPPT inputs (11V-60V, 15A each)",
+      "expandable_max_wh": 6144,
+      "ups_ms": 30,
+      "cycles_rating": "3000+ (>=80%)",
+      "weight_lbs": 50.7,
+      "continuous_runtime_hours_85pct": {
+        "fridge_150w": 11.6,
+        "furnace_650w": 2.7,
+        "heated_cpap_55w": 31.7,
+        "sump_pump_800w": 2.2
+      },
+      "motor_surge_safe_1500w_floor": true
+    },
+    {
+      "model": "BLUETTI Elite 200 V2",
+      "url": "https://exactwatt.com/anker-solix-c2000-gen-2-vs-bluetti-elite-200-v2/",
+      "capacity_wh": 2074,
+      "usable_wh_85pct": 1763,
+      "usable_wh_cold_80pct": 1659,
+      "continuous_ac_watts": 2600,
+      "surge_watts": 3900,
+      "max_solar_watts": 1000,
+      "solar_port_notes": "Single 12V-60V, 20A XT60 solar channel",
+      "ups_ms": 15,
+      "cycles_rating": "6000+ (>=80%)",
+      "weight_lbs": 53.4,
+      "continuous_runtime_hours_85pct": {
+        "fridge_150w": 11.8,
+        "furnace_650w": 2.7,
+        "heated_cpap_55w": 32.1,
+        "sump_pump_800w": 2.2
+      },
+      "motor_surge_safe_1500w_floor": true
+    }
+  ]
+}
