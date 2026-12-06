@@ -1,6 +1,6 @@
 {
   "dataset_name": "ExactWatt US Home Backup & LiFePO4 Power Station Benchmarks",
-  "version": "2026-12-05",
+  "version": "2026-12-06",
   "canonical_url": "https://exactwatt.com/methodology/",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "formulas": {
@@ -120,6 +120,30 @@
       "eight_hour_raw_wh": 960,
       "startup_surge_watts": 180,
       "notes": "Laptops ride through 20-30 ms EPS transfer on internal battery; ATX 3.1 desktop PSUs require <=10 ms UPS switchover to avoid reboots"
+    },
+    {
+      "name": "Home Oxygen Concentrator (5L stationary, e.g. Philips EverFlo / DeVilbiss 525DS)",
+      "running_watts_avg": 350,
+      "typical_range_watts": "275-350",
+      "eight_hour_raw_wh": 2800,
+      "min_recommended_inverter_watts": 600,
+      "notes": "Continuous medical compressor load requiring pure sine wave AC; variable-flow home models like Inogen At Home draw ~100-110W at setting 2 and 275W max at setting 5. Always keep backup oxygen cylinders during outages"
+    },
+    {
+      "name": "Submersible Well Pump (1/2 HP to 1 HP)",
+      "running_watts_avg": 1000,
+      "typical_range_watts": "1000-1500",
+      "startup_surge_watts": 4500,
+      "min_recommended_inverter_watts": 2400,
+      "notes": "Many deep US well pumps are hardwired 240V (not 120V) and spike 3,000-6,000W on startup; single-unit 240V split-phase stations (BLUETTI Apex 300, Jackery Explorer 5000 Plus) or paired dual-120V units via a bonded transfer switch are required for 240V pumps"
+    },
+    {
+      "name": "Aquarium Setup (150W Heater ~50% duty + Filter + Air Pump)",
+      "running_watts_avg": 120,
+      "typical_range_watts": "45-120",
+      "twenty_four_hour_raw_wh": 2880,
+      "startup_surge_watts": 150,
+      "notes": "Heater duty cycle drives ~62% of drain (~2,880 Wh/day total vs ~1,080 Wh/day pumps-only at 45 W). Disable AC Eco/Auto-Off mode so inverters do not shut down under low pump loads"
     }
   ],
   "verified_stations": [
@@ -342,6 +366,174 @@
         "furnace_650w": 2.7,
         "heated_cpap_55w": 32.1,
         "sump_pump_800w": 2.2
+      },
+      "motor_surge_safe_1500w_floor": true
+    },
+    {
+      "model": "BLUETTI Elite 100 V2",
+      "url": "https://exactwatt.com/bluetti-elite-100-v2-vs-ecoflow-delta-3/",
+      "capacity_wh": 1024,
+      "usable_wh_85pct": 870,
+      "usable_wh_cold_80pct": 819,
+      "continuous_ac_watts": 1800,
+      "surge_watts": 3600,
+      "max_solar_watts": 1000,
+      "solar_port_notes": "12V-60V, 20A max (full 1,000W solar charge in ~70 min)",
+      "ups_ms": 10,
+      "cycles_rating": "4000+ (>=80%)",
+      "weight_lbs": 25.3,
+      "continuous_runtime_hours_85pct": {
+        "fridge_150w": 5.8,
+        "furnace_650w": 1.3,
+        "heated_cpap_55w": 15.8,
+        "sump_pump_800w": 1.1
+      },
+      "motor_surge_safe_1500w_floor": true
+    },
+    {
+      "model": "BLUETTI Elite 300",
+      "url": "https://exactwatt.com/bluetti-elite-300-vs-jackery-homepower-3000/",
+      "capacity_wh": 3014,
+      "usable_wh_85pct": 2562,
+      "usable_wh_cold_80pct": 2412,
+      "continuous_ac_watts": 2400,
+      "surge_watts": 4800,
+      "max_solar_watts": 1200,
+      "solar_port_notes": "12V-60V, 22A max (1,200W MPPT solar input)",
+      "ups_ms": 10,
+      "cycles_rating": "6000+ (>=80%)",
+      "weight_lbs": 58.0,
+      "continuous_runtime_hours_85pct": {
+        "fridge_150w": 17.1,
+        "furnace_650w": 3.9,
+        "heated_cpap_55w": 46.6,
+        "sump_pump_800w": 3.2
+      },
+      "motor_surge_safe_1500w_floor": true
+    },
+    {
+      "model": "Jackery HomePower 3000",
+      "url": "https://exactwatt.com/bluetti-elite-300-vs-jackery-homepower-3000/",
+      "capacity_wh": 3072,
+      "usable_wh_85pct": 2611,
+      "usable_wh_cold_80pct": 2458,
+      "continuous_ac_watts": 3600,
+      "surge_watts": 7200,
+      "max_solar_watts": 1000,
+      "solar_port_notes": "Dual DC8020 ports (16V-60V, up to 500W per port / 24A combined)",
+      "ups_ms": 20,
+      "cycles_rating": "4000+ (>=70%)",
+      "weight_lbs": 59.5,
+      "continuous_runtime_hours_85pct": {
+        "fridge_150w": 17.4,
+        "furnace_650w": 4.0,
+        "heated_cpap_55w": 47.5,
+        "sump_pump_800w": 3.3
+      },
+      "motor_surge_safe_1500w_floor": true
+    },
+    {
+      "model": "Anker SOLIX C1000 Gen 2",
+      "url": "https://exactwatt.com/anker-solix-c1000-gen-2-vs-bluetti-elite-100-v2/",
+      "capacity_wh": 1024,
+      "usable_wh_85pct": 870,
+      "usable_wh_cold_80pct": 819,
+      "continuous_ac_watts": 2000,
+      "surge_watts": 3000,
+      "max_solar_watts": 600,
+      "solar_port_notes": "600W max solar (up to 60V); 1,600W HyperFlash AC recharge (~49 min 0-100%); standalone non-expandable",
+      "ups_ms": 10,
+      "cycles_rating": "4000+ (>=80%)",
+      "weight_lbs": 24.9,
+      "continuous_runtime_hours_85pct": {
+        "fridge_150w": 5.8,
+        "furnace_650w": 1.3,
+        "heated_cpap_55w": 15.8,
+        "sump_pump_800w": 1.1
+      },
+      "motor_surge_safe_1500w_floor": true
+    },
+    {
+      "model": "EcoFlow DELTA 3 Max",
+      "url": "https://exactwatt.com/ecoflow-delta-3-max-vs-anker-solix-c2000-gen-2/",
+      "capacity_wh": 2048,
+      "usable_wh_85pct": 1741,
+      "usable_wh_cold_80pct": 1638,
+      "continuous_ac_watts": 2400,
+      "surge_watts": 4800,
+      "max_solar_watts": 500,
+      "solar_port_notes": "500W max solar; fixed standalone 2,048 Wh unit (DELTA 3 Max Plus required for expansion)",
+      "ups_ms": 10,
+      "cycles_rating": "3000+ (>=80%)",
+      "weight_lbs": 44.7,
+      "continuous_runtime_hours_85pct": {
+        "fridge_150w": 11.6,
+        "furnace_650w": 2.7,
+        "heated_cpap_55w": 31.7,
+        "sump_pump_800w": 2.2
+      },
+      "motor_surge_safe_1500w_floor": true
+    },
+    {
+      "model": "BLUETTI Apex 300",
+      "url": "https://exactwatt.com/jackery-homepower-3600-plus-vs-bluetti-apex-300/",
+      "capacity_wh": 2765,
+      "usable_wh_85pct": 2350,
+      "usable_wh_cold_80pct": 2212,
+      "continuous_ac_watts": 3840,
+      "surge_watts": 7680,
+      "max_solar_watts": 2400,
+      "solar_port_notes": "2,400W dual MPPT solar (2 x 1,200W, 12-60V, 20A); native 120V/240V split-phase NEMA 14-50R; expandable via B300K",
+      "ups_ms": 0,
+      "cycles_rating": "6000+ (>=80%)",
+      "weight_lbs": 83.8,
+      "continuous_runtime_hours_85pct": {
+        "fridge_150w": 15.7,
+        "furnace_650w": 3.6,
+        "heated_cpap_55w": 42.7,
+        "sump_pump_800w": 2.9
+      },
+      "motor_surge_safe_1500w_floor": true
+    },
+    {
+      "model": "Jackery HomePower 3600 Plus",
+      "url": "https://exactwatt.com/jackery-homepower-3600-plus-vs-bluetti-apex-300/",
+      "capacity_wh": 3584,
+      "usable_wh_85pct": 3046,
+      "usable_wh_cold_80pct": 2867,
+      "continuous_ac_watts": 3600,
+      "surge_watts": 7200,
+      "max_solar_watts": 1000,
+      "solar_port_notes": "1,000W dual DC8020 ports (16-60V, 24A total); 120V single unit (240V when paired with a 2nd unit)",
+      "ups_ms": 20,
+      "cycles_rating": "6000+ (>=70%)",
+      "weight_lbs": 76.1,
+      "continuous_runtime_hours_85pct": {
+        "fridge_150w": 20.3,
+        "furnace_650w": 4.7,
+        "heated_cpap_55w": 55.4,
+        "sump_pump_800w": 3.8
+      },
+      "motor_surge_safe_1500w_floor": true
+    },
+    {
+      "model": "Jackery Explorer 5000 Plus",
+      "url": "https://exactwatt.com/well-pump-battery-backup/",
+      "capacity_wh": 5040,
+      "usable_wh_85pct": 4284,
+      "usable_wh_cold_80pct": 4032,
+      "continuous_ac_watts": 7200,
+      "surge_watts": 14400,
+      "max_solar_watts": 4000,
+      "solar_port_notes": "Native 120V/240V dual-voltage output (single unit); high-voltage + low-voltage dual PV inputs",
+      "ups_ms": 20,
+      "cycles_rating": "4000+ (>=70%)",
+      "weight_lbs": 134.5,
+      "continuous_runtime_hours_85pct": {
+        "fridge_150w": 28.6,
+        "furnace_650w": 6.6,
+        "heated_cpap_55w": 77.9,
+        "sump_pump_800w": 5.4
       },
       "motor_surge_safe_1500w_floor": true
     }
