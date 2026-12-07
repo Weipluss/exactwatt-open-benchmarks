@@ -23,6 +23,13 @@ Methodology & benchmark matrix: [ExactWatt Sizing Methodology](https://exactwatt
 - [Portable AC & Space Heater Calculator](https://exactwatt.com/portable-ac-power-station-calculator/): Models 8,000 BTU portable AC (~800W), 750W space heater burn rate, and 100W electric blanket overnight runtime on 1–2 kWh stations.
 - [Home Office UPS Backup Calculator](https://exactwatt.com/home-office-ups-backup-calculator/): Models 8-hour laptop (65W), 27" monitor (40W), router/ONT (15W), and Starlink (50W) shifts, 10 ms vs 20–30 ms UPS switchover for ATX desktops vs laptops, and pure-DC router backup.
 
+## Budget Guides (Canonical URLs)
+
+- [Best Portable Power Stations Under $300](https://exactwatt.com/under-300/): Compares 192–288 Wh LiFePO4 batteries (BLUETTI Elite 30 V2, EcoFlow TRAIL 200 DC) for dry CPAP, Starlink Mini, routers, and weekend camping.
+- [Best Portable Power Stations Under $500](https://exactwatt.com/under-500/): Compares 768–1,152 Wh units (EcoFlow DELTA 3 Classic, BLUETTI AC180, RIVER 2 Pro) for 1,800 W fridge starts and overnight backup.
+- [Best Portable Power Stations Under $1,000](https://exactwatt.com/under-1000/): Compares 1–2 kWh picks (Anker SOLIX C2000 Gen 2, BLUETTI Elite 200 V2, EcoFlow DELTA 3 Max, Anker C1000 Gen 2, BLUETTI Elite 100 V2).
+- [Best Power Stations Under $2,000](https://exactwatt.com/under-2000/): Compares 3–3.6 kWh high-capacity stations (Jackery HomePower 3600 Plus, HomePower 3000, BLUETTI Elite 300) plus 240V BLUETTI Apex 300 step-up rules.
+
 ## Methodology & Engineering Standards
 
 - [ExactWatt Sizing Methodology & Standards](https://exactwatt.com/methodology/): Documents the 0.85/0.80 Wh efficiency physics, 20% inverter surge rules, AC idle draw measurement, Floating Neutral bonding checks, and primary engineering references.
