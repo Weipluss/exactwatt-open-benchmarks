@@ -3,7 +3,7 @@
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 [![Live Calculator](https://img.shields.io/badge/Calculator-exactwatt.com-22c55e)](https://exactwatt.com/)
 
-Machine-readable appliance wattage tables (**22 US loads**), sizing formulas, and **19 verified portable power station benchmarks** (CC-BY-4.0) powering **[ExactWatt](https://exactwatt.com/)** across **43 canonical calculators, budget guides, and head-to-head comparisons**.
+Machine-readable appliance wattage tables (**24 US loads**), sizing formulas, and **19 verified portable power station benchmarks** (CC-BY-4.0) powering **[ExactWatt](https://exactwatt.com/)** across **47 canonical calculators, budget guides, and head-to-head comparisons**.
 
 - **Interactive Calculator:** https://exactwatt.com/
 - **Engineering Methodology:** https://exactwatt.com/methodology/
@@ -56,14 +56,16 @@ Machine-readable appliance wattage tables (**22 US loads**), sizing formulas, an
 - [Well Pump Battery Backup Calculator (120V/240V)](https://exactwatt.com/well-pump-battery-backup/)
 - [Gas Furnace Battery Backup Calculator](https://exactwatt.com/gas-furnace-battery-backup/)
 - [Hydronic Boiler & Circulator Pump Calculator](https://exactwatt.com/boiler-battery-backup/)
+- [Tankless Water Heater Battery Backup Calculator](https://exactwatt.com/tankless-water-heater-battery-backup/)
 - [Pellet Stove Battery Backup Calculator](https://exactwatt.com/pellet-stove-battery-backup/)
 - [Pipe Heat Tape Battery Backup Calculator](https://exactwatt.com/pipe-heat-tape-battery-backup/)
 - [Portable AC Power Station Calculator](https://exactwatt.com/portable-ac-power-station-calculator/)
 - [Space Heater Battery Backup Calculator (Reality Check)](https://exactwatt.com/space-heater-battery-backup/)
 - [Home Office UPS Backup Calculator](https://exactwatt.com/home-office-ups-backup-calculator/)
+- [Wi-Fi Router & Fiber ONT Battery Backup Calculator](https://exactwatt.com/wifi-router-battery-backup/)
 - Budget Guides: [Under $300](https://exactwatt.com/under-300/) | [Under $500](https://exactwatt.com/under-500/) | [Under $1,000](https://exactwatt.com/under-1000/) | [Under $2,000](https://exactwatt.com/under-2000/)
 
-## Model Comparisons (18 Guides)
+## Model Comparisons (20 Guides)
 
 - [BLUETTI vs EcoFlow vs Jackery](https://exactwatt.com/bluetti-vs-ecoflow-vs-jackery/) | [EcoFlow vs BLUETTI](https://exactwatt.com/ecoflow-vs-bluetti/) | [Jackery vs EcoFlow](https://exactwatt.com/jackery-vs-ecoflow/)
 - [EcoFlow RIVER 2 Pro vs BLUETTI AC180](https://exactwatt.com/ecoflow-river-2-pro-vs-bluetti-ac180/)
@@ -73,9 +75,11 @@ Machine-readable appliance wattage tables (**22 US loads**), sizing formulas, an
 - [Anker SOLIX C1000 Gen 2 vs EcoFlow DELTA 3 Classic](https://exactwatt.com/anker-solix-c1000-gen-2-vs-ecoflow-delta-3/)
 - [EcoFlow DELTA 3 vs Jackery Explorer 1000 v2](https://exactwatt.com/ecoflow-delta-3-vs-jackery-1000-v2/)
 - [Jackery Explorer 1000 v2 vs BLUETTI AC180](https://exactwatt.com/jackery-1000-v2-vs-bluetti-ac180/)
+- [Anker SOLIX C1000 Gen 2 vs Jackery Explorer 1000 v2](https://exactwatt.com/anker-solix-c1000-gen-2-vs-jackery-1000-v2/)
 - [Anker SOLIX C2000 Gen 2 vs BLUETTI AC180](https://exactwatt.com/anker-solix-c2000-gen-2-vs-bluetti-ac180/)
 - [Anker SOLIX C2000 Gen 2 vs BLUETTI Elite 200 V2](https://exactwatt.com/anker-solix-c2000-gen-2-vs-bluetti-elite-200-v2/)
 - [Anker SOLIX C2000 Gen 2 vs EcoFlow DELTA 2 Max](https://exactwatt.com/anker-solix-c2000-gen-2-vs-ecoflow-delta-2-max/)
+- [EcoFlow DELTA 2 Max vs BLUETTI Elite 200 V2](https://exactwatt.com/ecoflow-delta-2-max-vs-bluetti-elite-200-v2/)
 - [EcoFlow DELTA 3 Max vs Anker SOLIX C2000 Gen 2](https://exactwatt.com/ecoflow-delta-3-max-vs-anker-solix-c2000-gen-2/)
 - [EcoFlow DELTA 3 Max vs BLUETTI Elite 200 V2](https://exactwatt.com/ecoflow-delta-3-max-vs-bluetti-elite-200-v2/)
 - [Jackery Explorer 2000 v2 vs Anker SOLIX C2000 Gen 2](https://exactwatt.com/jackery-2000-v2-vs-anker-solix-c2000-gen-2/)
