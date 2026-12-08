@@ -1,6 +1,6 @@
 {
   "dataset_name": "ExactWatt US Home Backup & LiFePO4 Power Station Benchmarks",
-  "version": "2026-12-07",
+  "version": "2026-12-08",
   "canonical_url": "https://exactwatt.com/methodology/",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "formulas": {
@@ -177,6 +177,23 @@
       "igniter_peak_watts": 120,
       "eight_hour_raw_wh": 330,
       "notes": "120 W startup glow plug (~5 min) then ~40 W DC blower/pump; ~367 Wh battery needed over 8 hours at 90% direct DC efficiency"
+    },
+    {
+      "name": "Gas Tankless Water Heater (Rinnai / Navien / Rheem, active firing)",
+      "running_watts_avg": 85,
+      "typical_range_watts": "65-120",
+      "standby_watts": 5,
+      "freeze_protection_watts": 150,
+      "min_recommended_inverter_watts": 600,
+      "notes": "Gas/propane tankless units only (electric tankless pulls 18-36 kW at 240V and cannot run on portable batteries). Requires pure sine wave AC, AC Eco auto-off disabled for 5W standby, and neutral-ground bonding if flame-rod sensors fault"
+    },
+    {
+      "name": "Wi-Fi 6 Router + Fiber ONT / Cable Modem",
+      "running_watts_avg": 18,
+      "typical_range_watts": "12-25",
+      "twenty_four_hour_raw_wh": 432,
+      "startup_surge_watts": 25,
+      "notes": "Leaving a 120V AC inverter enabled adds 15-30W continuous idle drain (roughly doubling total battery consumption); 12V DC barrel cables or pure-DC packs avoid AC inverter tare"
     }
   ],
   "verified_stations": [
