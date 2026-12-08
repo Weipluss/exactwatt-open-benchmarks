@@ -3,7 +3,7 @@
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 [![Live Calculator](https://img.shields.io/badge/Calculator-exactwatt.com-22c55e)](https://exactwatt.com/)
 
-Machine-readable appliance wattage tables (**24 US loads**), sizing formulas, and **19 verified portable power station benchmarks** (CC-BY-4.0) powering **[ExactWatt](https://exactwatt.com/)** across **47 canonical calculators, budget guides, and head-to-head comparisons**.
+Machine-readable appliance wattage tables (**30 US loads**), sizing formulas, and **19 verified portable power station benchmarks** (CC-BY-4.0) powering **[ExactWatt](https://exactwatt.com/)** across **54 canonical calculators, budget guides, and head-to-head comparisons**.
 
 - **Interactive Calculator:** https://exactwatt.com/
 - **Engineering Methodology:** https://exactwatt.com/methodology/
@@ -23,7 +23,7 @@ Machine-readable appliance wattage tables (**24 US loads**), sizing formulas, an
 
 | Station | Nominal | Usable (85% AC) | Continuous Output | Surge | Max Solar | UPS / Transfer | Weight |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| [EcoFlow TRAIL 200 DC](https://exactwatt.com/starlink-solar-sizing/) | 192 Wh | DC only | 220 W DC | N/A | N/A | Pure DC | 4.0 lbs |
+| [EcoFlow TRAIL 200 DC](https://exactwatt.com/starlink-mini-battery-pack/) | 192 Wh | DC only | 220 W DC | N/A | N/A | Pure DC | 4.0 lbs |
 | [BLUETTI Elite 30 V2](https://exactwatt.com/ecoflow-vs-bluetti/) | 288 Wh | ~245 Wh | 600 W AC | 1,500 W | 200 W | 10 ms | 9.5 lbs |
 | [Jackery Explorer 600 Plus](https://exactwatt.com/jackery-vs-ecoflow/) | 632 Wh | ~537 Wh | 800 W AC | 1,600 W | 200 W | 20 ms | 16.1 lbs |
 | [EcoFlow RIVER 2 Pro](https://exactwatt.com/ecoflow-river-2-pro-vs-bluetti-ac180/) | 768 Wh | ~653 Wh | 800 W AC | 1,600 W | 220 W | 30 ms | 17.2 lbs |
@@ -41,7 +41,7 @@ Machine-readable appliance wattage tables (**24 US loads**), sizing formulas, an
 | [BLUETTI Elite 300](https://exactwatt.com/bluetti-elite-300-vs-jackery-homepower-3000/) | 3,014 Wh | ~2,562 Wh | 2,400 W AC | 4,800 W | 1,200 W | 10 ms | 58.0 lbs |
 | [Jackery HomePower 3000](https://exactwatt.com/bluetti-elite-300-vs-jackery-homepower-3000/) | 3,072 Wh | ~2,611 Wh | 3,600 W AC | 7,200 W | 1,000 W | 20 ms | 59.5 lbs |
 | [Jackery HomePower 3600 Plus](https://exactwatt.com/jackery-homepower-3600-plus-vs-bluetti-apex-300/) | 3,584 Wh | ~3,046 Wh | 3,600 W AC | 7,200 W | 1,000 W | 20 ms | 76.1 lbs |
-| [Jackery Explorer 5000 Plus](https://exactwatt.com/well-pump-battery-backup/) | 5,040 Wh | ~4,284 Wh | 7,200 W AC | 14,400 W | 4,000 W | 20 ms | 134.5 lbs |
+| [Jackery Explorer 5000 Plus](https://exactwatt.com/transfer-switch-power-station-calculator/) | 5,040 Wh | ~4,284 Wh | 7,200 W AC | 14,400 W | 4,000 W | 20 ms | 134.5 lbs |
 
 ## Specialized US Backup Calculators & Budget Guides
 
@@ -51,13 +51,19 @@ Machine-readable appliance wattage tables (**24 US loads**), sizing formulas, an
 - [Refrigerator Backup Power Calculator](https://exactwatt.com/refrigerator-backup-power/)
 - [Chest Freezer Battery Backup Calculator](https://exactwatt.com/chest-freezer-battery-backup/)
 - [Starlink Solar Sizing Calculator](https://exactwatt.com/starlink-solar-sizing/)
+- [Starlink Mini Battery Pack Calculator](https://exactwatt.com/starlink-mini-battery-pack/)
 - [Camping & RV Solar Generator Calculator](https://exactwatt.com/camping-solar-generator-calculator/)
+- [RV Power Station & Solar Generator Calculator](https://exactwatt.com/rv-power-station-calculator/)
+- [12V Diesel Heater Power Station Calculator](https://exactwatt.com/diesel-heater-power-station-calculator/)
 - [Basement Sump Pump Backup Calculator](https://exactwatt.com/sump-pump-battery-backup/)
 - [Well Pump Battery Backup Calculator (120V/240V)](https://exactwatt.com/well-pump-battery-backup/)
+- [30A & 50A Transfer Switch Battery Calculator](https://exactwatt.com/transfer-switch-power-station-calculator/)
 - [Gas Furnace Battery Backup Calculator](https://exactwatt.com/gas-furnace-battery-backup/)
 - [Hydronic Boiler & Circulator Pump Calculator](https://exactwatt.com/boiler-battery-backup/)
 - [Tankless Water Heater Battery Backup Calculator](https://exactwatt.com/tankless-water-heater-battery-backup/)
+- [Rinnai & Navien Tankless Battery Backup Calculator](https://exactwatt.com/rinnai-tankless-water-heater-battery-backup/)
 - [Pellet Stove Battery Backup Calculator](https://exactwatt.com/pellet-stove-battery-backup/)
+- [Harman Pellet Stove Battery Backup Calculator](https://exactwatt.com/harman-pellet-stove-battery-backup/)
 - [Pipe Heat Tape Battery Backup Calculator](https://exactwatt.com/pipe-heat-tape-battery-backup/)
 - [Portable AC Power Station Calculator](https://exactwatt.com/portable-ac-power-station-calculator/)
 - [Space Heater Battery Backup Calculator (Reality Check)](https://exactwatt.com/space-heater-battery-backup/)
@@ -65,7 +71,7 @@ Machine-readable appliance wattage tables (**24 US loads**), sizing formulas, an
 - [Wi-Fi Router & Fiber ONT Battery Backup Calculator](https://exactwatt.com/wifi-router-battery-backup/)
 - Budget Guides: [Under $300](https://exactwatt.com/under-300/) | [Under $500](https://exactwatt.com/under-500/) | [Under $1,000](https://exactwatt.com/under-1000/) | [Under $2,000](https://exactwatt.com/under-2000/)
 
-## Model Comparisons (20 Guides)
+## Model Comparisons (21 Guides)
 
 - [BLUETTI vs EcoFlow vs Jackery](https://exactwatt.com/bluetti-vs-ecoflow-vs-jackery/) | [EcoFlow vs BLUETTI](https://exactwatt.com/ecoflow-vs-bluetti/) | [Jackery vs EcoFlow](https://exactwatt.com/jackery-vs-ecoflow/)
 - [EcoFlow RIVER 2 Pro vs BLUETTI AC180](https://exactwatt.com/ecoflow-river-2-pro-vs-bluetti-ac180/)
@@ -80,6 +86,7 @@ Machine-readable appliance wattage tables (**24 US loads**), sizing formulas, an
 - [Anker SOLIX C2000 Gen 2 vs BLUETTI Elite 200 V2](https://exactwatt.com/anker-solix-c2000-gen-2-vs-bluetti-elite-200-v2/)
 - [Anker SOLIX C2000 Gen 2 vs EcoFlow DELTA 2 Max](https://exactwatt.com/anker-solix-c2000-gen-2-vs-ecoflow-delta-2-max/)
 - [EcoFlow DELTA 2 Max vs BLUETTI Elite 200 V2](https://exactwatt.com/ecoflow-delta-2-max-vs-bluetti-elite-200-v2/)
+- [EcoFlow DELTA 2 Max vs EcoFlow DELTA 3 Max](https://exactwatt.com/ecoflow-delta-2-max-vs-delta-3-max/)
 - [EcoFlow DELTA 3 Max vs Anker SOLIX C2000 Gen 2](https://exactwatt.com/ecoflow-delta-3-max-vs-anker-solix-c2000-gen-2/)
 - [EcoFlow DELTA 3 Max vs BLUETTI Elite 200 V2](https://exactwatt.com/ecoflow-delta-3-max-vs-bluetti-elite-200-v2/)
 - [Jackery Explorer 2000 v2 vs Anker SOLIX C2000 Gen 2](https://exactwatt.com/jackery-2000-v2-vs-anker-solix-c2000-gen-2/)

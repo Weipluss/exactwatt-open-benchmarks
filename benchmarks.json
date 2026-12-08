@@ -194,12 +194,62 @@
       "twenty_four_hour_raw_wh": 432,
       "startup_surge_watts": 25,
       "notes": "Leaving a 120V AC inverter enabled adds 15-30W continuous idle drain (roughly doubling total battery consumption); 12V DC barrel cables or pure-DC packs avoid AC inverter tare"
+    },
+    {
+      "name": "13,500 BTU RV Roof Air Conditioner (Dometic / Coleman-Mach)",
+      "running_watts_avg": 1400,
+      "typical_range_watts": "1200-1650",
+      "startup_surge_watts": "2800-3500",
+      "soft_start_surge_watts": "1500-1800",
+      "min_recommended_inverter_watts": 2400,
+      "notes": "Steady compressor run averages ~1,400 W (~700 W at 50% thermostat cycling). Installing a soft-start kit reduces locked-rotor startup surge by ~60-65% so 2,400 W TT-30R stations avoid overload trips"
+    },
+    {
+      "name": "6-Circuit Home Manual Transfer Switch Panel (Mixed Essentials)",
+      "running_watts_avg": 300,
+      "winter_mixed_watts_avg": 600,
+      "heavy_peak_watts": 1800,
+      "min_recommended_inverter_watts": 2400,
+      "notes": "Typical 120V essential panel combines fridge (~150W avg), cycled gas furnace blower (~650W), router/LEDs (~60W), and intermittent sump pump (~800W). Panels with 240V well pumps or multi-wire branch circuits (MWBC) require native 120V/240V split-phase output"
+    },
+    {
+      "name": "Harman Pellet Stove (P43 / P68 / Accentra / XXV)",
+      "running_watts_avg": 130,
+      "typical_range_watts": "80-200",
+      "igniter_startup_watts": "300-460",
+      "min_recommended_inverter_watts": 1000,
+      "notes": "Harman ESP probe and variable-speed auger/blower motors require clean pure sine wave AC; auto-ignition spikes to 300-460W for 5-10 min before settling around 100-150W steady (up to 180W on high-output P68)"
+    },
+    {
+      "name": "Rinnai Sensei / Navien NPE Gas Tankless Water Heater",
+      "running_watts_avg": 95,
+      "standby_watts": 6,
+      "freeze_protection_watts": 150,
+      "min_recommended_inverter_watts": 600,
+      "notes": "Rinnai RU160/RU199 and Navien NPE-240A2 control boards require earth-ground flame sensing (bonded neutral avoids Rinnai Error 11 and Navien E003) plus AC Eco timeout disabled for 5-10W standby"
+    },
+    {
+      "name": "12V Portable Diesel Heater (2kW / 5kW / 8kW)",
+      "running_watts_avg": 35,
+      "typical_range_watts": "15-45",
+      "glow_plug_startup_watts": "120-156",
+      "glow_plug_amps_12v": "10-13A",
+      "min_recommended_inverter_watts": 300,
+      "notes": "Ceramic glow plug draws 10A-13A at 12V for 90-120s during startup and shutdown, tripping standard 12V/10A car sockets; solve with a 12V 20A AC-to-DC brick or 25A-30A Anderson/XT60 DC port"
+    },
+    {
+      "name": "Starlink Mini Dish (USB-C PD 20V/5A)",
+      "running_watts_avg": 25,
+      "typical_range_watts": "20-40",
+      "peak_boot_or_snow_melt_watts": 60,
+      "min_usb_c_pd_watts": 100,
+      "notes": "Official Starlink USB-C to barrel-jack cable requires a 100W (20V/5A) USB-C PD source and E-marked 5A cable; direct DC bypasses AC inverter conversion and standby tare loss"
     }
   ],
   "verified_stations": [
     {
       "model": "EcoFlow TRAIL 200 DC",
-      "url": "https://exactwatt.com/starlink-solar-sizing/",
+      "url": "https://exactwatt.com/starlink-mini-battery-pack/",
       "capacity_wh": 192,
       "continuous_dc_watts": 220,
       "ac_inverter_watts": 0,
@@ -568,7 +618,7 @@
     },
     {
       "model": "Jackery Explorer 5000 Plus",
-      "url": "https://exactwatt.com/well-pump-battery-backup/",
+      "url": "https://exactwatt.com/transfer-switch-power-station-calculator/",
       "capacity_wh": 5040,
       "usable_wh_85pct": 4284,
       "usable_wh_cold_80pct": 4032,
