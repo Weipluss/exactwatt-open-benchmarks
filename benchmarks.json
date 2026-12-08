@@ -1,6 +1,6 @@
 {
   "dataset_name": "ExactWatt US Home Backup & LiFePO4 Power Station Benchmarks",
-  "version": "2026-12-06",
+  "version": "2026-12-07",
   "canonical_url": "https://exactwatt.com/methodology/",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "formulas": {
@@ -107,12 +107,12 @@
       "startup_surge_watts": 100
     },
     {
-      "name": "Pellet Stove (auger & blowers, steady burn)",
-      "running_watts_avg": 150,
-      "typical_range_watts": "100-200",
-      "igniter_peak_watts": 460,
-      "min_recommended_inverter_watts": 600,
-      "notes": "Requires pure sine wave AC and 10-20 ms UPS pass-through so exhaust blowers never stall; manual gel/torch ignition skips the 460W startup spike"
+      "name": "Pellet Stove (small / mid-size / large, auger & blowers)",
+      "running_watts_avg": 120,
+      "typical_range_watts": "80-180",
+      "igniter_peak_watts": "350-500",
+      "min_recommended_inverter_watts": 1000,
+      "notes": "Small stoves draw ~80 W (350 W 10-min igniter), mid-size ~120 W (400 W 12-min igniter), large ~180 W (500 W 15-min igniter). Requires pure sine wave AC and 10-20 ms UPS pass-through; manual gel ignition avoids startup spikes"
     },
     {
       "name": "Home Office UPS Setup (laptop + 27-inch monitor + Wi-Fi router/ONT)",
@@ -144,6 +144,39 @@
       "twenty_four_hour_raw_wh": 2880,
       "startup_surge_watts": 150,
       "notes": "Heater duty cycle drives ~62% of drain (~2,880 Wh/day total vs ~1,080 Wh/day pumps-only at 45 W). Disable AC Eco/Auto-Off mode so inverters do not shut down under low pump loads"
+    },
+    {
+      "name": "Pipe Heat Tape (18 ft @ 7 W/ft, continuous)",
+      "running_watts_avg": 126,
+      "typical_range_watts": "50-210",
+      "twelve_hour_raw_wh": 1512,
+      "startup_surge_watts": 0,
+      "notes": "Pure resistive load (~7 to 9 W/ft). Thermostatic plugs cycle near 38 F and foam pipe insulation extends battery hours; disable AC Eco auto-off so the inverter stays awake between thermostat cycles"
+    },
+    {
+      "name": "Hydronic Boiler + Circulator Pump (e.g. Taco 007 / Grundfos)",
+      "running_watts_avg": 200,
+      "typical_range_watts": "150-300",
+      "twelve_hour_raw_wh": 2400,
+      "startup_surge_watts": "300-600",
+      "min_recommended_inverter_watts": 1000,
+      "notes": "Single-zone circulators pull ~65 to 100 W (ECM ~5 to 45 W) plus 100 to 200 W burner controls. Requires pure sine wave AC and a grounded transfer switch or bonding plug if floating neutral faults ignition"
+    },
+    {
+      "name": "Portable Electric Space Heater (High 1,500 W / Low 750 W)",
+      "running_watts_avg": 1500,
+      "typical_range_watts": "750-1500",
+      "two_hour_raw_wh": 3000,
+      "eight_hour_raw_wh": 12000,
+      "min_recommended_inverter_watts": 1800,
+      "notes": "1,024 Wh unit at 85% AC efficiency lasts ~35 minutes at 1,500 W; requires 1,800 W+ continuous output and 2,000 to 3,600 Wh+ capacity even for brief 1 to 2 hour spot heating"
+    },
+    {
+      "name": "12V Portable Diesel Heater (vented outdoors)",
+      "running_watts_avg": 40,
+      "igniter_peak_watts": 120,
+      "eight_hour_raw_wh": 330,
+      "notes": "120 W startup glow plug (~5 min) then ~40 W DC blower/pump; ~367 Wh battery needed over 8 hours at 90% direct DC efficiency"
     }
   ],
   "verified_stations": [
