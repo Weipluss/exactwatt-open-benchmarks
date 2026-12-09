@@ -3,12 +3,15 @@
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 [![Live Calculator](https://img.shields.io/badge/Calculator-exactwatt.com-22c55e)](https://exactwatt.com/)
 
-Machine-readable appliance wattage tables (**30 US loads**), sizing formulas, and **19 verified portable power station benchmarks** (CC-BY-4.0) powering **[ExactWatt](https://exactwatt.com/)** across **54 canonical calculators, budget guides, and head-to-head comparisons**.
+Machine-readable appliance wattage tables (**48 US loads**), sizing formulas, and **19 verified portable power station benchmarks** (CC-BY-4.0) powering **[ExactWatt](https://exactwatt.com/)** across **72 canonical calculators, utility tools, budget guides, and head-to-head comparisons**.
 
 - **Interactive Calculator:** https://exactwatt.com/
+- **Appliance Wattage Chart (48+ Devices):** https://exactwatt.com/appliance-wattage-chart/
+- **Watts to Amps & Wh to Ah Converter:** https://exactwatt.com/watts-to-amps-calculator/
+- **Battery Runtime & Solar Calculator:** https://exactwatt.com/battery-runtime-calculator/
 - **Engineering Methodology:** https://exactwatt.com/methodology/
-- **Live JSON Endpoint:** https://exactwatt.com/data/benchmarks.json
-- **LLM Context Index:** https://exactwatt.com/llms.txt
+- **Live JSON & CSV Endpoints:** https://exactwatt.com/data/benchmarks.json | https://exactwatt.com/data/appliances.csv | https://exactwatt.com/data/stations.csv
+- **LLM Context Index:** https://exactwatt.com/llms.txt | https://exactwatt.com/llms-full.txt
 
 ## Verified Sizing Formulas
 
@@ -68,14 +71,29 @@ Machine-readable appliance wattage tables (**30 US loads**), sizing formulas, an
 - [Portable AC Power Station Calculator](https://exactwatt.com/portable-ac-power-station-calculator/)
 - [Space Heater Battery Backup Calculator (Reality Check)](https://exactwatt.com/space-heater-battery-backup/)
 - [Home Office UPS Backup Calculator](https://exactwatt.com/home-office-ups-backup-calculator/)
+- [TV, PS5 & Gaming PC UPS Backup Calculator](https://exactwatt.com/gaming-pc-tv-wattage-ups-backup/)
 - [Wi-Fi Router & Fiber ONT Battery Backup Calculator](https://exactwatt.com/wifi-router-battery-backup/)
+- [Mini Fridge Wattage & Battery Backup Calculator](https://exactwatt.com/mini-fridge-wattage-battery-backup/)
+- [Dehumidifier Wattage & Battery Backup Calculator](https://exactwatt.com/dehumidifier-wattage-battery-backup/)
+- [Heated Blanket Wattage & Battery Backup Calculator](https://exactwatt.com/heated-blanket-wattage-battery-backup/)
+- [Window AC Wattage & Battery Backup Calculator](https://exactwatt.com/window-ac-wattage-battery-backup/)
+- [Box, Ceiling & 12V Camp Fan Wattage Calculator](https://exactwatt.com/fan-wattage-battery-backup/)
+- [Washing Machine, Dryer & Dishwasher Wattage Calculator](https://exactwatt.com/washing-machine-wattage-battery-backup/)
+- [Hair Dryer Wattage & Inverter Sizing Calculator](https://exactwatt.com/hair-dryer-wattage-battery-backup/)
+- [Microwave Wattage & Battery Backup Calculator](https://exactwatt.com/microwave-wattage-battery-backup/)
+- [Coffee Maker & Keurig Wattage Calculator](https://exactwatt.com/coffee-maker-wattage-battery-backup/)
+- [Toaster & Toaster Oven Wattage Calculator](https://exactwatt.com/toaster-wattage-battery-backup/)
+- [Instant Pot & Rice Cooker Wattage Calculator](https://exactwatt.com/instant-pot-wattage-battery-backup/)
+- [Crock Pot & Slow Cooker Wattage Calculator](https://exactwatt.com/crock-pot-wattage-battery-backup/)
+- [Air Fryer, Toaster Oven & Induction Wattage Calculator](https://exactwatt.com/air-fryer-wattage-battery-backup/)
 - Budget Guides: [Under $300](https://exactwatt.com/under-300/) | [Under $500](https://exactwatt.com/under-500/) | [Under $1,000](https://exactwatt.com/under-1000/) | [Under $2,000](https://exactwatt.com/under-2000/)
 
-## Model Comparisons (21 Guides)
+## Model Comparisons (22 Guides)
 
 - [BLUETTI vs EcoFlow vs Jackery](https://exactwatt.com/bluetti-vs-ecoflow-vs-jackery/) | [EcoFlow vs BLUETTI](https://exactwatt.com/ecoflow-vs-bluetti/) | [Jackery vs EcoFlow](https://exactwatt.com/jackery-vs-ecoflow/)
 - [EcoFlow RIVER 2 Pro vs BLUETTI AC180](https://exactwatt.com/ecoflow-river-2-pro-vs-bluetti-ac180/)
 - [EcoFlow DELTA 3 Classic vs BLUETTI AC180](https://exactwatt.com/ecoflow-delta-3-classic-vs-bluetti-ac180/)
+- [BLUETTI AC180 vs BLUETTI Elite 100 V2](https://exactwatt.com/bluetti-ac180-vs-elite-100-v2/)
 - [BLUETTI Elite 100 V2 vs EcoFlow DELTA 3](https://exactwatt.com/bluetti-elite-100-v2-vs-ecoflow-delta-3/)
 - [Anker SOLIX C1000 Gen 2 vs BLUETTI Elite 100 V2](https://exactwatt.com/anker-solix-c1000-gen-2-vs-bluetti-elite-100-v2/)
 - [Anker SOLIX C1000 Gen 2 vs EcoFlow DELTA 3 Classic](https://exactwatt.com/anker-solix-c1000-gen-2-vs-ecoflow-delta-3/)

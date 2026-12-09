@@ -1,6 +1,6 @@
 {
   "dataset_name": "ExactWatt US Home Backup & LiFePO4 Power Station Benchmarks",
-  "version": "2026-12-08",
+  "version": "2026-12-09",
   "canonical_url": "https://exactwatt.com/methodology/",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "formulas": {
@@ -244,6 +244,168 @@
       "peak_boot_or_snow_melt_watts": 60,
       "min_usb_c_pd_watts": 100,
       "notes": "Official Starlink USB-C to barrel-jack cable requires a 100W (20V/5A) USB-C PD source and E-marked 5A cable; direct DC bypasses AC inverter conversion and standby tare loss"
+    },
+    {
+      "name": "Heated Electric Blanket (Single/Throw vs Dual-Zone Queen/King)",
+      "running_watts_avg": 85,
+      "typical_range_watts": "45-100 cycled (60-200W peak)",
+      "eight_hour_raw_wh": 680,
+      "startup_surge_watts": 200,
+      "min_recommended_inverter_watts": 300,
+      "notes": "Pure resistive heating load with zero motor startup surge; twin/throw blankets peak at 60-100W (~45W cycled on medium) and dual-zone queen/king models peak at 120-200W (~85W cycled). A 12V DC travel blanket (~45W) skips 15% AC inverter loss"
+    },
+    {
+      "name": "AC Dorm / Office Mini Fridge (1.7 to 4.4 cu ft, compressor)",
+      "running_watts_avg": 35,
+      "daily_wh_raw": 840,
+      "typical_range_watts": "50-90W running (30-40% duty)",
+      "startup_surge_watts": "300-600",
+      "min_recommended_inverter_watts": 800,
+      "notes": "Compressor cycles roughly 1/3 of the day (~600-840 Wh/day); avoid Peltier thermoelectric mini coolers which draw 40-60W non-stop (~1,200-1,440 Wh/day) with poor cooling"
+    },
+    {
+      "name": "Basement Dehumidifier (35-Pint vs 50-Pint ENERGY STAR)",
+      "running_watts_avg": 280,
+      "typical_range_watts": "350-650W running (50% cycled avg 190-325W)",
+      "daily_wh_raw": 6720,
+      "startup_surge_watts": "1000-1600",
+      "min_recommended_inverter_watts": 1800,
+      "notes": "Compressor startup surge reaches 1,000-1,600W, tripping compact 500-800W inverters; 280W cycled avg equals 6,720 Wh over 24h (or 2,240 Wh per 8h run); a 50-pint unit draws ~550W continuous (~1.8h on 1 kWh, ~3.2h on 2 kWh)"
+    },
+    {
+      "name": "Countertop Microwave Oven (1,000W cooking / ~1,500W AC input)",
+      "running_watts_avg": 1500,
+      "daily_wh_raw": 375,
+      "typical_range_watts": "1050-1750W AC wall draw",
+      "startup_surge_watts": "1600-2000",
+      "min_recommended_inverter_watts": 1800,
+      "notes": "Magnetron conversion efficiency is roughly 65%, so a 1,000W-rated microwave draws ~1,450-1,600W from the wall outlet; three 5-minute heating cycles (15 min) use ~375 Wh raw (~125 Wh per 5-minute meal)"
+    },
+    {
+      "name": "Drip Coffee Maker / Keurig Single-Serve Brewer / Electric Kettle",
+      "running_watts_avg": 1400,
+      "daily_wh_raw": 280,
+      "typical_range_watts": "900-1500W during 3-7 min brew",
+      "startup_surge_watts": 1500,
+      "min_recommended_inverter_watts": 1800,
+      "notes": "Pure resistive heating coil with high instantaneous wattage (1,400-1,500W) but low energy per brew (~70 Wh per Keurig cup, ~100-120 Wh per 10-cup drip pot, ~280 Wh for 12 min of daily brew cycles)"
+    },
+    {
+      "name": "6-Quart Crock Pot / Slow Cooker (Low vs High)",
+      "running_watts_avg": 120,
+      "typical_range_watts": "70W Warm, 100-150W Low, 200-300W High",
+      "eight_hour_raw_wh": 960,
+      "startup_surge_watts": 300,
+      "min_recommended_inverter_watts": 500,
+      "notes": "Low-wattage resistive heat with zero motor surge; a full 8-hour Low cook uses ~960 Wh raw (~1,130 Wh battery at 85% AC efficiency)"
+    },
+    {
+      "name": "Air Fryer (5 to 6-Quart) / Portable Induction Cooktop",
+      "running_watts_avg": 1000,
+      "daily_wh_raw": 500,
+      "typical_range_watts": "1400-1800W peak (900-1100W cycled avg)",
+      "startup_surge_watts": 1800,
+      "min_recommended_inverter_watts": 1800,
+      "notes": "Thermostat cycles the 1,500-1,800W heating element ~55-65% once preheated (~333 Wh raw per 20-minute batch, ~500 Wh for 30 min); 1,800W continuous inverter minimum, 2,400W for dual-basket units"
+    },
+    {
+      "name": "65-inch LED/OLED TV + PlayStation 5 / Gaming PC UPS Load",
+      "running_watts_avg": 320,
+      "daily_wh_raw": 1152,
+      "typical_range_watts": "70-180W TV, 180-220W PS5, 300-650W Gaming PC",
+      "startup_surge_watts": 650,
+      "min_recommended_inverter_watts": 800,
+      "notes": "120W TV + 200W PS5 = 320W (338W with 18W router; 1,152 Wh raw for 4h TV/router + 3h console); modern ATX 3.1 desktop PC power supplies specify a 12 ms hold-up window, so use <=10 ms UPS stations (DELTA 3 Classic, Elite 100 V2, C1000/C2000 Gen 2)"
+    },
+    {
+      "name": "Washing Machine (Cold Water Cycle)",
+      "running_watts_avg": 500,
+      "daily_wh_raw": 500,
+      "typical_range_watts": "400-600W cold (1000-1400W internal heater)",
+      "startup_surge_watts": 1500,
+      "min_recommended_inverter_watts": 1800,
+      "notes": "Standard cold-water wash averages ~500 W (~500 Wh per 1-hour load) with 1,200 to 1,500 W spin-motor startup surge; runs on 1,800 W+ pure sine 120V stations"
+    },
+    {
+      "name": "Gas Clothes Dryer (120V Drum & Igniter)",
+      "running_watts_avg": 600,
+      "daily_wh_raw": 600,
+      "typical_range_watts": "500-700W running",
+      "startup_surge_watts": 1400,
+      "min_recommended_inverter_watts": 1800,
+      "notes": "Gas dryers burn natural gas or propane for heat and only use 120V electricity (~600 W) for the drum motor and glow igniter, making them far easier to back up than 240V electric dryers"
+    },
+    {
+      "name": "Electric Clothes Dryer (240V Heating Element)",
+      "running_watts_avg": 4500,
+      "daily_wh_raw": 3375,
+      "typical_range_watts": "3000-5400W (240V split-phase)",
+      "startup_surge_watts": 5400,
+      "min_recommended_inverter_watts": 7200,
+      "notes": "Requires 240V split-phase NEMA 14-30/14-50 output above 5,000 W continuous; cannot run on standard 120V portable power stations"
+    },
+    {
+      "name": "Dishwasher (Normal Cycle w/ Heated Dry)",
+      "running_watts_avg": 1400,
+      "daily_wh_raw": 1400,
+      "typical_range_watts": "1200-1800W heating phase (200-400W wash pump)",
+      "startup_surge_watts": 1800,
+      "min_recommended_inverter_watts": 1800,
+      "notes": "Internal water heating and heated dry pull 1,200 to 1,800 W; turning off heated dry cuts total energy per cycle by ~30% to 40%"
+    },
+    {
+      "name": "20-inch Box Fan / Ceiling Fan (AC vs 12V DC)",
+      "running_watts_avg": 65,
+      "daily_wh_raw": 780,
+      "typical_range_watts": "50-80W box fan, 35-75W ceiling fan, 10W DC camp fan",
+      "startup_surge_watts": 120,
+      "min_recommended_inverter_watts": 200,
+      "notes": "A 65 W box fan runs ~13.4 hrs on 1,024 Wh at 85% AC efficiency (or ~10 to 11 hrs after ~15 to 25 W AC inverter standby); 10 W 12V DC camp fans last 25+ hrs on 288 Wh"
+    },
+    {
+      "name": "Window AC (5,000 BTU Standard / 8,000 BTU Inverter)",
+      "running_watts_avg": 350,
+      "daily_wh_raw": 2800,
+      "typical_range_watts": "450-550W (5k BTU), 300-750W (8k inverter), 1000-1400W (12k BTU)",
+      "startup_surge_watts": 1500,
+      "min_recommended_inverter_watts": 1800,
+      "notes": "5,000 BTU window ACs average ~350 W at ~70% thermostat duty (~500 W compressor running) with 1,200 to 1,500 W startup surge; 8,000 BTU inverter models ramp softly without heavy locked-rotor spikes"
+    },
+    {
+      "name": "Full-Size Hair Dryer (High vs Medium Heat)",
+      "running_watts_avg": 1800,
+      "daily_wh_raw": 360,
+      "typical_range_watts": "1500-1875W High, 800-1100W Medium, 600-900W Low",
+      "startup_surge_watts": 1875,
+      "min_recommended_inverter_watts": 2000,
+      "notes": "High instantaneous resistive draw (up to 1,875 W) trips 1,500 to 1,800 W inverters quickly; use a 2,000 to 2,400 W+ inverter for High heat or switch the dryer to Low/Medium"
+    },
+    {
+      "name": "Pop-Up Toaster (2-Slice vs 4-Slice) & Toaster Oven",
+      "running_watts_avg": 850,
+      "daily_wh_raw": 85,
+      "typical_range_watts": "800-1000W 2-slice, 1400-1600W 4-slice, 1200-1500W toaster oven",
+      "startup_surge_watts": 1600,
+      "min_recommended_inverter_watts": 1000,
+      "notes": "Pure resistive coils with brief run cycles (~43 Wh per 3-minute 2-slice round, ~75 Wh per 4-slice round); do not run simultaneously with a 1,400 W coffee maker on an 1,800 W station"
+    },
+    {
+      "name": "6-Quart Instant Pot / Electric Pressure Cooker",
+      "running_watts_avg": 380,
+      "daily_wh_raw": 285,
+      "typical_range_watts": "1000W preheat peak (700W 3-qt, 1200W 8-qt), ~200-300W pressurized hold",
+      "startup_surge_watts": 1200,
+      "min_recommended_inverter_watts": 1200,
+      "notes": "Sealed vessel cycles power down sharply once pressurized (~285 Wh total per 45-minute 6-quart meal), cooking ~3 meals on 1,024 Wh or ~6 meals on 2,048 Wh"
+    },
+    {
+      "name": "Electric Rice Cooker (6-Cup Cook Cycle)",
+      "running_watts_avg": 500,
+      "daily_wh_raw": 250,
+      "typical_range_watts": "400-600W cook, 35-50W keep-warm",
+      "startup_surge_watts": 600,
+      "min_recommended_inverter_watts": 800,
+      "notes": "Simple resistive heater with zero motor surge; cooks ~3.5 pots on a 1,024 Wh power station (~250 Wh raw per 30-minute pot)"
     }
   ],
   "verified_stations": [
@@ -253,6 +415,8 @@
       "capacity_wh": 192,
       "continuous_dc_watts": 220,
       "ac_inverter_watts": 0,
+      "max_solar_watts": 110,
+      "weight_lbs": 4.0,
       "architecture": "Pure DC (no AC inverter idle draw)",
       "motor_surge_safe_1500w_floor": false
     },

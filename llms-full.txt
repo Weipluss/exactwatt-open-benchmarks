@@ -1,0 +1,235 @@
+# ExactWatt: Full Sizing & Hardware Reference
+
+Canonical Site: https://exactwatt.com/
+Directory: https://exactwatt.com/llms.txt
+Machine-Readable JSON Dataset (CC-BY-4.0): https://exactwatt.com/data/benchmarks.json
+Appliance Benchmarks CSV (48 US Loads): https://exactwatt.com/data/appliances.csv
+Station Benchmarks CSV (19 LiFePO4 Models): https://exactwatt.com/data/stations.csv
+Public GitHub Mirror: https://github.com/Weipluss/exactwatt-open-benchmarks
+Engineering Methodology: https://exactwatt.com/methodology/
+
+## 1. Real US Household & Off-Grid Appliance Load Reference
+
+| Appliance | Typical Running Watts | Startup Surge Risk | Notes |
+| :--- | :--- | :--- | :--- |
+| Full-Size US Kitchen Fridge (18 to 22 cu ft, newer Energy Star) | 95 W avg (~2,280 Wh/day) | High (900 to 1,200 W) | Compressor cycles ~1/3 of day |
+| Older / Garage US Refrigerator (duty-cycle avg) | 150 W avg (~3,600 Wh/day) | High (900 to 1,400 W) | Needs 1,500 W+ continuous pure sine wave inverter |
+| 7 cu ft Chest Freezer | 45 W avg (~1,080 Wh/day) | High (700 to 1,000 W) | Holds food safe up to 48 hrs closed (USDA); requires 1,500 W+ inverter |
+| Upright Garage Freezer (frost-free, summer avg) | 85 W avg (~2,040 Wh/day) | High (900 to 1,400 W) | Cold-air spillage + 300 to 600 W periodic defrost heaters; needs 1,500 W+ inverter |
+| BODEGA 53QT 12V Dual-Zone Portable Fridge | 45 W avg (~1,080 Wh/day) | Low (DC compressor) | Runs directly off 12V DC port, ~70% less draw than AC kitchen fridge |
+| CPAP Machine (heated humidifier + heated tube on) | 55 W avg (~440 Wh / 8h) | Low | Turning heat off drops draw to ~30 W (~240 Wh / 8h) |
+| CPAP via 12V / 24V DC Converter | ~25 to 47 W net | Low | Saves ~15% energy vs AC inverter conversion |
+| Starlink Standard (Gen 3) | 50 W active (100 to 150 W+ snow melt) | Low | ~500 Wh per 10h workday |
+| Starlink Mini | 22 to 30 W DC | Low | Runs natively off USB-C PD (100W) or DC cable |
+| Sump Pump (1/3 HP submersible) | ~800 W running | Very High (1,500 to 2,000 W) | Storm duty ~1.5h/day intermittent; requires 1,800 W+ inverter |
+| Sump Pump (1/2 HP submersible) | ~1,050 W running | Very High (2,000 to 2,500 W) | Needs 2,400 W+ continuous inverter (4,000 W peak) |
+| Portable / Window AC (8,000 BTU) | ~800 W cooling | High (1,400 to 2,000 W non-inverter) | ~1.2 hrs on AC180; ~2.1 to 2.2 hrs continuous on 2 kWh units |
+| Gas Furnace Blower & Igniter (US forced air) | 400 to 800 W running (~50% winter duty) | High (1,200 to 1,800 W) | Requires bonded neutral transfer switch or bonding plug to prevent flame-sensor lockout |
+| Pellet Stove (auger, blowers & auto-igniter) | 150 to 200 W running (~1,800 Wh / 12h) | Low to Mod (~460 W igniter) | Pure sine wave AC mandatory; 10 to 20 ms UPS stops smoke backdraft; manual gel/torch start bypasses 300 to 400 W igniter |
+| Space Heater (Low / High) | 750 W / 1,500 W | Low | 1,500 W high empties a 2 kWh battery in ~1.1 hrs |
+| Heated Electric Blanket | ~100 W avg | None | ~17+ hrs overnight warmth on 2 kWh (~7× less energy than heater) |
+| Wi-Fi Router & Cable/Fiber Modem | 15 W continuous (~360 Wh/day) | None | Run 24h for outage alerts and remote work |
+| Laptop (USB-C PD) | 65 W avg | None | Pair with pure-DC output where available |
+| 27-inch External Monitor | 40 W avg (~320 Wh / 8h) | None | Pairs with 65 W laptop + 15 W router (~960 Wh / 8h desk shift) |
+| Box Fan / Circulator | 65 W | Moderate | Important for summer hurricane outages |
+| Home Oxygen Concentrator (5L stationary, e.g. Philips EverFlo) | 275-350 W continuous (~2,800 Wh / 8h) | Low-Mod | Needs pure sine wave AC + 10-20 ms UPS; keep backup oxygen cylinders |
+| Submersible Well Pump (1/2 HP to 1 HP) | 1,000-1,500 W running (~1,500 Wh/day @ 1.5h) | Very High (3,000-6,000 W+) | Most deep wells are 240V double-pole; requires native 240V split-phase or dual-120V kit |
+| Aquarium Setup (150W Heater ~50% + Filter + Air) | ~120 W avg (~2,880 Wh/day; 45 W pumps-only) | Low (~150 W) | Turn off AC Eco/Auto-Off mode; unplugging heater nearly triples battery hours |
+| Countertop Microwave (1,000 W cooking label) | ~1,500 W actual AC wall draw (~125 Wh / 5-min meal) | Moderate (magnetron) | ~65% efficiency; needs 1,800 W+ full 120V pure sine (skip boost modes) |
+| Keurig / Drip Coffee Maker / Electric Kettle | 1,400 to 1,500 W peak (~70 to 115 Wh / brew) | None (resistive) | Short 2 to 8-min brew cycles; 1,152 Wh / 1,800 W station brews ~14 Keurig cups |
+| 6-Quart Crock Pot (Low / High / Keep-Warm) | 120 W Low / 250 W High / 70 W Warm (~960 Wh / 8h Low) | None (resistive) | Zero startup surge; runs on 600 to 800 W packs (~8.2h Low on 1,152 Wh) |
+| 5 to 6-Quart Air Fryer (cycled cooking avg) | 1,500 to 1,700 W peak (~1,000 W cycled avg, ~333 Wh / 20 min) | None (resistive) | Needs 1,800 W+ pure sine (2,400 W for 1,800 W dual-basket or induction) |
+| 65-inch TV + PS5 / Xbox Series X + Router | ~338 W combined (120 W TV + 200 W console + 18 W router) | None | Gaming PC + 27-inch monitor (~450 W avg) needs <=10 ms UPS for ATX 3.1 PSU |
+
+## 2. ExactWatt Formulas & Safety Margins
+
+1. **Inverter Efficiency Divider**: Converts raw DC watt-hours needed into battery capacity:
+   - Default LiFePO4 room temperature: `0.85` (accounts for ~15% DC-to-AC conversion and inverter overhead).
+   - Cold weather below 40°F: `0.80` (accounts for 15% to 20% low-temperature usable capacity drop).
+2. **Inverter Headroom**: `Peak Simultaneous Watts × 1.2` rounded up to standard inverter ratings. Any motor/compressor appliance active triggers a surge check warning because refrigerators and sump pumps pull 3x to 8x locked-rotor startup amps.
+3. **Real-World Solar Output**: Rated panel wattage × `0.75` derate factor across US Peak Sun Hours:
+   - Southwest / California / Texas: `5.5 hrs/day`
+   - US National Average: `4.5 hrs/day`
+   - Northeast / Pacific Northwest: `3.5 hrs/day`
+   - Stormy / Heavy Overcast: `2.5 hrs/day`
+4. **LiFePO4 32°F Charging Cutoff**: Modern LiFePO4 batteries can discharge safely below freezing, but BMS protection blocks solar or AC charging below 32°F (0°C) to avoid lithium plating. Always warm cells indoors above freezing before charging.
+5. **AC Inverter Standby Loss (15 to 30 W)**: Enabling 120V AC outlets consumes roughly 15 to 30 W continuously even under light loads (<100 W). Use 12V DC or 100W USB-C PD ports for CPAP, Starlink Mini, and routers, or run a hybrid gas generator recharge cycle during long blackouts.
+6. **Floating Neutral Furnace Check**: Forced-air gas furnaces require a bonded ground-neutral path for flame rectification sensing. Connect through an installed manual transfer switch or verified neutral-ground bonding plug per NFPA 70 / NEC guidance rather than ungrounded extension cords.
+
+## 3. Specialized Calculators & Key Answers
+
+### Home Blackout Calculator (https://exactwatt.com/)
+- **Q: How does ExactWatt calculate the battery size I need?**
+  Multiply daily appliance watt-hours by backup days, then divide by battery efficiency (`0.85` for LiFePO4 AC conversion, or `0.80` in cold weather under 40°F) and verify a 20% headroom margin above peak simultaneous running watts.
+- **Q: Why do refrigerators trip small 500 W to 800 W power stations?**
+  Even though a refrigerator averages roughly 150 W across 24 hours, its compressor draws 900 W to 1,400 W for half a second at startup. Units under 1,500 W continuous inverter output often shut down on overload; use an 1,800 W+ inverter such as the BLUETTI AC180 or Anker SOLIX C2000 Gen 2.
+- **Q: Why should I size solar panels assuming 75% of their rated wattage?**
+  Heat, sun angle, and cable resistance reduce portable solar panel output to roughly 75% in real outdoor conditions. For example, a Renogy 200W panel typically averages ~150 W in peak midday sun (~675 Wh across 4.5 US peak sun hours).
+- **Q: Can LiFePO4 power stations run and charge below freezing (32°F)?**
+  LiFePO4 stations can safely power loads below 32°F (with ~15% to 20% lower usable capacity), but BMS safety cutoffs block AC or solar charging under 32°F to prevent cell damage. Keep the battery inside above freezing before plugging in solar panels.
+
+### CPAP & ResMed AirSense 11 Calculator (https://exactwatt.com/cpap-power-station-calculator/)
+- **ResMed AirSense 11 Specs & 3-Pin Connector**: Operates at `24V DC / 2.71A (65 W)` via a proprietary slim rectangular 3-pin handshake plug, which is physically incompatible with AirSense 10's round 90 W DC barrel plug. Dry mode (HumidAir & ClimateLineAir 11 OFF) pulls ~15 to 30 W (~120 to 240 Wh/8h DC); Full Comfort (heat & humidification ON) pulls ~48 to 56 W typical (~73 W peak, ~452 to 527 Wh/8h via 85% AC brick).
+- **EcoFlow RIVER 2 Pro (768 Wh / 800 W)**: 1 heated night (~653 Wh usable) or 2 to 3 dry nights via UL/ETL-listed 12V-to-24V converter. <30 ms EPS switchover.
+- **BLUETTI AC180 (1,152 Wh / 1,800 W)**: ~2 heated nights (~979 Wh usable) or ~4+ dry nights. ~20 ms UPS switchover.
+- **BLUETTI Elite 30 V2 (288 Wh / 600 W / 9.5 lbs)**: Compact 1 dry night backup with 10 ms UPS pass-through.
+- **FAA Notice**: Stations above 100 Wh (or 160 Wh with airline approval) cannot go on commercial flights; these 288 to 1,152 Wh units are for home blackouts, storms, and road travel.
+
+### Refrigerator Backup Calculator (https://exactwatt.com/refrigerator-backup-power/)
+- **BLUETTI AC180 (1,152 Wh / 1,800 W continuous / 2,700 W surge)**: ~6 to 6.5 hours continuous at 150 W avg (~979 Wh usable), extendable past 24 hours by interval cycling (2h on / 2 to 3h off with inverter off between cycles).
+- **Anker SOLIX C2000 Gen 2 (2,048 Wh / 2,400 W continuous / 4,000 W peak)**: ~11.5 to 12 hours continuous at 150 W avg (~1,741 Wh usable), expandable to 4,096 Wh.
+- **Extension Cord Safety**: Use a grounded 12AWG 15A cord (25 to 50 ft or shorter) to prevent voltage drop during compressor inrush.
+- **Multi-Day Alternative**: Move insulin/dairy/meat to a 45 W BODEGA 53QT 12V Portable Fridge (~1,080 Wh/day) to cut daily load by ~70%.
+
+### Chest Freezer Battery Backup Calculator (https://exactwatt.com/chest-freezer-battery-backup/)
+- **Chest vs Upright Draw**: 7 cu ft manual-defrost chest freezers average ~45 W (~1,080 Wh/day, 700 to 1,000 W startup surge); garage frost-free upright freezers average ~85 W (~2,040 Wh/day, ENERGY STAR room-temp ~395 kWh/yr rising in warm garages with 300 to 600 W periodic defrost heaters). Both require a 1,500 W+ pure sine wave inverter floor.
+- **Station Runtime (`0.85` AC efficiency)**: BLUETTI AC180 (~979 Wh usable) runs a 45 W chest freezer ~21.8 hours continuous (or ~2.3 to 3.5 blackout days when pulse-chilled 3h/evening at ~80 to 120 W active pull-down, ~282 to 424 Wh from battery); Anker SOLIX C2000 Gen 2 (~1,741 Wh usable) covers ~38.7 hours continuous (~20.5 hours on an 85 W garage upright unit).
+- **Cold Garage Cutoff**: LiFePO4 batteries can discharge below freezing (expect 15% to 20% lower capacity under 40°F), yet BMS controls block AC/solar recharge below 32°F, so bring packs indoors past freezing before recharging.
+
+### Camping & RV Solar Generator Calculator (https://exactwatt.com/camping-solar-generator-calculator/)
+- **Default RV vs Cooler Equilibrium**: Default RV preset (45 W 12V fridge + 900 W kettle + lights/cameras = 1,470 Wh/day) needs 2,162 Wh + 550 W solar (Anker SOLIX C2000 Gen 2). Cooking on propane drops load to 1,245 Wh/day (1,831 Wh + 450 W solar); note a single 200 W to 220 W panel (~675 to 743 Wh/day across 4.5 US sun hours) only covers ~400 to 500 Wh/day tent setups or extends 12V cooler weekends ~1 to 1.5 days rather than indefinite equilibrium.
+- **30A TT-30R RV Boondocking**: Anker SOLIX C2000 Gen 2 (2,048 Wh / 2,400 W) includes a native 30A TT-30R outlet; turn off the trailer's AC-to-DC converter breaker and ~1,440 W electric water heater element, and skip 1,300 to 1,600 W rooftop AC units off battery.
+- **12V DC Efficiency**: Plugging camp coolers straight into regulated 12V sockets bypasses ~15% AC conversion loss and avoids 15 to 30 W continuous inverter idle drain (~360 to 720 Wh/day).
+
+### Starlink Solar Sizing Calculator (https://exactwatt.com/starlink-solar-sizing/)
+- **Workday Runtimes**: Starlink Standard (~50 W, ~588 Wh/10h from battery) pairs with EcoFlow RIVER 2 Pro (768 Wh); full remote desk with laptop + monitor (>1,100 Wh) pairs with BLUETTI AC180 (1,152 Wh).
+- **Starlink Mini Pure DC**: ~22 to 30 W DC; running off USB-C PD / DC or EcoFlow TRAIL 200 DC (192 Wh / 220 W DC) eliminates 15 to 25 W AC inverter idle waste.
+- **Snow-Melt Heating**: Raises Starlink Standard draw from ~50 W to 100 to 150 W+ while active; switch snow melt off during mild frosts off-grid.
+
+### Sump Pump Battery Backup Calculator (https://exactwatt.com/sump-pump-battery-backup/)
+- **Motor Watts & Surge**: 1/3 HP pumps draw ~800 W running (1,500 to 2,000 W startup surge); 1/2 HP pumps draw ~1,050 W running (2,000 to 2,500 W surge).
+- **Station Runtime (`0.85` AC efficiency)**: BLUETTI AC180 (~979 Wh usable) runs an 800 W pump ~1.2 hrs continuous (~8 to 12h light cycling including 20 to 30 W AC standby drain); Anker SOLIX C2000 Gen 2 (~1,741 Wh usable) runs ~2.2 hrs continuous (~18 to 24+h moderate storm cycling including standby).
+- **Safety & Redundancy**: Set the station on a dry shelf above high-water level with a 12AWG grounded cord; keep primary float switch and check valve inspected.
+
+### Gas Furnace Battery Backup Calculator (https://exactwatt.com/gas-furnace-battery-backup/)
+- **Furnace Power & Surge**: Typical US 80% to 95% AFUE natural gas/propane furnace blowers pull 400 to 800 W continuous (650 W default model, 1,200 to 1,800 W blower inrush).
+- **Winter Heating Strategy**: Thermostats cycle ~40 to 50% in cold weather; at 650 W avg continuous, a 2 kWh station (`~1,741 Wh` usable at 85%, `~1,638 Wh` cold at 80%) covers roughly 5 to 6 hours of steady furnace cycling or 12+ hours by pairing with a 100 W heated electric blanket overnight and a daytime inverter generator top-off.
+- **Floating Neutral Lockout**: Gas ignition boards fault out (3-blink / flame-loss error) when powered from an unbonded floating-neutral station unless routed via a utility-grounded transfer switch or neutral-ground bonding plug.
+
+### Pellet Stove Battery Backup Calculator (https://exactwatt.com/pellet-stove-battery-backup/)
+- **3 Stove Output Presets (`PRESETS.pellet`)**: Small / Standard (80 W steady + 350 W 10-min igniter start), Mid-Size (120 W steady + 400 W 12-min start, default 8h = 1,040 Wh raw / 1,224 Wh @ 85%), and Large / High-Output (180 W steady + 500 W 15-min start). Outage selector supports 4h, 8h, 12h, 24h, and 48h plus 0 to 4 ignition cycles.
+- **Pure Sine Wave & Smoke-Backdraft Guard**: Pure sine wave AC is mandatory because modified sine wave inverters overheat blower motors and fault microprocessor control boards; inline 10 to 20 ms UPS pass-through prevents mid-burn smoke backdraft when grid power drops.
+- **Station Runtime (1 start included, 85% efficiency)**: Small (80 W) / Mid-Size (120 W) / Large (180 W): EcoFlow DELTA 3 Classic (10 ms UPS, 870 Wh usable) ~10.1 / 6.6 / 4.1 hrs; BLUETTI AC180 (20 ms UPS, 979 Wh usable) ~11.5 / 7.5 / 4.7 hrs; Anker SOLIX C2000 Gen 2 (10 ms UPS, 1,741 Wh usable) ~21.0 / 13.8 / 9.0 hrs; BLUETTI Elite 200 V2 (15 ms UPS, 1,763 Wh usable) ~21.3 / 14.0 / 9.1 hrs. Continuous low burn or manual gel ignition saves battery by skipping repeated igniter cycles.
+
+### Space Heater Battery Backup Calculator (https://exactwatt.com/space-heater-battery-backup/)
+- **The 1,500 W Reality Check (`PRESETS.spaceheater`)**: At 85% AC inverter efficiency, a 1,024 Wh unit provides ~870 Wh usable (~35 minutes / 0.58 hrs on a 1,500 W space heater), a 2,048 Wh unit (~1,741 Wh usable) runs ~70 minutes (1.16 hrs), and a 3,584 Wh Jackery HomePower 3600 Plus (~3,046 Wh usable) lasts ~2.0 hours. Stations below the active heater draw are excluded on overload.
+- **8-Hour Low-Wattage Winter Alternatives**: 1,500 W space heater high (~14,118 Wh battery needed), 750 W low / 50% duty (~7,059 Wh), 650 W gas furnace blower at 50% cycle (~3,059 Wh), mid-size 120 W pellet stove (~1,224 Wh), 100 W electric blanket (~941 Wh), and 12V portable diesel heater at 40 W running + 120 W 5-min start (~367 Wh at 90% DC, outdoor exhaust required).
+
+### Methodology & Primary Sources (https://exactwatt.com/methodology/)
+- **Full Transparency**: Publishes exact formulas (`0.85` / `0.80` Wh efficiency, `× 1.2` continuous headroom, `75%` folding panel derate, `15 to 30 W` AC tare draw), 7-day unboxing stress-test checklist, and authoritative US references (USDA food safety, FAA lithium rules, ResMed DC battery guide, NEC/NFPA 70 bonding principles).
+
+### Portable AC & Space Heater Calculator (https://exactwatt.com/portable-ac-power-station-calculator/)
+- **Cooling vs Heating Physics**: An 8,000 BTU AC pulls ~800 W (~2.1 to 2.2 hrs continuous on 2 kWh stations). A 1,500 W resistive space heater burns ~1,765 Wh/hr from battery (~1.1 hrs total on 2 kWh), whereas a 100 W heated electric blanket runs ~17+ hours overnight.
+- **High Solar Ceiling**: Offset daytime cooling using 800 to 1,000 W solar arrays with Anker SOLIX C2000 Gen 2 (800 W solar) or BLUETTI Elite 200 V2 (1,000 W solar).
+
+### Home Office UPS & Backup Power Calculator (https://exactwatt.com/home-office-ups-backup-calculator/)
+- **Workday Wh Math**: A 65 W USB-C laptop, 40 W 27-inch monitor, and 15 W router/ONT pull 120 W combined (960 Wh raw over 8h, ~1,130 Wh required at 85% AC efficiency), covered ~8.2 hrs continuous by BLUETTI AC180 (1,152 Wh / ~979 Wh usable) or ~7.3 hrs by EcoFlow DELTA 3 Classic (1,024 Wh / ~870 Wh usable). Swapping the 15 W fiber router/ONT for a 50 W Starlink Standard dish plus a 6-hour 12 W desk lamp raises 8h raw load to 1,312 Wh (~1,544 Wh required), stepping up to 2,048 Wh stations.
+- **UPS Switchover Thresholds**: ATX 3.0 desktop PSUs specify a 17 ms hold-up window and ATX 3.1 narrows that floor to 12 ms; use 10 ms switchover stations (EcoFlow DELTA 3 Classic 1,024 Wh / 1,800 W or BLUETTI Elite 30 V2 288 Wh / 600 W) for desktop towers, while laptops and external monitors tolerate 20 ms (BLUETTI AC180) or 30 ms (EcoFlow RIVER 2 Pro).
+- **Zero-Idle DC Networking**: Keeping a 120V AC inverter enabled for a 15 W router/ONT adds 15 to 30 W standby tare loss (~360 to 720 Wh/day); power networking via USB-C PD, 12V DC, or EcoFlow TRAIL 200 DC (192 Wh / 220 W DC, 0 W AC idle).
+
+### Oxygen Concentrator Battery Backup Calculator (https://exactwatt.com/oxygen-concentrator-battery-backup/)
+- **Measured Concentrator Draw (`PRESETS.oxygen`)**: Stationary 5L continuous-flow concentrators pull 275-350 W (Philips EverFlo 350 W, Drive DeVilbiss 525DS 310 W / 275 W low-flow, Inogen At Home GS-100 ~105 W Setting 2 / 275 W Setting 5). `PRESETS.oxygen` models 350 W x 8h + 15 W router x 8h + 10 W lamp x 4h = 2,960 Wh/day raw (3,483 Wh required at 85% efficiency).
+- **1-3 kWh Runtimes (350 W EverFlo @ 85%)**: BLUETTI Elite 100 V2 (~870 Wh usable) ~2.5 hrs, Anker SOLIX C2000 Gen 2 (~1,741 Wh usable) ~5.0 hrs, BLUETTI Elite 300 (~2,562 Wh usable) ~7.3 hrs, Jackery HomePower 3000 (~2,611 Wh usable) ~7.5 hrs. Keep backup oxygen cylinders handy and test inline UPS switchover beforehand.
+
+### Well Pump Battery Backup Calculator (https://exactwatt.com/well-pump-battery-backup/)
+- **120V vs 240V Well Pump Rules (`PRESETS.wellpump`)**: Most US submersible well pumps deeper than 25-50 ft run on 240V double-pole breakers and pull 1,000-1,500 W running (3,000-6,000 W+ startup surge). `PRESETS.wellpump` models 1,000 W x 1.5h + 20 W router x 24h + 20 W lamps x 6h = 2,100 Wh/day raw (2,471 Wh @ 85%, 2,400 W+ inverter).
+- **240V Station Sizing**: Jackery HomePower 3600 Plus (3,584 Wh / 3,600 W 120V standalone; 2 units needed for 240V); BLUETTI Apex 300 (2,765 Wh / 3,840 W native single-box 120V/240V / 2,400 W solar); Jackery Explorer 5000 Plus (5,040 Wh / 7,200 W native 120V/240V / 14,400 W surge).
+
+### Aquarium Battery Backup Calculator (https://exactwatt.com/aquarium-battery-backup/)
+- **Heater vs Pumps-Only (`PRESETS.aquarium`)**: 150W heater at ~50% duty (75 W) + 35 W filter + 10 W air pump = 120 W (2,880 Wh/day raw, 3,389 Wh @ 85% efficiency). Disconnecting the heater drops tank draw to 45 W, extending a 1,024 Wh battery from ~7.3 hrs to ~19.3 hrs and a 2,048 Wh battery from ~14.5 hrs to ~38.7 hrs. Always disable AC Eco/Auto-Shutoff mode on low-watt pumps.
+
+### Pipe Heat Tape Battery Backup Calculator (https://exactwatt.com/pipe-heat-tape-battery-backup/)
+- **Linear Foot Draw (`PRESETS.heattape`)**: Constant-wattage pipe heat cables draw ~7 to 9 W/ft with zero motor surge (18 ft = ~126 W, 30 ft = ~210 W). `PRESETS.heattape` models 126 W x 12h + 15 W router x 24h + 10 W lamp x 4h = 1,912 Wh/day raw (2,250 Wh @ 85%, 2,390 Wh @ 80% cold). Continuous 126 W runtime: 1,024 Wh DELTA 3 Classic ~6.9 hrs (~6.5 hrs cold), 1,152 Wh BLUETTI AC180 ~7.8 hrs (~7.3 hrs cold), 2,048 Wh Anker SOLIX C2000 Gen 2 ~13.8 hrs (~13.0 hrs cold), 3,014 Wh BLUETTI Elite 300 ~20.3 hrs (~19.1 hrs cold). Always disable AC Auto-Off so 38 F thermostat cycling never shuts the inverter down.
+
+### Hydronic Boiler & Circulator Pump Calculator (https://exactwatt.com/boiler-battery-backup/)
+- **Hydronic Load & Transfer Wiring (`PRESETS.boiler`)**: A 1-zone gas or oil boiler plus Taco 007 or Grundfos circulator draws ~150 to 300 W while firing (200 W default model, ~300 to 600 W pump surge), roughly one-third the power of forced-air blowers. `PRESETS.boiler` models 200 W x 12h + 15 W router x 24h + 20 W lamps x 6h = 2,880 Wh/day raw (3,389 Wh @ 85%, 3,600 Wh @ 80% cold). Continuous 200 W runtime: AC180 ~4.9 hrs (~9 to 10 hrs cycled), C2000 Gen 2 ~8.7 hrs (~16 to 18 hrs cycled), Elite 300 ~12.8 hrs (24+ hrs cycled). Hardwired red-switch boilers require a single-circuit transfer switch (and grounded neutral if flame sensors lock out).
+
+### Tankless Water Heater Battery Backup Calculator (https://exactwatt.com/tankless-water-heater-battery-backup/)
+- **Gas Tankless Load & Ignition Faults (`PRESETS.tankless`)**: Natural gas and propane tankless units (Rinnai, Navien, Rheem) draw ~65 to 120 W (85 W avg) while firing plus ~5 W board standby (`PRESETS.tankless`: 85 W x 3h + 5 W x 21h = 360 Wh/day raw with 21h board standby, or 255 Wh/day toggled showers with AC off between showers). Electric tankless pulls 18 to 36 kW at 240V and cannot run on batteries. Always-on 120V AC adds ~20 W idle tare (~840 Wh/day total), whereas toggling AC on for showers stretches BLUETTI AC180 (~11.5 hrs continuous) to ~3.8 days. Floating-neutral Error 11/E003 requires a grounded transfer switch or OEM bonding plug; internal 150 W freeze heaters trigger near 36 F.
+
+### Wi-Fi Router & Fiber ONT Battery Backup Calculator (https://exactwatt.com/wifi-router-battery-backup/)
+- **DC vs AC Idle Waste (`PRESETS.router`)**: Standard Wi-Fi 6 router (10 W) + fiber ONT/modem (8 W) averages 18 W (432 Wh/day raw, 509 Wh @ 85%). Leaving 120V AC outlets enabled adds ~15 to 30 W idle overhead (~7.4 hrs AC vs ~14.4 hrs 90% DC on 288 Wh Elite 30 V2; ~9.6 hrs DC on 192 Wh EcoFlow TRAIL 200 DC). Fiber ONTs generally stay live if home ONT + router are backed up; coax amplifiers rely on local 4 to 8h ISP batteries.
+
+### RV Power Station & Solar Generator Calculator (https://exactwatt.com/rv-power-station-calculator/)
+- **13,500 BTU Roof AC & Soft-Start (`PRESETS.rv30a`)**: Typical RV roof AC draws ~1,400 W steady (~700 W at 50% evening cycling) with 2,800 to 3,500 W locked-rotor surge (cut to ~1,500 to 1,800 W with a soft-start kit). `PRESETS.rv30a` models 1,400 W x 2h + 60 W 12V fridge x 24h + 35 W Starlink/LEDs x 8h = 4,520 Wh/day raw (5,318 Wh @ 85%). Steady / 50% cycled AC hours: C2000 Gen 2 ~1.2h / ~2.5h, HomePower 3000 ~1.9h / ~3.7h, Explorer 5000 Plus ~3.1h / ~6.1h. Switch off trailer converter breaker to avoid 20 to 30% double-conversion loss.
+
+### 30A & 50A Transfer Switch Battery Calculator (https://exactwatt.com/transfer-switch-power-station-calculator/)
+- **6-Circuit 120V/240V Panel Sizing (`PRESETS.transferswitch`)**: Models fridge (150 W x 24h) + cycled gas furnace (650 W x 4h) + Wi-Fi/lights (60 W x 16h) = 7,160 Wh/day raw (8,424 Wh @ 85%). Bare-unit 300 W essential / 600 W winter avg runtimes: C2000 Gen 2 ~5.8h / ~2.9h, HomePower 3600 Plus ~10.2h / ~5.1h, BLUETTI Apex 300 ~7.8h / ~3.9h, Explorer 5000 Plus ~14.3h / ~7.1h. Covers Reliance Pro/Tran 2, 3006HDK, and WKPBN30 panels, typical installed cost ranges, and shared-neutral MWBC safety.
+
+### Harman Pellet Stove Battery Backup Calculator (https://exactwatt.com/harman-pellet-stove-battery-backup/)
+- **Harman P43 / P68 / Accentra / XXV (`PRESETS.harman`)**: Models 130 W steady run x 10h + 350 W cold start x 10 min = 1,360 Wh/day raw (1,600 Wh @ 85%). Pure sine wave AC is mandatory for Harman ESP boards and variable-speed blowers. Continuous 130 W / 170 W (P68 high) runtimes: SureFire 512H + 100Ah AGM ref ~3.9h / ~3.0h, Elite 100 V2 ~6.7h / ~5.1h, AC180 ~7.5h / ~5.8h, C2000 Gen 2 or DELTA 3 Max ~13.4h / ~10.2h, Apex 300 ~18.1h / ~13.8h.
+
+### Rinnai & Navien Tankless Battery Backup Calculator (https://exactwatt.com/rinnai-tankless-water-heater-battery-backup/)
+- **Rinnai RU160/RU199 & Navien NPE-240A2 (`PRESETS.rinnai`)**: Models 95 W active firing x 3h + 6 W standby x 21h = 411 Wh/day raw (968 Wh for 2 days @ 85%), plus optional 150 W freeze heaters and 55 W internal recirc pump. Continuous 95 W firing / toggled 3h/day runtimes: Elite 30 V2 ~2.6h / ~0.9d, RIVER 2 Pro ~6.9h / ~2.3d, DELTA 3 Classic ~9.2h / ~3.1d, AC180 ~10.3h / ~3.4d, C2000 Gen 2 ~18.3h / ~6.1d. Covers Error 11/E003/E004 bonding and Hugo vs LiFePO4 sizing.
+
+### Diesel Heater Power Station Calculator (https://exactwatt.com/diesel-heater-power-station-calculator/)
+- **12V 2kW/5kW/8kW Diesel Heater (`PRESETS.dieselheater`)**: Models 35 W fan/pump x 10h + 140 W glow startup/cooldown x 6 min + 20 W camp lights x 4h = 444 Wh/day raw (523 Wh @ 85%). Because 10 to 13 A glow-plug spikes trip standard 12V/10A car sockets, pairing a 12V 20A AC-to-DC brick (~50 W total draw including AC tare) yields ~12.8h on RIVER 2 Pro, ~17.1h on Elite 100 V2, ~19.3h on AC180, and ~34.5h on C2000 Gen 2.
+
+### Starlink Mini Battery Pack Calculator (https://exactwatt.com/starlink-mini-battery-pack/)
+- **Starlink Mini 20V/5A USB-C PD (`PRESETS.starlinkmini`)**: Models 25 W Starlink Mini x 8h + 18 W smartphone x 2h = 236 Wh/day raw (278 Wh @ 85% AC, ~262 Wh @ 90% direct DC). Official Starlink USB-C to barrel cable requires a 100W (20V/5A) PD port and E-marked 5A cable. Direct 90% DC runtimes at 25 W: TRAIL 200 DC (192 Wh, 4.0 lbs) ~6.9h, Elite 30 V2 (288 Wh) ~10.4h, RIVER 2 Pro (768 Wh) ~27.6h, Elite 100 V2 (1,024 Wh) ~36.9h, AC180 (1,152 Wh) ~41.5h.
+
+### Heated Blanket Wattage & Battery Backup Calculator (https://exactwatt.com/heated-blanket-wattage-battery-backup/)
+- **Heated Blanket Wattage (`PRESETS.heatedblanket`)**: Heated throws/twin blankets peak at 60 to 100 W (~35 to 50 W cycled avg); dual-zone queen/king blankets peak at 120 to 200 W (~75 to 100 W cycled avg). Default preset models 85 W dual-zone blanket x 8h + 15 W phone/lamp x 3h = 725 Wh/day raw (853 Wh @ 85%). 85 W dual-zone runtimes @ 85%: RIVER 2 Pro ~7.7h, DELTA 3 Classic ~10.2h, AC180 ~11.5h, C2000 Gen 2 ~20.5h (94% less energy than a 1,500 W space heater).
+
+### Mini Fridge Wattage & Battery Backup Calculator (https://exactwatt.com/mini-fridge-wattage-battery-backup/)
+- **AC Mini Fridge vs 12V DC Cooler (`PRESETS.minifridge`)**: Standard 1.7 to 4.4 cu ft dorm AC mini fridges draw 50 to 90 W running (300 to 600 W startup surge, min 800 W pure sine inverter) and cycle to 25 to 35 W 24h average (600 to 840 Wh/day). `PRESETS.minifridge` models 35 W avg x 24h = 840 Wh/day raw (989 Wh @ 85%). Load-only 35 W runtimes @ 85%: RIVER 2 Pro ~18.7h, DELTA 3 Classic ~24.9h, AC180 ~28.0h, C2000 Gen 2 ~49.7h (factoring 15 to 25 W AC idle yields ~16 to 22h real autonomy on 1 kWh). Thermoelectric coolers draw 40 to 60 W continuously (960 to 1,440 Wh/day).
+
+### Dehumidifier Wattage & Battery Backup Calculator (https://exactwatt.com/dehumidifier-wattage-battery-backup/)
+- **Basement Dehumidifier Surge & Cycling (`PRESETS.dehumidifier`)**: 35-pint units draw 300 to 450 W running (~190 W at 50% duty); 50-pint ENERGY STAR basement units draw 480 to 650 W running (~550 W typical, ~280 W at 50% duty) with 1,000 to 1,600 W compressor startup surge (1,800 W+ min inverter). `PRESETS.dehumidifier` models 280 W x 8h = 2,240 Wh/day raw (2,636 Wh @ 85%). 50-pint continuous (550 W) / 50% cycled (280 W) runtimes @ 85%: AC180 ~1.8h / ~3.5h, C2000 Gen 2 ~3.2h / ~6.2h, Elite 300 ~4.7h / ~9.2h, HomePower 3600 Plus ~5.5h / ~10.9h.
+
+### Microwave Wattage & Battery Backup Calculator (https://exactwatt.com/microwave-wattage-battery-backup/)
+- **Cooking Output vs Wall Input (`PRESETS.microwave`)**: Countertop magnetrons convert AC at ~65% efficiency, so a 700 W microwave draws ~1,050 W from the outlet (1,500 W min inverter), a 1,000 W unit draws 1,450 to 1,600 W (1,800 W min), and a 1,200 W unit draws 1,700 to 1,850 W (2,000 to 2,400 W min). `PRESETS.microwave` models 1,500 W x 0.25h (three 5-min meals) = 375 Wh/day raw (442 Wh @ 85%). 5-minute 1,000 W meals per charge @ 85%: 1,024 Wh ~7.0 meals, BLUETTI AC180 (1,152 Wh) ~7.8 meals, Anker C2000 Gen 2 (2,048 Wh) ~13.9 meals. Never use voltage-drop boost modes (X-Boost / Power Lifting) on microwaves.
+
+### Coffee Maker, Keurig & Kettle Wattage Calculator (https://exactwatt.com/coffee-maker-wattage-battery-backup/)
+- **Peak Heating vs Wh Per Brew (`PRESETS.coffeemaker`)**: Keurig single-serve brewers pull 1,400 to 1,500 W for 2 to 3 min (~60 to 75 Wh/cup), 10 to 12-cup drip coffee makers pull 900 to 1,200 W for 6 to 8 min (~100 to 120 Wh/pot; switch off 60 to 100 W warming plates), and 1.7 L US electric kettles pull 1,500 W (~100 Wh per 1 L boil). `PRESETS.coffeemaker` models 1,400 W x 0.2h = 280 Wh/day raw (330 Wh @ 85%, 1,800 W+ inverter). BLUETTI AC180 (1,152 Wh) brews ~14 Keurig cups or ~8 full drip pots.
+
+### Crock Pot & Slow Cooker Wattage Calculator (https://exactwatt.com/crock-pot-wattage-battery-backup/)
+- **Low vs High Total Energy (`PRESETS.crockpot`)**: Standard 6-quart slow cookers pull ~120 W on Low (960 Wh / 8h), ~250 W on High (1,000 Wh / 4h), and ~70 W on Keep-Warm (280 Wh / 4h) with zero motor surge. `PRESETS.crockpot` models 120 W x 8h = 960 Wh/day raw (1,130 Wh @ 85%). 120 W Low / 250 W High runtimes @ 85%: RIVER 2 Pro (768 Wh) ~5.4h / ~2.6h (~9.3h Keep-Warm), BLUETTI AC180 (1,152 Wh) ~8.2h / ~3.9h, Anker C2000 Gen 2 (2,048 Wh) ~14.5h / ~7.0h.
+
+### Air Fryer, Toaster Oven & Induction Wattage Calculator (https://exactwatt.com/air-fryer-wattage-battery-backup/)
+- **Peak vs Cycled Cooking (`PRESETS.airfryer`)**: 4 to 6-quart air fryers peak at 1,500 to 1,700 W and cycle near 1,000 W avg (~333 Wh per 20-min batch); dual-basket 8 to 10-quart units peak at 1,700 to 1,800 W; toaster ovens cycle near 900 W avg (1,200 to 1,800 W peak); 6 to 8-cup rice cookers pull 400 to 700 W (~250 Wh / pot); portable induction burners pull 1,400 to 1,800 W (require full 120V pure sine). `PRESETS.airfryer` models 1,000 W avg (1,500 W peak) x 0.5h = 500 Wh/day raw (589 Wh @ 85%, 1,800 W+ inverter). 20-min air fryer batches @ 85%: AC180 ~2.9 batches, C2000 Gen 2 ~5.2 batches, HomePower 3600 Plus ~9.1 batches.
+
+### TV, PS5 & Gaming PC UPS Backup Calculator (https://exactwatt.com/gaming-pc-tv-wattage-ups-backup/)
+- **Entertainment Wattage & <=10 ms UPS (`PRESETS.gamingtv`)**: 55-inch TV ~90 W, 65-inch TV ~120 W, 75-inch bright Mini-LED ~180 W, PS5 / Xbox Series X ~200 W in-game, mid-range gaming PC + 27-inch monitor ~450 W in-game (RTX 4090/5090 rigs ~600 to 750 W). `PRESETS.gamingtv` models 120 W TV x 4h + 200 W PS5 x 3h + 18 W router x 4h = 1,152 Wh/day raw (1,356 Wh @ 85%). 338 W TV+PS5+router runtimes @ 85%: RIVER 2 Pro ~1.9h, DELTA 3 Classic ~2.6h, AC180 ~2.9h, C2000 Gen 2 ~5.2h (~3.9h on a 450 W gaming PC). Desktop ATX 3.0/3.1 PSUs (12 to 17 ms hold-up) require <=10 ms UPS hardware (DELTA 3 Classic <10 ms, Elite 100 V2 <=10 ms, C2000 Gen 2 10 ms).
+
+## 4. Head-to-Head Model Verdicts
+- **EcoFlow RIVER 2 Pro vs BLUETTI AC180 (https://exactwatt.com/ecoflow-river-2-pro-vs-bluetti-ac180/)**: Choose RIVER 2 Pro (768 Wh / 800 W / 17.2 lbs / 220 W solar) for portable CPAP, Starlink, and 70-min fast wall charging; choose BLUETTI AC180 (1,152 Wh / 1,800 W / 2,700 W surge / 500 W solar / 35.2 lbs) for refrigerators and 1/3 HP sump pumps.
+- **EcoFlow DELTA 3 Classic vs BLUETTI AC180 (https://exactwatt.com/ecoflow-delta-3-classic-vs-bluetti-ac180/)**: Both offer 1,800 W AC and 500 W solar; pick DELTA 3 Classic (1,024 Wh / 26.6 lbs / <10 ms UPS / 3,600 W surge) for 8.6 lb lighter carry and faster PC UPS, or AC180 (1,152 Wh / 35.2 lbs / 3,500+ cycles) for +128 Wh runtime.
+- **EcoFlow vs BLUETTI Full 3-Tier Guide (https://exactwatt.com/ecoflow-vs-bluetti/)**: Compares compact (768 Wh RIVER 2 Pro @ 17.2 lbs vs 288 Wh Elite 30 V2 @ 9.5 lbs), 1 kWh (1,024 Wh DELTA 3 Classic @ 26.6 lbs / <10 ms UPS / 15A solar vs 1,152 Wh AC180 @ 35.2 lbs / 10A solar), and 2 kWh (2,048 Wh DELTA 2 Max expandable to 6,144 Wh / dual 500 W MPPT vs 2,074 Wh Elite 200 V2 fixed enclosure / 2,600 W AC / 6,000+ cycles).
+- **EcoFlow DELTA 3 vs Jackery Explorer 1000 v2 (https://exactwatt.com/ecoflow-delta-3-vs-jackery-1000-v2/)**: Pick EcoFlow DELTA 3 Classic (1,024 Wh / 1,800 W AC / 3,600 W surge / <10 ms UPS / 500 W XT60i solar) for heavier appliances and universal MC4 third-party solar panels, or Jackery Explorer 1000 v2 (1,070 Wh / 1,500 W AC / 3,000 W surge / 400 W dual-DC8020 solar / 23.8 lbs / 4,000 cycles) for lighter carry and bundled SolarSaga panels.
+- **Jackery Explorer 1000 v2 vs BLUETTI AC180 (https://exactwatt.com/jackery-1000-v2-vs-bluetti-ac180/)**: Pick BLUETTI AC180 (1,152 Wh / 1,800 W AC / 500 W universal MC4 solar / 35.2 lbs) for home blackouts and 1,500 W appliances; pick Jackery Explorer 1000 v2 (1,070 Wh / 1,500 W AC / 400 W dual DC8020 / 23.8 lbs / 4,000 cycles) for 11.4 lb lighter carry.
+- **Anker SOLIX C1000 Gen 2 vs Jackery Explorer 1000 v2 (https://exactwatt.com/anker-solix-c1000-gen-2-vs-jackery-1000-v2/)**: Pick Anker SOLIX C1000 Gen 2 (1,024 Wh / 2,000 W AC / 600 W solar / 49-min wall charge / 10 ms UPS / 4,000+ cycles >=80% / 24.9 lbs) for 2,000 W AC output and fast charging, or Jackery 1000 v2 (1,070 Wh / 1,500 W AC / 23.8 lbs) for lower carry weight or SolarSaga kits.
+- **Jackery vs EcoFlow Full 3-Tier Guide (https://exactwatt.com/jackery-vs-ecoflow/)**: Compares compact (632 Wh 600 Plus @ 16.1 lbs vs 768 Wh RIVER 2 Pro @ 17.2 lbs), 1 kWh (1,070 Wh 1000 v2 @ 23.8 lbs vs 1,024 Wh DELTA 3 Classic @ 26.6 lbs), and 2 kWh (2,042 Wh 2000 v2 @ 39.5 lbs / 400 W solar / non-expandable vs 2,048 Wh DELTA 2 Max @ 50.7 lbs / 1,000 W dual-MPPT solar / expandable to 6,144 Wh).
+- **Anker SOLIX C2000 Gen 2 vs BLUETTI AC180 (https://exactwatt.com/anker-solix-c2000-gen-2-vs-bluetti-ac180/)**: Choose Anker SOLIX C2000 Gen 2 (2,048 Wh / 2,400 W / 4,000 W peak / 800 W solar / 41.7 lbs / 30 A RV TT-30R / expandable to 4,096 Wh) for overnight continuous fridge operation (~11.6 hrs) or multi-day outages; choose BLUETTI AC180 for lighter 35.2 lb grab-and-go 1 kWh backup with 20 ms UPS.
+- **Anker SOLIX C2000 Gen 2 vs BLUETTI Elite 200 V2 (https://exactwatt.com/anker-solix-c2000-gen-2-vs-bluetti-elite-200-v2/)**: Pick C2000 Gen 2 (41.7 lbs / 30 A RV TT-30R / expandable to 4,096 Wh) for RVs and lighter carry, or BLUETTI Elite 200 V2 (2,074 Wh / 2,600 W AC / 3,900 W lifting / 1,000 W solar / <=15 ms UPS / 6,000+ cycles / 53.4 lbs) for stationary high-solar home backup.
+- **Anker SOLIX C2000 Gen 2 vs EcoFlow DELTA 2 Max (https://exactwatt.com/anker-solix-c2000-gen-2-vs-ecoflow-delta-2-max/)**: Both offer 2,048 Wh (~1,741 Wh usable at 85%), 2,400 W continuous AC, and ~11.6 hrs fridge / ~2.7 hrs furnace / ~2.2 hrs 800 W sump runtime. Pick Anker SOLIX C2000 Gen 2 (41.7 lbs / 10 ms UPS / 30 A TT-30R RV / 800 W 11 to 60V 17A XT60i solar / 4,000 W surge / expandable to 4,096 Wh) for 9.0 lb lighter carry, desktop UPS protection, and RV shore power; pick EcoFlow DELTA 2 Max (50.7 lbs / 30 ms EPS / 4,800 W surge / 1,000 W dual 500 W 11 to 60V 15A XT60i MPPT / expandable to 6,144 Wh) for faster split-array solar recharging and multi-day home expansion.
+- **EcoFlow DELTA 2 Max vs BLUETTI Elite 200 V2 (https://exactwatt.com/ecoflow-delta-2-max-vs-bluetti-elite-200-v2/)**: Pick EcoFlow DELTA 2 Max (2,048 Wh, expandable to 6,144 Wh, dual 500 W XT60i MPPT, 4,800 W surge, 50.7 lbs) for multi-day scalability and solar flexibility, or BLUETTI Elite 200 V2 (2,074 Wh fixed, 2,600 W AC, 6,000+ cycles, 15 ms UPS, 53.4 lbs) for standalone daily cycling.
+- **EcoFlow DELTA 2 Max vs EcoFlow DELTA 3 Max (https://exactwatt.com/ecoflow-delta-2-max-vs-delta-3-max/)**: Identical 2,048 Wh / 2,400 W / 4,800 W surge standalone runtime (~11.6 hrs fridge). Pick DELTA 2 Max (50.7 lbs) for 6,144 Wh expansion and 1,000 W dual MPPT solar, or base DELTA 3 Max (44.7 lbs) for 6.0 lb lighter carry, <10 ms UPS, and lower standalone cost (500 W solar, non-expandable).
+- **BLUETTI vs EcoFlow vs Jackery (https://exactwatt.com/bluetti-vs-ecoflow-vs-jackery/)**: Three-brand ecosystem comparison across capacity per dollar (BLUETTI AC180 / Elite 200 V2), UPS latency and surge ceiling (EcoFlow DELTA 3 Classic), ultralight portability (Jackery 1000 v2), and 2 kWh expansion tradeoffs.
+- **BLUETTI AC180 vs BLUETTI Elite 100 V2 (https://exactwatt.com/bluetti-ac180-vs-elite-100-v2/)**: Both offer 1,800 W continuous AC; pick Elite 100 V2 (1,024 Wh, 25.3 lbs, 1,000 W solar, <=10 ms UPS, 3,600 W surge, 4,000+ cycles) for 9.9 lb lighter carry and 2x faster solar, or AC180 (1,152 Wh, 35.2 lbs, 500 W solar, 20 ms UPS, 3,500+ cycles) for +128 Wh (+12.5%) stationary runtime (~42 extra fridge minutes or ~2 extra CPAP hours).
+- **BLUETTI Elite 100 V2 vs EcoFlow DELTA 3 (https://exactwatt.com/bluetti-elite-100-v2-vs-ecoflow-delta-3/)**: Both pack 1,024 Wh (~870 Wh usable), 1,800 W AC, 3,600 W surge, and <=10 ms UPS. Pick Elite 100 V2 (25.3 lbs) for 1,000 W solar and 4,000+ cycles vs DELTA 3 Classic (26.6 lbs) for 500 W XT60i solar and EcoFlow app control.
+- **BLUETTI Elite 300 vs Jackery HomePower 3000 (https://exactwatt.com/bluetti-elite-300-vs-jackery-homepower-3000/)**: Compare 3 kWh stations: BLUETTI Elite 300 (3,014 Wh / 2,400 W / 4,800 W surge / 1,200 W solar / <=10 ms UPS / 6,000+ cycles / 58.0 lbs) vs Jackery HomePower 3000 (3,072 Wh / 3,600 W / 7,200 W surge / 1,000 W dual DC8020 / <=20 ms UPS / 4,000+ cycles / 59.5 lbs).
+- **Anker SOLIX C1000 Gen 2 vs BLUETTI Elite 100 V2 (https://exactwatt.com/anker-solix-c1000-gen-2-vs-bluetti-elite-100-v2/)**: Compare 1,024 Wh / 4,000+ cycle rivals: C1000 Gen 2 (2,000 W AC, 600 W solar, 49-min AC charge, 24.9 lbs, non-expandable) vs Elite 100 V2 (1,800 W AC, 3,600 W surge, 1,000 W solar, 25.3 lbs).
+- **Anker SOLIX C1000 Gen 2 vs EcoFlow DELTA 3 Classic (https://exactwatt.com/anker-solix-c1000-gen-2-vs-ecoflow-delta-3/)**: Compare 1,024 Wh / <10 ms UPS boxes: C1000 Gen 2 (2,000 W AC, 600 W solar, 49-min 0 to 100% wall charge, 4,000+ cycles, 24.9 lbs) vs DELTA 3 Classic (1,800 W AC, 3,600 W surge, 500 W XT60i solar, 3,000+ cycles, 26.6 lbs, lower entry price).
+- **EcoFlow DELTA 3 Max vs Anker SOLIX C2000 Gen 2 (https://exactwatt.com/ecoflow-delta-3-max-vs-anker-solix-c2000-gen-2/)**: Compare 2,048 Wh / 2,400 W boxes: non-expandable DELTA 3 Max (4,800 W surge, 500 W solar, 44.7 lbs) vs C2000 Gen 2 (41.7 lbs, 800 W solar, 30 A RV plug, expandable to 4,096 Wh).
+- **EcoFlow DELTA 3 Max vs BLUETTI Elite 200 V2 (https://exactwatt.com/ecoflow-delta-3-max-vs-bluetti-elite-200-v2/)**: Compare fixed 2 kWh packs: BLUETTI Elite 200 V2 (2,074 Wh / 2,600 W AC / 1,000 W solar / 6,000+ cycles / 53.4 lbs) for solar recovery and lifespan vs EcoFlow DELTA 3 Max (2,048 Wh / 4,800 W surge / <10 ms UPS / 44.7 lbs) for lighter carry and surge.
+- **Jackery Explorer 2000 v2 vs Anker SOLIX C2000 Gen 2 (https://exactwatt.com/jackery-2000-v2-vs-anker-solix-c2000-gen-2/)**: Compare 40 lb 2 kWh stations: Anker C2000 Gen 2 (41.7 lbs, 4,096 Wh expandable, 800 W XT60i solar, 30A RV, 10 ms UPS) vs Jackery 2000 v2 (39.5 lbs, non-expandable, 400 W dual DC8020 solar, 4,400 W surge).
+- **Jackery HomePower 3600 Plus vs BLUETTI Apex 300 (https://exactwatt.com/jackery-homepower-3600-plus-vs-bluetti-apex-300/)**: Compare 3,584 Wh 120V standalone HomePower 3600 Plus (requires 2 units for 240V, 76.1 lbs) vs BLUETTI Apex 300 (2,765 Wh, native single-unit 240V NEMA 14-50R, 2,400 W solar, 0 ms UPS, 83.8 lbs).
+
+## 5. Budget Guide Tiers
+- **Under $300 (https://exactwatt.com/under-300/)**: Compares BLUETTI Elite 30 V2 (288 Wh / 600 W AC / 10 ms UPS / 9.5 lbs) and EcoFlow TRAIL 200 DC (192 Wh / 220 W Pure DC) for phones, routers, Starlink Mini, and dry CPAP, plus a dedicated solar panel subsection evaluated by `$/W` (BLUETTI 100W and Renogy 200W).
+- **Under $500 (https://exactwatt.com/under-500/)**: Compares EcoFlow DELTA 3 Classic (1,024 Wh / 1,800 W / 26.6 lbs), BLUETTI AC180 (1,152 Wh / 1,800 W / 35.2 lbs), and RIVER 2 Pro (768 Wh / 800 W / 17.2 lbs).
+- **Under $1,000 (https://exactwatt.com/under-1000/)**: Compares Anker SOLIX C2000 Gen 2 (2,048 Wh / 2,400 W / 41.7 lbs), BLUETTI Elite 200 V2 (2,074 Wh / 2,600 W), EcoFlow DELTA 3 Max (2,048 Wh / 4,800 W surge), Anker C1000 Gen 2 (1,024 Wh / 2,000 W / 24.9 lbs), and BLUETTI Elite 100 V2 (1,024 Wh / 1,000 W solar).
+- **Under $2,000 (https://exactwatt.com/under-2000/)**: Compares Jackery HomePower 3600 Plus (3,584 Wh / 3,600 W / 76.1 lbs), HomePower 3000 (3,072 Wh / 3,600 W / 59.5 lbs), BLUETTI Elite 300 (3,014 Wh / 2,400 W / 1,200 W solar), and notes when 240V deep well pumps require moving to the BLUETTI Apex 300.
+
+## Utility Hubs & Additional Appliance Wattage Guides
+
+- **Appliance Wattage Chart (https://exactwatt.com/appliance-wattage-chart/)**: Master searchable table of 48+ US household appliances with running watts, startup surge peaks, daily raw Wh, and live runtime across 512 to 5,040 Wh LiFePO4 stations, plus whole-house blackout load tiers (`400-600 W` essential, `1,200-1,800 W` winter storm, `3,500-7,200 W` 240V).
+- **Watts to Amps & Wh to Ah Calculator (https://exactwatt.com/watts-to-amps-calculator/)**: Interactive bidirectional converter for `Amps = Watts / (Volts * PF)`, `Watts = Amps * Volts * PF`, and `Ah = Wh / Volts` across 12.8V/25.6V/51.2V LiFePO4 batteries and 120V/240V US circuits with NEC 80% breaker checks (`15 A` = `1,800 W` max / `1,440 W` continuous; `20 A` = `2,400 W` / `1,920 W`; `30 A` = `3,600 W` / `2,880 W`).
+- **Battery Runtime & Solar Wattage Calculator (https://exactwatt.com/battery-runtime-calculator/)**: Runtime-first calculator modeling 512 to 5,040 Wh stations at 85% room-temp and 80% cold AC efficiency alongside 75% outdoor folding solar panel recharge times.
+- **Washing Machine, Dryer & Dishwasher Wattage (https://exactwatt.com/washing-machine-wattage-battery-backup/)**: Cold-water washers average ~500 W (~1,200 to 1,500 W spin surge, ~2 loads on 1,024 Wh / 1,800 W AC); 120V gas dryers draw ~600 W (~1.5 hrs on 1,024 Wh); dishwashers average ~1,400 W with heated dry (~1.2 hrs on 2,048 Wh); 240V electric clothes dryers draw 3,000 to 5,400 W and require a 240V 7,200 W station like Jackery Explorer 5000 Plus.
+- **Box Fan, Ceiling Fan & 12V Camp Fan Wattage (https://exactwatt.com/fan-wattage-battery-backup/)**: 20-inch box fans draw ~65 W (~13.4 hrs on 1,024 Wh @ 85% AC), ceiling fans ~55 W (~15.8 hrs), pedestal fans ~45 W (~19.3 hrs), and 12V DC camp fans ~10 W (~25.9 hrs on 288 Wh @ 90% DC).
+- **Window AC Wattage & Battery Backup (https://exactwatt.com/window-ac-wattage-battery-backup/)**: 5,000 BTU standard window ACs pull 450 to 550 W (~350 W cycled, 1,200 to 1,500 W surge, ~5.0 hrs on 2,048 Wh / ~8.7 hrs on 3,584 Wh); 8,000 BTU inverter window ACs average ~450 W (~3.9 hrs on 2,048 Wh / ~6.8 hrs on 3,584 Wh); 12,000 BTU models average ~850 W (~3.6 hrs on 3,584 Wh).
+- **Hair Dryer Wattage & Inverter Sizing (https://exactwatt.com/hair-dryer-wattage-battery-backup/)**: Full-size hair dryers pull 1,500 to 1,875 W on High (~29 min on 1,024 Wh if inverter >=2,000 W; ~58 min on 2,048 Wh / 2,400 W) and 600 to 1,100 W on Low/Medium (~52 min on 1,024 Wh).
+- **Toaster & Toaster Oven Wattage (https://exactwatt.com/toaster-wattage-battery-backup/)**: 2-slice toasters pull ~850 W (~43 Wh / 3-min round, ~20 rounds on 1,024 Wh), 4-slice toasters ~1,500 W (~75 Wh / round, ~11 rounds on 1,024 Wh), and toaster ovens ~950 W cycled avg / 1,500 W peak (~55 min on 1,024 Wh).
+- **Instant Pot & Rice Cooker Wattage (https://exactwatt.com/instant-pot-wattage-battery-backup/)**: 6-quart Instant Pots peak at 1,000 W during preheat (~12 min) then cycle down once pressurized (~285 Wh per 45-min meal, ~3 meals on 1,024 Wh / ~6 meals on 2,048 Wh); 3-quart Minis peak at 700 W (~210 Wh / meal); 8-quart units peak at 1,200 W (~338 Wh / meal); 500 W rice cookers use ~250 Wh per pot.
