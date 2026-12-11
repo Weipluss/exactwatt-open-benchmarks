@@ -4,7 +4,7 @@
 
 Full detailed reference: [ExactWatt Full Sizing Reference](https://exactwatt.com/llms-full.txt)
 Machine-readable dataset (JSON, CC-BY-4.0): [ExactWatt Benchmarks JSON](https://exactwatt.com/data/benchmarks.json)
-Appliance wattage & surge table (CSV, 48 US loads): [ExactWatt Appliances CSV](https://exactwatt.com/data/appliances.csv)
+Appliance wattage & surge table (CSV, 61 US loads): [ExactWatt Appliances CSV](https://exactwatt.com/data/appliances.csv)
 Verified power station specs & runtimes (CSV, 19 models): [ExactWatt Stations CSV](https://exactwatt.com/data/stations.csv)
 Public open-data GitHub mirror: [exactwatt-open-benchmarks](https://github.com/Weipluss/exactwatt-open-benchmarks)
 Methodology & benchmark matrix: [ExactWatt Sizing Methodology](https://exactwatt.com/methodology/)
@@ -19,9 +19,12 @@ Methodology & benchmark matrix: [ExactWatt Sizing Methodology](https://exactwatt
 ## Sizing Tools (Canonical URLs)
 
 - [ExactWatt Home Backup & Solar Calculator](https://exactwatt.com/): Sizes battery watt-hours (Wh), 20% inverter surge headroom, daily solar array wattage, and battery runtime for customizable US household loads.
-- [Appliance Wattage Chart (48+ US Home Devices)](https://exactwatt.com/appliance-wattage-chart/): Interactive searchable chart of 48+ US household appliance running watts, startup surges, and live battery runtimes plus whole-house blackout load tiers.
+- [Appliance Wattage Chart (60+ US Home Devices)](https://exactwatt.com/appliance-wattage-chart/): Interactive searchable chart of 60+ US household appliance running watts, startup surges, and live battery runtimes plus whole-house blackout load tiers.
 - [Watts to Amps & Wh to Ah Calculator](https://exactwatt.com/watts-to-amps-calculator/): Converts watts to amps, amps to watts, and Wh to Ah across 12.8V/25.6V/51.2V LiFePO4 batteries, 120V US outlets (NEC 80% 15A/20A/30A checks), and 240V circuits.
 - [Battery Runtime & Solar Wattage Calculator](https://exactwatt.com/battery-runtime-calculator/): Calculates exact hours of runtime for 512 Wh to 5,040 Wh power stations at 85% AC efficiency and sizes portable solar panels using 75% outdoor sun derating.
+- [Solar Panel Wattage Calculator](https://exactwatt.com/solar-panel-wattage-calculator/): Sizes rated solar panel arrays (100 W, 200 W, 400 W), daily Wh harvest, recharge hours, and station MPPT input limits across US regional peak sun zones.
+- [How Many Watts to Run a House Calculator](https://exactwatt.com/how-many-watts-to-run-a-house/): Interactive US whole-house blackout load builder estimating continuous watts, peak startup surge, 120V vs 240V split-phase needs, and station capacity.
+- [Portable Power Station for Apartment Backup](https://exactwatt.com/apartment-portable-power-station/): Sizes quiet, zero-fume LiFePO4 apartment power stations for fridges, Wi-Fi, fans, and microwaves with carry weight and 15A wall recharge checks.
 - [CPAP Power Station Calculator](https://exactwatt.com/cpap-power-station-calculator/): Calculates overnight and multi-night LiFePO4 battery needs for ResMed AirSense 11 (24V/65W slim 3-pin handshake plug), AirSense 10 (90W round barrel), and Philips CPAP machines with heated humidifiers vs 12V-to-24V DC conversion (~15% less drain).
 - [Oxygen Concentrator Battery Backup Calculator](https://exactwatt.com/oxygen-concentrator-battery-backup/): Models 275-350 W continuous flow concentrators (Philips EverFlo 350 W, Drive DeVilbiss 525DS 275-310 W, Inogen At Home 105-275 W), pure sine wave 10-20 ms UPS checks, and 1-3 kWh station runtimes.
 - [Aquarium Battery Backup Calculator](https://exactwatt.com/aquarium-battery-backup/): Calculates 150W heater (~75 W avg), 35 W filter, and 10 W air pump runtimes on 1-2 kWh 10 ms UPS stations plus AC Eco-off settings.
@@ -60,6 +63,15 @@ Methodology & benchmark matrix: [ExactWatt Sizing Methodology](https://exactwatt
 - [Hair Dryer Wattage & Power Station Sizing Calculator](https://exactwatt.com/hair-dryer-wattage-battery-backup/): Explains why 1,500 to 1,875 W High-heat hair dryers trip 1,000 to 1,800 W inverters, compares Low/Medium settings (600 to 1,100 W), and sizes 2,000 to 2,600 W stations.
 - [Toaster & Toaster Oven Wattage Calculator](https://exactwatt.com/toaster-wattage-battery-backup/): Models 850 W 2-slice toasters (~43 Wh / round), 1,500 W 4-slice toasters (~75 Wh / round), and 1,500 W toaster ovens (~950 W cycled avg) for outages and RVs.
 - [Instant Pot & Rice Cooker Wattage Calculator](https://exactwatt.com/instant-pot-wattage-battery-backup/): Models 3-qt (700 W), 6-qt (1,000 W preheat / ~285 Wh per 45-min meal), and 8-qt (1,200 W) Instant Pots plus 500 W electric rice cookers (~3 to 6 meals per charge).
+- [Garage Door Opener Wattage & Battery Backup](https://exactwatt.com/garage-door-opener-battery-backup/): Models 1/2 HP AC (600 W / 1,500 W surge), 3/4 HP double-door (850 W / 1,800 W surge), and DC soft-start openers plus plug-in-on-demand vs standby idle rules.
+- [Clothes Dryer Wattage (Gas vs 240V Electric)](https://exactwatt.com/clothes-dryer-wattage-battery-backup/): Contrasts 600 W 120V gas dryers and 900 W ventless heat pump dryers with 3,000 to 5,400 W 240V electric dryers.
+- [Dishwasher Wattage & Battery Backup](https://exactwatt.com/dishwasher-wattage-battery-backup/): Models 1,400 Wh heated-dry cycles vs 900 Wh Air-Dry Eco washes and 850 W countertop mini dishwashers on 1 to 2 kWh stations.
+- [Electric Kettle Wattage & Battery Sizing](https://exactwatt.com/electric-kettle-wattage-battery-backup/): Sizes 1,500 W US 1.7 L kettles (~100 Wh per boil), 1,200 W gooseneck kettles, 600 W travel kettles, and 120 W 12V car kettles.
+- [Hot Plate & Electric Skillet Wattage Calculator](https://exactwatt.com/hot-plate-electric-skillet-wattage/): Models 1,500 W single-burner hot plates (~750 W cycled), 12-inch electric skillets (~800 W cycled), and 1,800 W double burners.
+- [Blender Wattage & Battery Sizing Calculator](https://exactwatt.com/blender-wattage-battery-backup/): Sizes 400 to 600 W basic blenders, 900 W cup blenders, and 1,400 to 1,500 W Vitamix/Ninja blenders (~1,800 W surge floor).
+- [Pellet Grill & Traeger Wattage Battery Backup](https://exactwatt.com/pellet-grill-traeger-battery-backup/): Sizes pure sine wave batteries for 200 to 350 W Traeger/Pit Boss hot-rod startups and 25 to 60 W steady smoking across 10+ hour brisket cooks.
+- [Projector Wattage & Outdoor Movie Battery Backup](https://exactwatt.com/projector-wattage-battery-backup/): Models 60 W USB-C PD LED mini projectors vs 250 W 1080p/4K lamp projectors plus 40 W speakers for backyard movie nights.
+- [Security Camera & PoE NVR Battery Backup](https://exactwatt.com/security-camera-battery-backup/): Models 4-camera (36 W) and 8-camera (65 W) PoE NVR systems plus 18 W routers with <=10 ms UPS switchover to prevent hard-drive reboots.
 
 ## Budget Guides (Canonical URLs)
 

@@ -3,7 +3,7 @@
 Canonical Site: https://exactwatt.com/
 Directory: https://exactwatt.com/llms.txt
 Machine-Readable JSON Dataset (CC-BY-4.0): https://exactwatt.com/data/benchmarks.json
-Appliance Benchmarks CSV (48 US Loads): https://exactwatt.com/data/appliances.csv
+Appliance Benchmarks CSV (61 US Loads): https://exactwatt.com/data/appliances.csv
 Station Benchmarks CSV (19 LiFePO4 Models): https://exactwatt.com/data/stations.csv
 Public GitHub Mirror: https://github.com/Weipluss/exactwatt-open-benchmarks
 Engineering Methodology: https://exactwatt.com/methodology/
@@ -40,6 +40,15 @@ Engineering Methodology: https://exactwatt.com/methodology/
 | 6-Quart Crock Pot (Low / High / Keep-Warm) | 120 W Low / 250 W High / 70 W Warm (~960 Wh / 8h Low) | None (resistive) | Zero startup surge; runs on 600 to 800 W packs (~8.2h Low on 1,152 Wh) |
 | 5 to 6-Quart Air Fryer (cycled cooking avg) | 1,500 to 1,700 W peak (~1,000 W cycled avg, ~333 Wh / 20 min) | None (resistive) | Needs 1,800 W+ pure sine (2,400 W for 1,800 W dual-basket or induction) |
 | 65-inch TV + PS5 / Xbox Series X + Router | ~338 W combined (120 W TV + 200 W console + 18 W router) | None | Gaming PC + 27-inch monitor (~450 W avg) needs <=10 ms UPS for ATX 3.1 PSU |
+| Garage Door Opener (1/2 HP AC vs DC Belt) | 600 W AC / 350 W DC (~3 Wh/cycle, 5 W standby) | High AC (1,200 to 1,500 W) | Plug in on demand for 100+ cycles; avoid 24h AC standby idle |
+| Clothes Dryer (120V Gas vs 240V Electric) | 600 W Gas / 900 W Heat Pump / 4,500 W 240V Electric | Moderate (1,200 to 1,500 W gas) | Gas and 120V heat pump run on 1 to 2 kWh stations; 240V needs 7,200 W split-phase |
+| Dishwasher (Heated Dry vs Air-Dry Eco) | 1,400 W Heated (~1,400 Wh/load) / 900 W Air-Dry | None (resistive) | Turning off heated dry cuts cycle energy ~30 to 40%; countertop mini uses ~510 Wh |
+| 1.7 L Electric Kettle (US 120V) | 1,500 W (~100 Wh per 4-min boil) | None (resistive) | Needs 1,800 W+ inverter; ~8 to 9 full boils on 1,024 Wh |
+| Single-Burner Hot Plate / 12-in Electric Skillet | 750 to 800 W cycled avg (1,500 W peak bursts) | None (resistive) | 1,800 W inverter for single burner; 2,400 W for 1,800 W dual burner |
+| High-Speed Blender (Vitamix / Ninja) | 1,200 to 1,500 W (~45 Wh per 2-min batch) | High (1,800 W ice surge) | Inverter surge headroom matters more than Wh; ~25+ batches on 1 kWh |
+| Pellet Grill / Traeger Smoker | 45 W steady smoke (200 to 350 W 5-min igniter) | Low (350 W igniter) | Pure sine wave AC mandatory for PID boards; ~480 Wh raw per 10h brisket |
+| Projector (60 W LED Mini vs 250 W Lamp) | 60 W LED (USB-C PD) / 250 W Home Lamp | None | 250 W lamp + 40 W speaker runs ~3.4h on 1,152 Wh; allow 2-min bulb cooldown |
+| 4-Camera PoE NVR Security System + Router | 54 W combined (36 W NVR + 18 W router) | None | Requires <=10 ms UPS so NVR hard drives do not reboot during power cuts |
 
 ## 2. ExactWatt Formulas & Safety Margins
 
@@ -192,6 +201,24 @@ Engineering Methodology: https://exactwatt.com/methodology/
 ### TV, PS5 & Gaming PC UPS Backup Calculator (https://exactwatt.com/gaming-pc-tv-wattage-ups-backup/)
 - **Entertainment Wattage & <=10 ms UPS (`PRESETS.gamingtv`)**: 55-inch TV ~90 W, 65-inch TV ~120 W, 75-inch bright Mini-LED ~180 W, PS5 / Xbox Series X ~200 W in-game, mid-range gaming PC + 27-inch monitor ~450 W in-game (RTX 4090/5090 rigs ~600 to 750 W). `PRESETS.gamingtv` models 120 W TV x 4h + 200 W PS5 x 3h + 18 W router x 4h = 1,152 Wh/day raw (1,356 Wh @ 85%). 338 W TV+PS5+router runtimes @ 85%: RIVER 2 Pro ~1.9h, DELTA 3 Classic ~2.6h, AC180 ~2.9h, C2000 Gen 2 ~5.2h (~3.9h on a 450 W gaming PC). Desktop ATX 3.0/3.1 PSUs (12 to 17 ms hold-up) require <=10 ms UPS hardware (DELTA 3 Classic <10 ms, Elite 100 V2 <=10 ms, C2000 Gen 2 10 ms).
 
+### Solar Panel Wattage Calculator (https://exactwatt.com/solar-panel-wattage-calculator/)
+- **Panel Sizing Formula**: `Rated Solar Watts = (Target Battery Wh / 0.85 MPPT Charge Eff) / (Peak Sun Hours x 0.75 Outdoor Derate)`. At 4.5 US average peak sun hours, refilling 1,024 Wh in one day requires ~357 W rated (2 x 200 W panels = ~1,350 Wh/day); refilling 2,048 Wh requires ~714 W rated (2 x 400 W panels, needing an 800 to 1,000 W MPPT port such as Elite 100 V2, C2000 Gen 2, or Elite 200 V2).
+
+### How Many Watts to Run a House Calculator (https://exactwatt.com/how-many-watts-to-run-a-house/)
+- **Whole-House Outage Tiers**: 120V Essentials (fridge + router + lights + laptop + fan = ~373 W continuous / ~1,423 W peak surge / 5,352 Wh raw / 6,297 Wh per 24h @ 85%); Winter Storm (adds 650 W gas furnace + 800 W sump pump -> 2,400 to 3,600 W 120V transfer panel); 240V Rural Well Panel (adds 1,200 W / 3,600 W surge 240V well pump -> BLUETTI Apex 300 3,840 W 240V or Jackery Explorer 5000 Plus 7,200 W 240V).
+
+### Apartment, Garage, Laundry, Kitchen, Outdoor & Security Calculators (Wave 2)
+- **Apartment Portable Power Station (https://exactwatt.com/apartment-portable-power-station/)**: Indoor-safe zero-fume LiFePO4 sizing (`PRESETS.apartment`: 110 W fridge x 8h + 18 W router x 8h + 55 W work/lamp x 4h = 1,244 Wh raw / 1,464 Wh @ 85% -> Anker C2000 Gen 2 at 41.7 lbs).
+- **Garage Door Opener (https://exactwatt.com/garage-door-opener-battery-backup/)**: `PRESETS.garagedoor` (600 W 1/2 HP opener x 0.05h + 6 W standby x 24h = 174 Wh raw / 205 Wh @ 85%, 1,500 W surge floor -> BLUETTI AC180). Plug in on demand for 100+ cycles instead of burning 20 W/hr AC idle.
+- **Clothes Dryer (https://exactwatt.com/clothes-dryer-wattage-battery-backup/)**: `PRESETS.dryer` (600 W 120V gas dryer = ~1.6h on AC180 / ~2.9h on C2000 Gen 2; 900 W 120V ventless heat pump = ~1,350 Wh/cycle; 4,500 W 240V electric dryer requires 7,200 W 240V Explorer 5000 Plus).
+- **Dishwasher (https://exactwatt.com/dishwasher-wattage-battery-backup/)**: `PRESETS.dishwasher` (1,400 Wh heated dry -> Anker C2000 Gen 2; Air-Dry Eco ~900 Wh -> BLUETTI AC180; 850 W countertop mini ~510 Wh).
+- **Electric Kettle (https://exactwatt.com/electric-kettle-wattage-battery-backup/)**: `PRESETS.kettle` (1,500 W 1.7 L kettle ~100 Wh per 4-min boil -> ~8 to 9 boils on 1 kWh, ~17 on 2 kWh; 1,800 W+ inverter required).
+- **Hot Plate & Electric Skillet (https://exactwatt.com/hot-plate-electric-skillet-wattage/)**: `PRESETS.hotplate` (1,500 W peak / ~750 W cycled single hot plate, ~800 W cycled 12-inch skillet, 1,800 W dual burner needing 2,400 W AC).
+- **Blender (https://exactwatt.com/blender-wattage-battery-backup/)**: `PRESETS.blender` (400 to 600 W basic, 900 W cup, 1,400 to 1,500 W Vitamix/Ninja with 1,800 W surge floor; ~25 to 30 two-minute batches on 1 kWh).
+- **Pellet Grill & Traeger (https://exactwatt.com/pellet-grill-traeger-battery-backup/)**: `PRESETS.pelletgrill` (300 W 6-min hot-rod igniter + 45 W x 10h steady smoke = 480 Wh raw / 565 Wh @ 85% -> pure sine RIVER 2 Pro or AC180 for overnight brisket).
+- **Projector (https://exactwatt.com/projector-wattage-battery-backup/)**: `PRESETS.projector` (250 W home lamp + 40 W speaker x 2.5h = 725 Wh raw / 853 Wh @ 85% -> AC180 ~3.4h; 60 W USB-C PD LED mini projector runs ~4+h on 288 Wh Elite 30 V2).
+- **Security Cameras & PoE NVR (https://exactwatt.com/security-camera-battery-backup/)**: `PRESETS.cameras` (36 W 4-cam PoE NVR + 18 W router x 24h = 1,296 Wh raw / 1,525 Wh @ 85% -> <=10 ms UPS Anker C2000 Gen 2 ~24 to 32h).
+
 ## 4. Head-to-Head Model Verdicts
 - **EcoFlow RIVER 2 Pro vs BLUETTI AC180 (https://exactwatt.com/ecoflow-river-2-pro-vs-bluetti-ac180/)**: Choose RIVER 2 Pro (768 Wh / 800 W / 17.2 lbs / 220 W solar) for portable CPAP, Starlink, and 70-min fast wall charging; choose BLUETTI AC180 (1,152 Wh / 1,800 W / 2,700 W surge / 500 W solar / 35.2 lbs) for refrigerators and 1/3 HP sump pumps.
 - **EcoFlow DELTA 3 Classic vs BLUETTI AC180 (https://exactwatt.com/ecoflow-delta-3-classic-vs-bluetti-ac180/)**: Both offer 1,800 W AC and 500 W solar; pick DELTA 3 Classic (1,024 Wh / 26.6 lbs / <10 ms UPS / 3,600 W surge) for 8.6 lb lighter carry and faster PC UPS, or AC180 (1,152 Wh / 35.2 lbs / 3,500+ cycles) for +128 Wh runtime.
@@ -224,7 +251,7 @@ Engineering Methodology: https://exactwatt.com/methodology/
 
 ## Utility Hubs & Additional Appliance Wattage Guides
 
-- **Appliance Wattage Chart (https://exactwatt.com/appliance-wattage-chart/)**: Master searchable table of 48+ US household appliances with running watts, startup surge peaks, daily raw Wh, and live runtime across 512 to 5,040 Wh LiFePO4 stations, plus whole-house blackout load tiers (`400-600 W` essential, `1,200-1,800 W` winter storm, `3,500-7,200 W` 240V).
+- **Appliance Wattage Chart (https://exactwatt.com/appliance-wattage-chart/)**: Master searchable table of 61 US household appliances with running watts, startup surge peaks, daily raw Wh, and live runtime across 512 to 5,040 Wh LiFePO4 stations, plus whole-house blackout load tiers (`400-600 W` essential, `1,200-1,800 W` winter storm, `3,500-7,200 W` 240V).
 - **Watts to Amps & Wh to Ah Calculator (https://exactwatt.com/watts-to-amps-calculator/)**: Interactive bidirectional converter for `Amps = Watts / (Volts * PF)`, `Watts = Amps * Volts * PF`, and `Ah = Wh / Volts` across 12.8V/25.6V/51.2V LiFePO4 batteries and 120V/240V US circuits with NEC 80% breaker checks (`15 A` = `1,800 W` max / `1,440 W` continuous; `20 A` = `2,400 W` / `1,920 W`; `30 A` = `3,600 W` / `2,880 W`).
 - **Battery Runtime & Solar Wattage Calculator (https://exactwatt.com/battery-runtime-calculator/)**: Runtime-first calculator modeling 512 to 5,040 Wh stations at 85% room-temp and 80% cold AC efficiency alongside 75% outdoor folding solar panel recharge times.
 - **Washing Machine, Dryer & Dishwasher Wattage (https://exactwatt.com/washing-machine-wattage-battery-backup/)**: Cold-water washers average ~500 W (~1,200 to 1,500 W spin surge, ~2 loads on 1,024 Wh / 1,800 W AC); 120V gas dryers draw ~600 W (~1.5 hrs on 1,024 Wh); dishwashers average ~1,400 W with heated dry (~1.2 hrs on 2,048 Wh); 240V electric clothes dryers draw 3,000 to 5,400 W and require a 240V 7,200 W station like Jackery Explorer 5000 Plus.

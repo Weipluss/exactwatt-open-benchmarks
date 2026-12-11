@@ -1,6 +1,6 @@
 {
   "dataset_name": "ExactWatt US Home Backup & LiFePO4 Power Station Benchmarks",
-  "version": "2026-12-09",
+  "version": "2026-12-11",
   "canonical_url": "https://exactwatt.com/methodology/",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "formulas": {
@@ -406,6 +406,123 @@
       "startup_surge_watts": 600,
       "min_recommended_inverter_watts": 800,
       "notes": "Simple resistive heater with zero motor surge; cooks ~3.5 pots on a 1,024 Wh power station (~250 Wh raw per 30-minute pot)"
+    },
+    {
+      "name": "Garage Door Opener (1/2 HP AC Chain/Belt Drive)",
+      "running_watts_avg": 600,
+      "daily_wh_raw": 174,
+      "typical_range_watts": "500-750W lift (12-15s/cycle), 4-6W standby",
+      "startup_surge_watts": "1200-1500",
+      "min_recommended_inverter_watts": 1500,
+      "notes": "Each 15-second open/close uses only ~2.5 to 3 Wh, so active lifting is tiny (~30 Wh for 10 cycles); continuous 4-6W receiver standby plus 15-25W AC inverter idle is the main battery drain unless plugged in on demand"
+    },
+    {
+      "name": "Garage Door Opener (3/4 HP Heavy Double-Door AC)",
+      "running_watts_avg": 850,
+      "daily_wh_raw": 186,
+      "typical_range_watts": "750-950W lift, 4-6W standby",
+      "startup_surge_watts": "1600-2000",
+      "min_recommended_inverter_watts": 1800,
+      "notes": "Heavier insulated two-car wood or steel doors draw higher motor startup current; requires an 1,800W+ pure sine inverter"
+    },
+    {
+      "name": "Garage Door Opener (DC Soft-Start Belt Drive)",
+      "running_watts_avg": 350,
+      "daily_wh_raw": 162,
+      "typical_range_watts": "300-400W lift, 4-6W standby",
+      "startup_surge_watts": 600,
+      "min_recommended_inverter_watts": 800,
+      "notes": "Soft-start DC motors (e.g. LiftMaster / Chamberlain battery-ready models) avoid heavy locked-rotor spikes and run on compact 800W+ stations"
+    },
+    {
+      "name": "120V Ventless Heat Pump Clothes Dryer",
+      "running_watts_avg": 900,
+      "daily_wh_raw": 1350,
+      "typical_range_watts": "800-1100W running",
+      "startup_surge_watts": 1500,
+      "min_recommended_inverter_watts": 1800,
+      "notes": "Uses a closed-loop heat pump compressor on standard 120V 15A outlets instead of a 240V resistive coil, cutting wattage by ~75% vs electric dryers (~1,350 Wh per 90-min cycle)"
+    },
+    {
+      "name": "Countertop Portable Mini Dishwasher",
+      "running_watts_avg": 850,
+      "daily_wh_raw": 510,
+      "typical_range_watts": "750-950W heating phase",
+      "startup_surge_watts": 950,
+      "min_recommended_inverter_watts": 1200,
+      "notes": "Plugs into a standard 120V kitchen outlet or 1 kWh power station; uses ~510 Wh over a 35-to-40 minute wash cycle (~1.7 loads on 1,024 Wh)"
+    },
+    {
+      "name": "1.7L Electric Kettle (120V US Standard)",
+      "running_watts_avg": 1500,
+      "daily_wh_raw": 405,
+      "typical_range_watts": "1200-1500W (600W travel models)",
+      "startup_surge_watts": 1500,
+      "min_recommended_inverter_watts": 1800,
+      "notes": "Pure resistive coil draws 1,500W for ~4 minutes per full 1.7L boil (~100 Wh raw per full kettle, or ~40 Wh for two mugs); boils ~8 to 9 full kettles on 1,024 Wh"
+    },
+    {
+      "name": "Single-Burner Electric Hot Plate (Coil / Cast Iron)",
+      "running_watts_avg": 750,
+      "daily_wh_raw": 563,
+      "typical_range_watts": "1000-1500W peak (~750W thermostat cycled)",
+      "startup_surge_watts": 1500,
+      "min_recommended_inverter_watts": 1800,
+      "notes": "Thermostat cycles full 1,500W burner bursts once pan reaches target heat (~563 Wh raw per 45-min meal); double-burner 1,800W models need a 2,200-2,400W inverter"
+    },
+    {
+      "name": "12-Inch Electric Skillet / Frying Pan",
+      "running_watts_avg": 800,
+      "daily_wh_raw": 600,
+      "typical_range_watts": "1200-1500W peak (~750-850W cycled)",
+      "startup_surge_watts": 1500,
+      "min_recommended_inverter_watts": 1800,
+      "notes": "Direct-contact heating element under the pan cycles at ~50 to 60% duty after preheat, using ~600 Wh raw over a 45-minute dinner cook"
+    },
+    {
+      "name": "1080p / 4K Home Lamp Projector",
+      "running_watts_avg": 250,
+      "daily_wh_raw": 625,
+      "typical_range_watts": "200-320W standard lamp",
+      "startup_surge_watts": 320,
+      "min_recommended_inverter_watts": 500,
+      "notes": "A 250W lamp projector plus a 40W outdoor speaker pulls ~290W (~725 Wh over a 2.5-hour backyard movie night), fitting on a 1,024 Wh station"
+    },
+    {
+      "name": "Portable LED / Laser Mini Projector (USB-C PD)",
+      "running_watts_avg": 60,
+      "daily_wh_raw": 150,
+      "typical_range_watts": "45-85W LED/laser",
+      "startup_surge_watts": 85,
+      "min_recommended_inverter_watts": 150,
+      "notes": "Many portable LED projectors accept 65W or 100W USB-C PD directly, skipping ~15% AC inverter losses and running 4+ hours on a 288 Wh pack"
+    },
+    {
+      "name": "High-Speed Countertop Blender (Vitamix / Ninja)",
+      "running_watts_avg": 1400,
+      "daily_wh_raw": 210,
+      "typical_range_watts": "400-600W basic, 900-1200W Ninja, 1400-1500W Vitamix",
+      "startup_surge_watts": 1800,
+      "min_recommended_inverter_watts": 1800,
+      "notes": "Very short run durations (~1 to 2 min per smoothie = 25 to 50 Wh raw), so inverter peak surge headroom (1,800W+) matters far more than large battery Wh"
+    },
+    {
+      "name": "Pellet Grill / Smoker (Traeger / Pit Boss / Camp Chef)",
+      "running_watts_avg": 45,
+      "daily_wh_raw": 480,
+      "typical_range_watts": "25-60W steady smoke, 200-350W hot-rod igniter (5-6 min)",
+      "startup_surge_watts": 350,
+      "min_recommended_inverter_watts": 600,
+      "notes": "Needs pure sine wave AC for digital PID controllers; a 10-hour brisket cook uses only ~480 Wh raw (~450 Wh steady + ~30 Wh ignition), though 15-25W AC inverter standby adds ~150-250 Wh over 10 hours"
+    },
+    {
+      "name": "4-Camera PoE NVR Security Camera System",
+      "running_watts_avg": 36,
+      "daily_wh_raw": 864,
+      "typical_range_watts": "24-45W (4-cam 1080p/4K), 55-75W (8-cam with IR)",
+      "startup_surge_watts": 60,
+      "min_recommended_inverter_watts": 300,
+      "notes": "Hard-drive PoE NVRs require <=10 ms UPS switchover to avoid rebooting and losing footage during outages; pair with an 18W router/ONT (~54W total, ~1,296 Wh/day raw)"
     }
   ],
   "verified_stations": [

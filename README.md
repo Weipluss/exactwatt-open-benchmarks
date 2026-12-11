@@ -3,10 +3,12 @@
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 [![Live Calculator](https://img.shields.io/badge/Calculator-exactwatt.com-22c55e)](https://exactwatt.com/)
 
-Machine-readable appliance wattage tables (**48 US loads**), sizing formulas, and **19 verified portable power station benchmarks** (CC-BY-4.0) powering **[ExactWatt](https://exactwatt.com/)** across **72 canonical calculators, utility tools, budget guides, and head-to-head comparisons**.
+Machine-readable appliance wattage tables (**61 US loads**), sizing formulas, and **19 verified portable power station benchmarks** (CC-BY-4.0) powering **[ExactWatt](https://exactwatt.com/)** across **84 canonical calculators, utility tools, budget guides, and head-to-head comparisons**.
 
 - **Interactive Calculator:** https://exactwatt.com/
-- **Appliance Wattage Chart (48+ Devices):** https://exactwatt.com/appliance-wattage-chart/
+- **Appliance Wattage Chart (61 US Devices):** https://exactwatt.com/appliance-wattage-chart/
+- **Solar Panel Wattage Calculator:** https://exactwatt.com/solar-panel-wattage-calculator/
+- **How Many Watts to Run a House?:** https://exactwatt.com/how-many-watts-to-run-a-house/
 - **Watts to Amps & Wh to Ah Converter:** https://exactwatt.com/watts-to-amps-calculator/
 - **Battery Runtime & Solar Calculator:** https://exactwatt.com/battery-runtime-calculator/
 - **Engineering Methodology:** https://exactwatt.com/methodology/
@@ -86,6 +88,16 @@ Machine-readable appliance wattage tables (**48 US loads**), sizing formulas, an
 - [Instant Pot & Rice Cooker Wattage Calculator](https://exactwatt.com/instant-pot-wattage-battery-backup/)
 - [Crock Pot & Slow Cooker Wattage Calculator](https://exactwatt.com/crock-pot-wattage-battery-backup/)
 - [Air Fryer, Toaster Oven & Induction Wattage Calculator](https://exactwatt.com/air-fryer-wattage-battery-backup/)
+- [Apartment Portable Power Station Sizing](https://exactwatt.com/apartment-portable-power-station/)
+- [Garage Door Opener Battery Backup Calculator](https://exactwatt.com/garage-door-opener-battery-backup/)
+- [Clothes Dryer Wattage & Battery Backup Calculator](https://exactwatt.com/clothes-dryer-wattage-battery-backup/)
+- [Dishwasher Wattage & Battery Backup Calculator](https://exactwatt.com/dishwasher-wattage-battery-backup/)
+- [Electric Kettle Wattage & Battery Backup Calculator](https://exactwatt.com/electric-kettle-wattage-battery-backup/)
+- [Hot Plate & Electric Skillet Wattage Calculator](https://exactwatt.com/hot-plate-electric-skillet-wattage/)
+- [Blender Wattage & Battery Backup Calculator](https://exactwatt.com/blender-wattage-battery-backup/)
+- [Pellet Grill & Traeger Battery Backup Calculator](https://exactwatt.com/pellet-grill-traeger-battery-backup/)
+- [Projector Wattage & Battery Backup Calculator](https://exactwatt.com/projector-wattage-battery-backup/)
+- [Security Camera & PoE NVR Battery Backup Calculator](https://exactwatt.com/security-camera-battery-backup/)
 - Budget Guides: [Under $300](https://exactwatt.com/under-300/) | [Under $500](https://exactwatt.com/under-500/) | [Under $1,000](https://exactwatt.com/under-1000/) | [Under $2,000](https://exactwatt.com/under-2000/)
 
 ## Model Comparisons (22 Guides)
