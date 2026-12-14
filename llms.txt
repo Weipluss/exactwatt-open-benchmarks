@@ -4,7 +4,7 @@
 
 Full detailed reference: [ExactWatt Full Sizing Reference](https://exactwatt.com/llms-full.txt)
 Machine-readable dataset (JSON, CC-BY-4.0): [ExactWatt Benchmarks JSON](https://exactwatt.com/data/benchmarks.json)
-Appliance wattage & surge table (CSV, 61 US loads): [ExactWatt Appliances CSV](https://exactwatt.com/data/appliances.csv)
+Appliance wattage & surge table (CSV, 72 US loads): [ExactWatt Appliances CSV](https://exactwatt.com/data/appliances.csv)
 Verified power station specs & runtimes (CSV, 19 models): [ExactWatt Stations CSV](https://exactwatt.com/data/stations.csv)
 Public open-data GitHub mirror: [exactwatt-open-benchmarks](https://github.com/Weipluss/exactwatt-open-benchmarks)
 Methodology & benchmark matrix: [ExactWatt Sizing Methodology](https://exactwatt.com/methodology/)
@@ -19,10 +19,16 @@ Methodology & benchmark matrix: [ExactWatt Sizing Methodology](https://exactwatt
 ## Sizing Tools (Canonical URLs)
 
 - [ExactWatt Home Backup & Solar Calculator](https://exactwatt.com/): Sizes battery watt-hours (Wh), 20% inverter surge headroom, daily solar array wattage, and battery runtime for customizable US household loads.
-- [Appliance Wattage Chart (60+ US Home Devices)](https://exactwatt.com/appliance-wattage-chart/): Interactive searchable chart of 60+ US household appliance running watts, startup surges, and live battery runtimes plus whole-house blackout load tiers.
+- [Appliance Wattage Chart (70+ US Home Devices)](https://exactwatt.com/appliance-wattage-chart/): Interactive searchable chart of 72 US household appliance running watts, startup surges, and live battery runtimes plus whole-house blackout load tiers.
+- [Electricity Cost Calculator (kWh & Monthly Bill)](https://exactwatt.com/electricity-cost-calculator/): Calculates exact hourly, daily, monthly, and yearly US electricity cost from appliance watts, hours per day, and local $/kWh rate.
+- [Generator Wattage & Size Calculator](https://exactwatt.com/generator-wattage-calculator/): Adds simultaneous running watts plus peak motor startup surges across US home loads to size portable gas generators and 120V/240V LiFePO4 battery stations.
 - [Watts to Amps & Wh to Ah Calculator](https://exactwatt.com/watts-to-amps-calculator/): Converts watts to amps, amps to watts, and Wh to Ah across 12.8V/25.6V/51.2V LiFePO4 batteries, 120V US outlets (NEC 80% 15A/20A/30A checks), and 240V circuits.
 - [Battery Runtime & Solar Wattage Calculator](https://exactwatt.com/battery-runtime-calculator/): Calculates exact hours of runtime for 512 Wh to 5,040 Wh power stations at 85% AC efficiency and sizes portable solar panels using 75% outdoor sun derating.
+- [Battery Charge Time Calculator (AC & Solar)](https://exactwatt.com/battery-charge-time-calculator/): Estimates 0 to 100% recharge hours for LiFePO4 and lead-acid banks across wall AC, portable solar panels (75% derate), and 12V car/alternator chargers.
 - [Solar Panel Wattage Calculator](https://exactwatt.com/solar-panel-wattage-calculator/): Sizes rated solar panel arrays (100 W, 200 W, 400 W), daily Wh harvest, recharge hours, and station MPPT input limits across US regional peak sun zones.
+- [12V Wire Size & Voltage Drop Calculator](https://exactwatt.com/12v-wire-size-calculator/): Sizes copper AWG cables and fuse ratings for 12V, 24V, and 48V DC battery, solar, and inverter runs using two-way round-trip length and 3% voltage-drop rules.
+- [LiFePO4 Battery Voltage Chart & SoC Calculator](https://exactwatt.com/lifepo4-battery-voltage-chart/): Interactive 12V, 24V, and 48V LiFePO4 resting voltage to state-of-charge (SoC) calculator covering 100% absorption, flat 3.2 to 3.3V working plateau, and 32 F low-temp charge cutoffs.
+- [Inverter Size Calculator (Watts, Surge & DC Amps)](https://exactwatt.com/inverter-size-calculator/): Calculates minimum continuous inverter watts (20% headroom), locked-rotor motor surge rating, 12V/24V/48V DC input amps, and battery cable requirements.
 - [How Many Watts to Run a House Calculator](https://exactwatt.com/how-many-watts-to-run-a-house/): Interactive US whole-house blackout load builder estimating continuous watts, peak startup surge, 120V vs 240V split-phase needs, and station capacity.
 - [Portable Power Station for Apartment Backup](https://exactwatt.com/apartment-portable-power-station/): Sizes quiet, zero-fume LiFePO4 apartment power stations for fridges, Wi-Fi, fans, and microwaves with carry weight and 15A wall recharge checks.
 - [CPAP Power Station Calculator](https://exactwatt.com/cpap-power-station-calculator/): Calculates overnight and multi-night LiFePO4 battery needs for ResMed AirSense 11 (24V/65W slim 3-pin handshake plug), AirSense 10 (90W round barrel), and Philips CPAP machines with heated humidifiers vs 12V-to-24V DC conversion (~15% less drain).
@@ -72,6 +78,12 @@ Methodology & benchmark matrix: [ExactWatt Sizing Methodology](https://exactwatt
 - [Pellet Grill & Traeger Wattage Battery Backup](https://exactwatt.com/pellet-grill-traeger-battery-backup/): Sizes pure sine wave batteries for 200 to 350 W Traeger/Pit Boss hot-rod startups and 25 to 60 W steady smoking across 10+ hour brisket cooks.
 - [Projector Wattage & Outdoor Movie Battery Backup](https://exactwatt.com/projector-wattage-battery-backup/): Models 60 W USB-C PD LED mini projectors vs 250 W 1080p/4K lamp projectors plus 40 W speakers for backyard movie nights.
 - [Security Camera & PoE NVR Battery Backup](https://exactwatt.com/security-camera-battery-backup/): Models 4-camera (36 W) and 8-camera (65 W) PoE NVR systems plus 18 W routers with <=10 ms UPS switchover to prevent hard-drive reboots.
+- [TV Wattage & Battery Backup Calculator](https://exactwatt.com/tv-wattage-battery-backup/): Models 43-inch to 85-inch LED/QLED/OLED TVs (55 to 220 W) plus soundbar and router loads across compact and 1 kWh power stations.
+- [Laptop Wattage & USB-C PD Battery Backup](https://exactwatt.com/laptop-wattage-battery-backup/): Models 30 to 65 W MacBook and Windows ultrabooks plus 140 to 240 W gaming laptops, comparing 90% direct USB-C PD DC runtime against 120V AC brick waste.
+- [3D Printer Wattage & UPS Battery Backup](https://exactwatt.com/3d-printer-battery-backup-ups/): Sizes <=10 ms pure sine UPS batteries for Bambu Lab, Prusa, and Creality FDM printers (~120 W steady PLA, 350 to 1,000 W bed warmup) so flickers do not ruin multi-hour prints.
+- [Electric Oven & Stove Wattage Calculator](https://exactwatt.com/electric-oven-stove-wattage/): Explains 240V electric oven (1,800 W cycled / 3,000 to 5,000 W peak) and range burner draw, 240V transfer limits, and low-watt 120V blackout cooking swaps.
+- [Heat Pump & Central AC Wattage Calculator](https://exactwatt.com/heat-pump-central-ac-wattage/): Models 2 to 5-ton 240V central AC/heat pumps (2,000 to 5,000 W running, 6,000 to 14,000 W LRA surge, +5 to 15 kW aux heat strips), soft-start kits, and single-room backup limits.
+- [Electric Water Heater Wattage Calculator](https://exactwatt.com/electric-water-heater-wattage/): Contrasts 4,500 W 240V dual-element electric tank heaters (requiring 7,200 W split-phase) with 500 W 120V hybrid heat-pump water heaters in Heat-Pump-Only mode.
 
 ## Budget Guides (Canonical URLs)
 

@@ -1,6 +1,6 @@
 {
   "dataset_name": "ExactWatt US Home Backup & LiFePO4 Power Station Benchmarks",
-  "version": "2026-12-11",
+  "version": "2026-12-14",
   "canonical_url": "https://exactwatt.com/methodology/",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "formulas": {
@@ -523,6 +523,105 @@
       "startup_surge_watts": 60,
       "min_recommended_inverter_watts": 300,
       "notes": "Hard-drive PoE NVRs require <=10 ms UPS switchover to avoid rebooting and losing footage during outages; pair with an 18W router/ONT (~54W total, ~1,296 Wh/day raw)"
+    },
+    {
+      "name": "65-Inch 4K LED / QLED TV (Standard SDR/HDR)",
+      "running_watts_avg": 120,
+      "daily_wh_raw": 480,
+      "typical_range_watts": "55-90W (43-55 in LED), 100-140W (65 in LED/OLED), 160-220W (75-85 in Mini-LED)",
+      "startup_surge_watts": 150,
+      "min_recommended_inverter_watts": 300,
+      "notes": "Zero motor surge; a 65-inch TV + 35W soundbar + 18W router (~173W) runs ~5.0 hrs on 1,024 Wh or ~10.1 hrs on 2,048 Wh at 85% AC efficiency"
+    },
+    {
+      "name": "Laptop (MacBook / Windows Ultrabook via USB-C PD)",
+      "running_watts_avg": 45,
+      "daily_wh_raw": 360,
+      "typical_range_watts": "15-35W light web/office, 45-65W active/charging, 130-240W gaming laptop",
+      "startup_surge_watts": 100,
+      "min_recommended_inverter_watts": 200,
+      "notes": "Use native 100W USB-C PD DC outputs on power stations to reach ~90% efficiency and avoid 15-25W AC inverter standby loss"
+    },
+    {
+      "name": "240V Electric Oven / Range (Bake Cycle)",
+      "running_watts_avg": 1800,
+      "daily_wh_raw": 1800,
+      "typical_range_watts": "2,500-3,500W bake peak (~1,800W cycled), 4,000-5,000W broil/self-clean",
+      "startup_surge_watts": 3500,
+      "min_recommended_inverter_watts": 7200,
+      "notes": "Requires a hardwired 240V NEMA 14-50 split-phase source; during outages, shift to a 120V portable induction burner, air fryer, or toaster oven"
+    },
+    {
+      "name": "240V Electric Stove Top Burner (Single 8-Inch Coil/Glass)",
+      "running_watts_avg": 1500,
+      "daily_wh_raw": 750,
+      "typical_range_watts": "1,200-1,500W small burner, 2,000-2,500W large burner (cycled ~60-75%)",
+      "startup_surge_watts": 2500,
+      "min_recommended_inverter_watts": 3840,
+      "notes": "Built-in US electric cooktops are wired 240V; swap to a 120V 1,500W single hot plate or induction burner on a 1,800W+ portable power station"
+    },
+    {
+      "name": "3-Ton Home Heat Pump / Central Air Conditioner (240V)",
+      "running_watts_avg": 2275,
+      "daily_wh_raw": 9100,
+      "typical_range_watts": "2,000-3,500W 2-3 ton run (~65% duty), 3,500-5,000W 4-5 ton, +5,000-15,000W aux heat strips",
+      "startup_surge_watts": 9000,
+      "min_recommended_inverter_watts": 7200,
+      "notes": "Locked-rotor startup surges (6,000-14,000W) trip single portable stations without an aftermarket soft-start kit; run a 1-room 120V window AC during blackouts"
+    },
+    {
+      "name": "50-Gallon 240V Electric Tank Water Heater",
+      "running_watts_avg": 4500,
+      "daily_wh_raw": 3375,
+      "typical_range_watts": "3,800-4,500W standard dual-element (45 min recovery ~3,375 Wh)",
+      "startup_surge_watts": 4500,
+      "min_recommended_inverter_watts": 7200,
+      "notes": "Resistive 240V heating elements require a 7,200W split-phase station (Jackery Explorer 5000 Plus runs ~55 min) or a gas generator"
+    },
+    {
+      "name": "120V Hybrid Heat-Pump Water Heater (Heat-Pump Mode)",
+      "running_watts_avg": 500,
+      "daily_wh_raw": 2000,
+      "typical_range_watts": "400-900W heat-pump compressor mode (3,800-4,500W if 240V backup element kicks on)",
+      "startup_surge_watts": 1200,
+      "min_recommended_inverter_watts": 1500,
+      "notes": "Lock the unit into Heat-Pump-Only mode during outages so it pulls ~500W instead of 4,500W; runs ~3.5 hrs on a 2,048 Wh station"
+    },
+    {
+      "name": "FDM 3D Printer (Bambu Lab X1C/P1S/A1, Prusa MK4S, Creality)",
+      "running_watts_avg": 120,
+      "daily_wh_raw": 768,
+      "typical_range_watts": "75-150W steady PLA, 180-350W enclosed ABS/ASA, 350-1,000W bed warmup (3-5 min)",
+      "startup_surge_watts": 1000,
+      "min_recommended_inverter_watts": 1200,
+      "notes": "Requires <=10 ms pure sine UPS switchover so grid flickers do not reset the controller and ruin multi-hour prints; 1,024 Wh runs ~7.2 hrs of PLA"
+    },
+    {
+      "name": "In-Ground Swimming Pool Pump (1 HP Single-Speed vs Variable)",
+      "running_watts_avg": 1200,
+      "daily_wh_raw": 4800,
+      "typical_range_watts": "150-400W variable-speed low RPM, 1,100-1,800W single-speed 1-1.5 HP",
+      "startup_surge_watts": 3200,
+      "min_recommended_inverter_watts": 3600,
+      "notes": "Most 1 to 2 HP in-ground pool pumps are hardwired 240V with high motor LRA surges; variable-speed pumps cut daily kWh by 60-80%"
+    },
+    {
+      "name": "10-Inch Jobsite Table Saw (15A 120V Motor)",
+      "running_watts_avg": 1500,
+      "daily_wh_raw": 750,
+      "typical_range_watts": "1,200-1,800W cutting hardwood, 2,500-3,500W blade startup surge",
+      "startup_surge_watts": 3500,
+      "min_recommended_inverter_watts": 2400,
+      "notes": "High inductive blade-spin inrush trips 1,500-1,800W inverters under load; use a 2,400W+ continuous / 4,000W+ surge power station on job sites"
+    },
+    {
+      "name": "Steam Clothes Iron (120V Household)",
+      "running_watts_avg": 1100,
+      "daily_wh_raw": 275,
+      "typical_range_watts": "1,200-1,800W heating element peak, ~900-1,200W thermostat cycled avg",
+      "startup_surge_watts": 1800,
+      "min_recommended_inverter_watts": 2000,
+      "notes": "Short 15-minute ironing sessions use only ~275 Wh raw, but 1,800W peak spikes need an 1,800-2,000W+ continuous AC inverter"
     }
   ],
   "verified_stations": [

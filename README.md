@@ -3,10 +3,10 @@
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 [![Live Calculator](https://img.shields.io/badge/Calculator-exactwatt.com-22c55e)](https://exactwatt.com/)
 
-Machine-readable appliance wattage tables (**61 US loads**), sizing formulas, and **19 verified portable power station benchmarks** (CC-BY-4.0) powering **[ExactWatt](https://exactwatt.com/)** across **84 canonical calculators, utility tools, budget guides, and head-to-head comparisons**.
+Machine-readable appliance wattage tables (**72 US loads**), sizing formulas, and **19 verified portable power station benchmarks** (CC-BY-4.0) powering **[ExactWatt](https://exactwatt.com/)** across **96 canonical calculators, utility tools, budget guides, and head-to-head comparisons**.
 
 - **Interactive Calculator:** https://exactwatt.com/
-- **Appliance Wattage Chart (61 US Devices):** https://exactwatt.com/appliance-wattage-chart/
+- **Appliance Wattage Chart (72 US Devices):** https://exactwatt.com/appliance-wattage-chart/
 - **Solar Panel Wattage Calculator:** https://exactwatt.com/solar-panel-wattage-calculator/
 - **How Many Watts to Run a House?:** https://exactwatt.com/how-many-watts-to-run-a-house/
 - **Watts to Amps & Wh to Ah Converter:** https://exactwatt.com/watts-to-amps-calculator/
@@ -98,6 +98,18 @@ Machine-readable appliance wattage tables (**61 US loads**), sizing formulas, an
 - [Pellet Grill & Traeger Battery Backup Calculator](https://exactwatt.com/pellet-grill-traeger-battery-backup/)
 - [Projector Wattage & Battery Backup Calculator](https://exactwatt.com/projector-wattage-battery-backup/)
 - [Security Camera & PoE NVR Battery Backup Calculator](https://exactwatt.com/security-camera-battery-backup/)
+- [Generator Wattage Calculator](https://exactwatt.com/generator-wattage-calculator/)
+- [Electricity Cost Calculator (kWh)](https://exactwatt.com/electricity-cost-calculator/)
+- [Inverter Size Calculator (Watts & Surge)](https://exactwatt.com/inverter-size-calculator/)
+- [Battery Charge Time Calculator (AC & Solar)](https://exactwatt.com/battery-charge-time-calculator/)
+- [LiFePO4 Battery Voltage Chart (12V, 24V, 48V)](https://exactwatt.com/lifepo4-battery-voltage-chart/)
+- [12V Wire Size Calculator (AWG & Voltage Drop)](https://exactwatt.com/12v-wire-size-calculator/)
+- [TV Wattage & Battery Backup Calculator](https://exactwatt.com/tv-wattage-battery-backup/)
+- [Laptop Wattage & Battery Backup Calculator](https://exactwatt.com/laptop-wattage-battery-backup/)
+- [3D Printer Battery Backup & UPS Calculator](https://exactwatt.com/3d-printer-battery-backup-ups/)
+- [Electric Oven & Stove Wattage Calculator (240V)](https://exactwatt.com/electric-oven-stove-wattage/)
+- [Heat Pump & Central AC Wattage Calculator (240V)](https://exactwatt.com/heat-pump-central-ac-wattage/)
+- [Electric Water Heater Wattage Calculator (240V)](https://exactwatt.com/electric-water-heater-wattage/)
 - Budget Guides: [Under $300](https://exactwatt.com/under-300/) | [Under $500](https://exactwatt.com/under-500/) | [Under $1,000](https://exactwatt.com/under-1000/) | [Under $2,000](https://exactwatt.com/under-2000/)
 
 ## Model Comparisons (22 Guides)

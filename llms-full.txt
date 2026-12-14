@@ -3,7 +3,7 @@
 Canonical Site: https://exactwatt.com/
 Directory: https://exactwatt.com/llms.txt
 Machine-Readable JSON Dataset (CC-BY-4.0): https://exactwatt.com/data/benchmarks.json
-Appliance Benchmarks CSV (61 US Loads): https://exactwatt.com/data/appliances.csv
+Appliance Benchmarks CSV (72 US Loads): https://exactwatt.com/data/appliances.csv
 Station Benchmarks CSV (19 LiFePO4 Models): https://exactwatt.com/data/stations.csv
 Public GitHub Mirror: https://github.com/Weipluss/exactwatt-open-benchmarks
 Engineering Methodology: https://exactwatt.com/methodology/
@@ -49,6 +49,13 @@ Engineering Methodology: https://exactwatt.com/methodology/
 | Pellet Grill / Traeger Smoker | 45 W steady smoke (200 to 350 W 5-min igniter) | Low (350 W igniter) | Pure sine wave AC mandatory for PID boards; ~480 Wh raw per 10h brisket |
 | Projector (60 W LED Mini vs 250 W Lamp) | 60 W LED (USB-C PD) / 250 W Home Lamp | None | 250 W lamp + 40 W speaker runs ~3.4h on 1,152 Wh; allow 2-min bulb cooldown |
 | 4-Camera PoE NVR Security System + Router | 54 W combined (36 W NVR + 18 W router) | None | Requires <=10 ms UPS so NVR hard drives do not reboot during power cuts |
+| 65-Inch 4K LED / QLED TV | 120 W avg (55-90 W 43-55 in; 160-220 W 75-85 in) | None (150 W) | 65-in TV + 35 W soundbar + 18 W router (~173 W) runs ~5.0h on 1,024 Wh |
+| Laptop (MacBook / Ultrabook via USB-C PD) | 45 W DC avg (15-65 W office; 130-240 W gaming) | None | Direct 100W USB-C PD reaches ~90% efficiency and avoids 15-25 W AC idle |
+| FDM 3D Printer (Bambu Lab / Prusa / Creality) | 120 W PLA avg (180-350 W ABS; 350-1,000 W bed heat) | Low-Mod (1,000 W) | Needs <=10 ms pure sine UPS; 1,024 Wh covers ~7.2h steady PLA |
+| 240V Electric Oven / Stove Burner | 1,800 W oven cycled (3,000-5,000 W peak) / 1,500 W burner | None (resistive) | Requires 240V NEMA 14-50; swap to 120V induction, air fryer, or crock pot |
+| 3-Ton Heat Pump / Central AC (240V) | 2,275 W avg (3,500 W run; +5-15 kW aux strips) | Extreme (6,000-14,000 W) | Needs aftermarket soft-start + 7,200 W 240V, or run a 1-room window AC |
+| 50-Gal 240V Electric vs 120V Hybrid Water Heater | 4,500 W 240V tank / 500 W 120V hybrid HP mode | None / 1,200 W | Lock hybrid units to Heat-Pump-Only mode (~500 W) during outages |
+| Pool Pump (1 HP) / 10-In Table Saw / Steam Iron | 1,200 W pool / 1,500 W saw / 1,100 W iron | 3,200 W / 3,500 W / 1,800 W | Variable-speed pool pumps cut kWh 60-80%; table saws need 2,400 W+ / 4,000 W surge |
 
 ## 2. ExactWatt Formulas & Safety Margins
 
@@ -251,7 +258,20 @@ Engineering Methodology: https://exactwatt.com/methodology/
 
 ## Utility Hubs & Additional Appliance Wattage Guides
 
-- **Appliance Wattage Chart (https://exactwatt.com/appliance-wattage-chart/)**: Master searchable table of 61 US household appliances with running watts, startup surge peaks, daily raw Wh, and live runtime across 512 to 5,040 Wh LiFePO4 stations, plus whole-house blackout load tiers (`400-600 W` essential, `1,200-1,800 W` winter storm, `3,500-7,200 W` 240V).
+- **Appliance Wattage Chart (https://exactwatt.com/appliance-wattage-chart/)**: Master searchable table of 72 US household appliances with running watts, startup surge peaks, daily raw Wh, and live runtime across 512 to 5,040 Wh LiFePO4 stations, plus whole-house blackout load tiers (`400-600 W` essential, `1,200-1,800 W` winter storm, `3,500-7,200 W` 240V).
+- **Electricity Cost Calculator (https://exactwatt.com/electricity-cost-calculator/)**: Models hourly, daily, monthly, and annual utility costs using `kWh = (Watts * Hours) / 1000` and local $/kWh rates (US average $0.17/kWh).
+- **Generator Wattage Calculator (https://exactwatt.com/generator-wattage-calculator/)**: Sums running watts across household loads plus the single highest motor surge delta to size portable gas generators and 120V/240V LiFePO4 battery stations.
+- **Battery Charge Time Calculator (https://exactwatt.com/battery-charge-time-calculator/)**: Calculates 0 to 100% recharge hours across wall AC, 75%-derated solar panels, and 12V car/alternator charging (`Hours = Wh * DoD / (ChargeW * Eff)`).
+- **12V Wire Size & Voltage Drop Calculator (https://exactwatt.com/12v-wire-size-calculator/)**: Computes minimum copper AWG gauge and fuse rating for 12V/24V/48V DC circuits using round-trip wire length (`2 * L`) and a 3% critical-load voltage drop limit.
+- **LiFePO4 Battery Voltage Chart & SoC Calculator (https://exactwatt.com/lifepo4-battery-voltage-chart/)**: Maps resting open-circuit voltage to state of charge for 12.8V (4S), 25.6V (8S), and 51.2V (16S) LiFePO4 packs, highlighting the flat 3.20 to 3.33 V/cell plateau and 32 F charging cutoff.
+- **Inverter Size Calculator (https://exactwatt.com/inverter-size-calculator/)**: Sizes pure sine wave continuous inverter watts (+20% headroom), locked-rotor motor surge capacity, and DC battery input amps (`DC Amps = AC Watts / (Bank Volts * 0.85)`).
+- **TV, Laptop, 3D Printer & 240V Heavy Home Calculators (Wave 3)**:
+  - **TV Wattage & Backup (https://exactwatt.com/tv-wattage-battery-backup/)**: `PRESETS.tv` (120 W 65-in TV x 4h + 35 W soundbar x 4h + 18 W router x 4h = 692 Wh raw / 815 Wh @ 85%, 250 W+ inverter).
+  - **Laptop Wattage & USB-C PD (https://exactwatt.com/laptop-wattage-battery-backup/)**: `PRESETS.laptop` (45 W laptop x 8h + 18 W router x 8h = 504 Wh raw / 593 Wh @ 85% AC or ~560 Wh @ 90% USB-C PD DC).
+  - **3D Printer UPS Backup (https://exactwatt.com/3d-printer-battery-backup-ups/)**: `PRESETS.printer3d` (120 W steady PLA x 6h + 800 W 3.6-min bed warmup = 768 Wh raw / 904 Wh @ 85%, 1,150 W+ / <=10 ms UPS).
+  - **Electric Oven & Stove Wattage (https://exactwatt.com/electric-oven-stove-wattage/)**: `PRESETS.electricoven` (1,800 W cycled bake x 1h = 1,800 Wh raw / 2,118 Wh @ 85%, 3,000 W peak / 240V split-phase required).
+  - **Heat Pump & Central AC Wattage (https://exactwatt.com/heat-pump-central-ac-wattage/)**: `PRESETS.heatpump` (2,275 W cycled 3-ton x 4h = 9,100 Wh raw / 10,706 Wh @ 85%, 3,500 W run / 6,000 to 14,000 W LRA surge).
+  - **Electric Water Heater Wattage (https://exactwatt.com/electric-water-heater-wattage/)**: `PRESETS.waterheater` (4,500 W 240V tank x 0.75h = 3,375 Wh raw / 3,971 Wh @ 85%; contrast with 500 W 120V hybrid Heat-Pump-Only mode).
 - **Watts to Amps & Wh to Ah Calculator (https://exactwatt.com/watts-to-amps-calculator/)**: Interactive bidirectional converter for `Amps = Watts / (Volts * PF)`, `Watts = Amps * Volts * PF`, and `Ah = Wh / Volts` across 12.8V/25.6V/51.2V LiFePO4 batteries and 120V/240V US circuits with NEC 80% breaker checks (`15 A` = `1,800 W` max / `1,440 W` continuous; `20 A` = `2,400 W` / `1,920 W`; `30 A` = `3,600 W` / `2,880 W`).
 - **Battery Runtime & Solar Wattage Calculator (https://exactwatt.com/battery-runtime-calculator/)**: Runtime-first calculator modeling 512 to 5,040 Wh stations at 85% room-temp and 80% cold AC efficiency alongside 75% outdoor folding solar panel recharge times.
 - **Washing Machine, Dryer & Dishwasher Wattage (https://exactwatt.com/washing-machine-wattage-battery-backup/)**: Cold-water washers average ~500 W (~1,200 to 1,500 W spin surge, ~2 loads on 1,024 Wh / 1,800 W AC); 120V gas dryers draw ~600 W (~1.5 hrs on 1,024 Wh); dishwashers average ~1,400 W with heated dry (~1.2 hrs on 2,048 Wh); 240V electric clothes dryers draw 3,000 to 5,400 W and require a 240V 7,200 W station like Jackery Explorer 5000 Plus.
