@@ -1,6 +1,6 @@
 # ExactWatt: Full Sizing & Hardware Reference
 
-- Last Updated: 2026-12-14
+- Last Updated: 2026-12-15
 - Canonical Site: https://exactwatt.com/
 - Citation Format: Source: ExactWatt (https://exactwatt.com/) - CC-BY-4.0 US Home Backup & LiFePO4 Sizing Benchmarks
 - Concise Directory: https://exactwatt.com/llms.txt
@@ -157,7 +157,7 @@ Source: `https://exactwatt.com/lifepo4-battery-voltage-chart/` and `data/benchma
 | 9% | 3 V | 12.00 V | 24.00 V | 48.00 V |
 | 0% | 2.5 V | 10.00 V | 20.00 V | 40.00 V |
 
-## 5. Complete Canonical Route Reference (All 96 URLs)
+## 5. Complete Canonical Route Reference (All 101 URLs)
 
 ### Core Home & Electrical Utility Calculators (12 URLs)
 
@@ -176,12 +176,12 @@ Source: `https://exactwatt.com/lifepo4-battery-voltage-chart/` and `data/benchma
 
 ### Budget Guides (4 URLs)
 
-- **Best Portable Power Stations Under $300 (https://exactwatt.com/under-300/)**: Compares 192 to 288 Wh packs (BLUETTI Elite 30 V2 with 600 W AC and 10 ms UPS; EcoFlow TRAIL 200 DC with 220 W USB-C PD only, no 12V car socket or AC) for routers, Starlink Mini, and dry CPAP, plus $/W solar panels.
+- **Best Portable Power Stations Under $300 (https://exactwatt.com/under-300/)**: Compares 192 to 288 Wh packs (BLUETTI Elite 30 V2 with 600 W AC and 10 ms UPS; EcoFlow TRAIL 200 DC with 220 W USB-C PD only, no 12V car socket or AC) for routers, Starlink Mini, and dry CPAP, plus folding solar panels.
 - **Best Portable Power Stations Under $500 (https://exactwatt.com/under-500/)**: Compares sub-$500 picks (BLUETTI AC180 1,152 Wh / 1,800 W, EcoFlow RIVER 2 Pro 768 Wh / 800 W, BLUETTI Elite 30 V2 288 Wh) alongside EcoFlow DELTA 3 Classic (1,024 Wh / 10 ms UPS, frequently discounting into the sub-$500 band).
 - **Best Portable Power Stations Under $1,000 (https://exactwatt.com/under-1000/)**: Compares 1 to 2 kWh stations (Anker SOLIX C2000 Gen 2, BLUETTI Elite 200 V2, EcoFlow DELTA 3 Max, Anker SOLIX C1000 Gen 2, BLUETTI Elite 100 V2) for overnight fridges, 1/2 HP sump pumps, furnaces, and 30A RVs.
 - **Best Portable Power Stations Under $2,000 (https://exactwatt.com/under-2000/)**: Compares 3 to 3.6 kWh 120V home backup units (Jackery HomePower 3600 Plus, Jackery HomePower 3000, BLUETTI Elite 300), 2 kWh solar kits, and when hardwired 240V well pumps require stepping to BLUETTI Apex 300.
 
-### Heating, Cooling & Critical Home Backup Calculators (27 URLs)
+### Heating, Cooling & Critical Home Backup Calculators (30 URLs)
 
 - **Apartment Portable Power Station Sizing (https://exactwatt.com/apartment-portable-power-station/)**: Indoor-safe zero-fume 1 to 2 kWh LiFePO4 sizing for apartment fridges, Wi-Fi, fans, and microwaves (default 1,244 Wh raw / 1,464 Wh @ 85%) with stair carry weight and 15A wall recharge limits.
 - **Refrigerator Backup Power Calculator (https://exactwatt.com/refrigerator-backup-power/)**: Sizes 1,500 W+ pure sine inverters for 900 to 1,400 W compressor startup surges and models 95 W Energy Star vs 150 W older/garage fridge runtimes (~5.8 to 6.5h on 1 kWh; ~11.6 to 11.8h on 2 kWh) plus interval cycling.
@@ -191,8 +191,11 @@ Source: `https://exactwatt.com/lifepo4-battery-voltage-chart/` and `data/benchma
 - **Hydronic Boiler & Circulator Pump Backup (https://exactwatt.com/boiler-battery-backup/)**: Sizes pure sine wave backup and single-circuit transfer switches for 150 to 300 W baseboard and radiator boilers with Taco 007 or Grundfos circulator pumps (200 W default, 300 to 600 W surge).
 - **Tankless Water Heater Battery Backup (https://exactwatt.com/tankless-water-heater-battery-backup/)**: Models 85 W firing gas/propane tankless heaters (5 W standby, 150 W freeze protection, AC Eco shutoff traps, Error 11/E003 neutral bonding) and clarifies why 18 to 36 kW 240V electric tankless units cannot run on batteries.
 - **Rinnai & Navien Tankless Battery Backup (https://exactwatt.com/rinnai-tankless-water-heater-battery-backup/)**: Brand-specific sizing for Rinnai RU160/RU199 and Navien NPE-240A2 (~95 W active firing, 6 W standby, 150 W freeze heater), covering Error 11/E003 bonding and Hugo battery packs vs LiFePO4 stations.
+- **Navien Tankless Water Heater Battery Backup (https://exactwatt.com/navien-tankless-water-heater-battery-backup/)**: Dedicated NPE-A2 and NPE-S2 calculator (200 W max standard / 350 W external pump, ~110 W firing, ~65 W ComfortFlow internal recirculation, 150 W freeze heater), E003 neutral-ground bonding fixes, and Navien vs Noritz vs Rheem vs Rinnai comparison.
 - **Pellet Stove Battery Backup Calculator (https://exactwatt.com/pellet-stove-battery-backup/)**: Models small (80 W + 350 W 10-min start), mid-size (120 W + 400 W 12-min start, default 8h = 1,040 Wh raw / 1,224 Wh @ 85%), and large (180 W + 500 W start) stoves requiring pure sine AC and 10 to 20 ms UPS backdraft protection.
 - **Harman Pellet Stove Battery Backup (https://exactwatt.com/harman-pellet-stove-battery-backup/)**: Models Harman P43, P68, Accentra, and XXV pellet stoves (~130 W steady, ~170 W P68 high, 300 to 460 W igniter), ESP probe pure sine requirements, and SureFire 512H vs 1 to 2 kWh LiFePO4 runtimes.
+- **Quadra-Fire Pellet Stove Battery Backup (https://exactwatt.com/quadra-fire-pellet-stove-battery-backup/)**: Sizes pure sine wave UPS runtimes for Quadra-Fire Classic Bay 1200, Castile, Santa Fe, Outfitter, and Mt. Vernon E2 (300 to 380 W loop igniter, ~120 W steady burn, ~7.7h on AC180 / ~13.7h on 2,048 Wh cold) plus the legacy Mt. Vernon AE 12V DC harness exception.
+- **Gas Fireplace Battery Backup Calculator (https://exactwatt.com/gas-fireplace-battery-backup/)**: Separates zero-power millivolt standing pilots and 3V/6V AA or D-cell IPI ignition from 120V AC blower fan kits (30 to 150 W, modeled at 75 W blower + 10 W receiver), pure sine rheostat motor quietness, and 288 to 2,048 Wh runtimes.
 - **Pipe Heat Tape Battery Backup Calculator (https://exactwatt.com/pipe-heat-tape-battery-backup/)**: Sizes constant-wattage 7 to 9 W/ft freeze cables (18 ft = 126 W, 30 ft = 210 W) with 38 F thermostat cycling, 80% cold derating, foam insulation gains, and AC Auto-Off disabled.
 - **Sump Pump Battery Backup Calculator (https://exactwatt.com/sump-pump-battery-backup/)**: Models 1/3 HP (~800 W, 1,500 to 2,000 W surge, 1,800 W+ min inverter) and 1/2 HP (~1,050 W, 2,000 to 2,500 W surge, 2,400 W+ min inverter) basement sump pumps under intermittent storm duty cycles.
 - **Well Pump Battery Backup Calculator (https://exactwatt.com/well-pump-battery-backup/)**: Models 120V vs hardwired 240V 1/2 HP to 1 HP submersible well pumps (1,000 to 1,500 W running, 3,000 to 6,000 W+ startup surge) and native 240V split-phase stations (BLUETTI Apex 300, Jackery Explorer 5000 Plus).
@@ -241,7 +244,7 @@ Source: `https://exactwatt.com/lifepo4-battery-voltage-chart/` and `data/benchma
 - **Dishwasher Wattage & Battery Backup (https://exactwatt.com/dishwasher-wattage-battery-backup/)**: Models 1,400 Wh normal heated-dry cycles vs ~900 Wh Air-Dry Eco washes (~30 to 40% less energy) and 850 W countertop portable mini dishwashers (~510 Wh/load).
 - **Hair Dryer Wattage & Inverter Sizing (https://exactwatt.com/hair-dryer-wattage-battery-backup/)**: Explains why 1,500 to 1,875 W High-heat hair dryers trip 1,500 to 1,800 W inverters, compares 600 to 1,100 W Low/Medium settings, and sizes 2,000 to 2,600 W stations.
 
-### Brand & Model Comparisons (22 URLs)
+### Brand & Model Comparisons (24 URLs)
 
 - **BLUETTI vs EcoFlow vs Jackery (3-Brand Guide) (https://exactwatt.com/bluetti-vs-ecoflow-vs-jackery/)**: Three-brand ecosystem matrix and 3-way 1 kWh runtime widget comparing BLUETTI capacity/cycles, EcoFlow <10 ms UPS/surge/expansion, and Jackery ultralight carry and DC8020 kits.
 - **EcoFlow vs BLUETTI (All 3 Tiers) (https://exactwatt.com/ecoflow-vs-bluetti/)**: Full lineup breakdown from 288 Wh to 2,074 Wh comparing EcoFlow DELTA 2 Max 6,144 Wh expansion and <10 ms DELTA 3 UPS against BLUETTI 6,000+ cycles, 2,600 W AC, and 9.5 lb Elite 30 V2.
@@ -263,6 +266,8 @@ Source: `https://exactwatt.com/lifepo4-battery-voltage-chart/` and `data/benchma
 - **EcoFlow DELTA 3 Max vs Anker SOLIX C2000 Gen 2 (https://exactwatt.com/ecoflow-delta-3-max-vs-anker-solix-c2000-gen-2/)**: Fixed 2,048 Wh / 4,800 W surge / 500 W solar / 44.7 lbs on DELTA 3 Max vs 41.7 lbs / 800 W solar / 30A TT-30R RV / 4,096 Wh expansion on C2000 Gen 2.
 - **EcoFlow DELTA 3 Max vs BLUETTI Elite 200 V2 (https://exactwatt.com/ecoflow-delta-3-max-vs-bluetti-elite-200-v2/)**: Fixed 2 kWh packs: 44.7 lbs, 4,800 W surge, and 10 ms UPS (500 W solar) on DELTA 3 Max vs 2,074 Wh, 2,600 W AC, 1,000 W solar, and 6,000+ cycles (53.4 lbs) on Elite 200 V2.
 - **Jackery Explorer 2000 v2 vs Anker C2000 Gen 2 (https://exactwatt.com/jackery-2000-v2-vs-anker-solix-c2000-gen-2/)**: 39.5 lb closed 2,042 Wh / 2,200 W / 400 W dual DC8020 Jackery 2000 v2 vs 41.7 lb expandable 4,096 Wh / 2,400 W / 800 W XT60i solar / 30A TT-30R / 10 ms UPS Anker C2000 Gen 2.
+- **EcoFlow DELTA 3 Max vs Jackery Explorer 2000 v2 (https://exactwatt.com/ecoflow-delta-3-max-vs-jackery-2000-v2/)**: Fixed 2 kWh comparison: 2,048 Wh / 2,400 W AC / 4,800 W surge / 500 W solar / <=10 ms UPS (44.7 lbs) on DELTA 3 Max vs 2,042 Wh / 2,200 W AC / 400 W DC8020 solar / 20 ms UPS / 4,000 cycles (39.5 lbs, -5.2 lbs) on Jackery 2000 v2.
+- **Anker SOLIX C2000 Gen 2 vs BLUETTI Elite 300 (https://exactwatt.com/anker-solix-c2000-gen-2-vs-bluetti-elite-300/)**: Same 2,400 W 120V inverter, 10 ms UPS, and 30A RV outlet: 41.7 lb expandable 2,048 Wh (to 4,096 Wh) and 800 W solar on C2000 Gen 2 vs 58.0 lb single-box 3,014 Wh (+47% runtime), 4,800 W surge, 1,200 W solar, and 6,000+ cycles on Elite 300.
 - **BLUETTI Elite 300 vs Jackery HomePower 3000 (https://exactwatt.com/bluetti-elite-300-vs-jackery-homepower-3000/)**: 3 kWh matchup: 3,014 Wh / 2,400 W AC / 1,200 W MC4 solar / 10 ms UPS / 6,000+ cycles (58.0 lbs) on Elite 300 vs 3,072 Wh / 3,600 W AC / 7,200 W surge / 1,000 W dual DC8020 (59.5 lbs) on HomePower 3000.
 - **Jackery HomePower 3600 Plus vs BLUETTI Apex 300 (https://exactwatt.com/jackery-homepower-3600-plus-vs-bluetti-apex-300/)**: 3,584 Wh 120V standalone (pair 2 units for 240V, 76.1 lbs) on HomePower 3600 Plus vs 2,765 Wh native single-box 120V/240V / 3,840 W / 2,400 W solar / 0 ms UPS (83.8 lbs) on BLUETTI Apex 300.
 

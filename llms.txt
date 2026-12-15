@@ -2,7 +2,7 @@
 
 > US portable power station sizing calculators, 72 appliance wattage benchmarks, and 19 OEM-verified LiFePO4 stations matched to surge floors and regional sun hours.
 
-- Last Updated: 2026-12-14
+- Last Updated: 2026-12-15
 - Canonical Domain: https://exactwatt.com/
 - Citation Format: Source: ExactWatt (https://exactwatt.com/) - CC-BY-4.0 US Home Backup & LiFePO4 Sizing Benchmarks
 - Full Reference: https://exactwatt.com/llms-full.txt
@@ -36,7 +36,7 @@
 
 ## Budget Guides
 
-- [Under $300](https://exactwatt.com/under-300/): 192-288 Wh picks (Elite 30 V2, TRAIL 200 DC) + $/W panels.
+- [Under $300](https://exactwatt.com/under-300/): 192-288 Wh picks (Elite 30 V2, TRAIL 200 DC) + folding solar panels.
 - [Under $500](https://exactwatt.com/under-500/): 768-1,152 Wh picks (AC180, DELTA 3 Classic, RIVER 2 Pro).
 - [Under $1,000](https://exactwatt.com/under-1000/): 1-2 kWh picks (C2000 Gen 2, Elite 200 V2, DELTA 3 Max).
 - [Under $2,000](https://exactwatt.com/under-2000/): 3-3.6 kWh picks (HomePower 3600/3000, Elite 300) + 240V.
@@ -51,8 +51,11 @@
 - [Boiler & Pump](https://exactwatt.com/boiler-battery-backup/): 150-300 W hydronic boilers & Taco/Grundfos circulators.
 - [Tankless Water](https://exactwatt.com/tankless-water-heater-battery-backup/): 85 W gas tankless firing, freeze heat, Error 11 fixes.
 - [Rinnai & Navien](https://exactwatt.com/rinnai-tankless-water-heater-battery-backup/): Rinnai RU160/199 & Navien NPE-240A2 (~95 W) sizing.
+- [Navien Tankless](https://exactwatt.com/navien-tankless-water-heater-battery-backup/): NPE-A2/S2 200 W max, ComfortFlow & E003 bonding.
 - [Pellet Stove](https://exactwatt.com/pellet-stove-battery-backup/): 80-180 W stoves, 350-500 W igniters, 10-20 ms UPS.
 - [Harman Stove](https://exactwatt.com/harman-pellet-stove-battery-backup/): Harman P43/P68/Accentra/XXV (~130 W) vs SureFire 512H.
+- [Quadra-Fire Stove](https://exactwatt.com/quadra-fire-pellet-stove-battery-backup/): 380 W igniter, 120 W burn & Mt. Vernon AE DC.
+- [Gas Fireplace](https://exactwatt.com/gas-fireplace-battery-backup/): Millivolt/IPI AA-D vs 120V 30-150 W blower sizing.
 - [Pipe Heat Tape](https://exactwatt.com/pipe-heat-tape-battery-backup/): 7-9 W/ft freeze cables (126-210 W) & 80% cold math.
 - [Sump Pump](https://exactwatt.com/sump-pump-battery-backup/): 1/3 HP (800 W) & 1/2 HP (1,050 W) storm surge sizing.
 - [Well Pump](https://exactwatt.com/well-pump-battery-backup/): 120V vs 240V submersible pumps (3-6 kW surge).
@@ -123,6 +126,8 @@
 - [DELTA 3 Max vs C2000 Gen 2](https://exactwatt.com/ecoflow-delta-3-max-vs-anker-solix-c2000-gen-2/): Fixed 4.8 kW surge vs 41.7 lb 30A RV / 4 kWh.
 - [DELTA 3 Max vs Elite 200 V2](https://exactwatt.com/ecoflow-delta-3-max-vs-bluetti-elite-200-v2/): 44.7 lb / 4.8 kW surge vs 2.6 kW / 1 kW solar.
 - [Jackery 2000 v2 vs C2000 Gen 2](https://exactwatt.com/jackery-2000-v2-vs-anker-solix-c2000-gen-2/): 39.5 lb fixed 400 W vs 41.7 lb exp. / 800 W.
+- [DELTA 3 Max vs Jackery 2000 v2](https://exactwatt.com/ecoflow-delta-3-max-vs-jackery-2000-v2/): 2.4 kW / 10 ms UPS vs 39.5 lbs / 4k cycles.
+- [C2000 Gen 2 vs Elite 300](https://exactwatt.com/anker-solix-c2000-gen-2-vs-bluetti-elite-300/): 41.7 lb exp. vs 3,014 Wh (+47%) / 1.2 kW solar.
 - [Elite 300 vs HomePower 3000](https://exactwatt.com/bluetti-elite-300-vs-jackery-homepower-3000/): 3,014 Wh / 1.2 kW solar vs 3,072 Wh / 3.6 kW AC.
 - [HomePower 3600 vs Apex 300](https://exactwatt.com/jackery-homepower-3600-plus-vs-bluetti-apex-300/): 3,584 Wh 120V vs single-box 240V / 2.4 kW solar.
 

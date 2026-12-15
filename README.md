@@ -3,7 +3,7 @@
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 [![Live Calculator](https://img.shields.io/badge/Calculator-exactwatt.com-22c55e)](https://exactwatt.com/)
 
-Machine-readable appliance wattage tables (**72 US loads**), sizing formulas, and **19 verified portable power station benchmarks** (CC-BY-4.0) powering **[ExactWatt](https://exactwatt.com/)** across **96 canonical calculators, utility tools, budget guides, and head-to-head comparisons**.
+Machine-readable appliance wattage tables (**72 US loads**), sizing formulas, and **19 verified portable power station benchmarks** (CC-BY-4.0) powering **[ExactWatt](https://exactwatt.com/)** across **101 canonical calculators, utility tools, budget guides, and head-to-head comparisons**.
 
 - **Interactive Calculator:** https://exactwatt.com/
 - **Appliance Wattage Chart (72 US Devices):** https://exactwatt.com/appliance-wattage-chart/
