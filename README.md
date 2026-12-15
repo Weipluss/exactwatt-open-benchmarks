@@ -21,7 +21,7 @@ Machine-readable appliance wattage tables (**72 US loads**), sizing formulas, an
   - Room temperature LiFePO4 AC conversion efficiency: `0.85`
   - Cold weather (`<40°F`) capacity derating: `0.80`
 - **Inverter Headroom:** `1.2x` continuous buffer above peak simultaneous watts (plus motor startup floors for refrigerators/freezers, gas furnaces, boilers, sump pumps, well pumps, portable AC, and pellet stoves)
-- **Outdoor Solar Derating:** `75%` real-world output across US peak sun hour bands (`5.5h` SW/CA/TX, `4.5h` US avg, `3.5h` NE/PNW, `2.5h` stormy)
+- **Outdoor Solar Derating:** `75%` real-world panel harvest x `85%` MPPT/battery charge efficiency (`63.75%` net stored yield) across US peak sun hour bands (`5.5h` SW/CA/TX, `4.5h` US avg, `3.5h` NE/PNW, `2.5h` stormy), plus a dynamic `1.25x to 1.65x` multi-day cloudy autonomy buffer for multi-day off-grid sizing
 - **AC Inverter Idle Tare:** `15 to 30 W` continuous drain when 120V AC outlets remain active overnight
 
 ## Verified Power Station Matrix (19 Models)

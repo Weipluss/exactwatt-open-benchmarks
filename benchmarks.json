@@ -9,6 +9,9 @@
     "efficiency_cold_below_40f": 0.80,
     "inverter_headroom_multiplier": 1.2,
     "solar_derate_factor": 0.75,
+    "mppt_charge_efficiency": 0.85,
+    "solar_panel_sizing_formula": "Required_Solar_W = (Daily_Appliance_Wh / Inverter_Efficiency) / (Peak_Sun_Hours * 0.75 * 0.85)",
+    "solar_multiday_cloudy_factor": "1.15 + min(max(0, Backup_Days - 1), 5) * 0.10 (1.25x for 2 days, scaling +0.10x/day up to 1.65x for 6 to 7 days)",
     "ac_inverter_idle_draw_watts": {
       "min": 15,
       "max": 30,
@@ -56,69 +59,90 @@
     {
       "name": "Gas Furnace Blower & Igniter (US forced air)",
       "running_watts_avg": 650,
+      "daily_wh_raw": 2600,
       "typical_range_watts": "400-800",
       "startup_surge_watts": "1200-1800",
-      "notes": "Requires bonded neutral-ground transfer switch or bonding plug for flame rectification sensors"
+      "min_recommended_inverter_watts": 1800,
+      "notes": "4h blower runtime (~8h at 50% winter cycle = 2,600 Wh raw); requires 1,800W+ pure sine inverter and bonded neutral-ground transfer switch or bonding plug for flame rectification sensors"
     },
     {
       "name": "CPAP Machine (heated humidifier + heated tube on)",
       "running_watts_avg": 55,
       "eight_hour_raw_wh": 440,
-      "startup_surge_watts": 80
+      "startup_surge_watts": 80,
+      "min_recommended_inverter_watts": 300
     },
     {
       "name": "CPAP Machine (dry mode, heat off via 12V/24V DC)",
       "running_watts_avg": 30,
       "eight_hour_raw_wh": 240,
+      "min_recommended_inverter_watts": 300,
       "notes": "DC conversion avoids ~15% AC inverter conversion and standby idle drain"
     },
     {
       "name": "Sump Pump (1/3 HP submersible)",
       "running_watts_avg": 800,
+      "daily_wh_raw": 1200,
       "startup_surge_watts": "1500-2000",
-      "min_recommended_inverter_watts": 1800
+      "min_recommended_inverter_watts": 1800,
+      "notes": "1.5h intermittent storm pumping equals ~1,200 Wh raw; locked-rotor surge requires 1,800W+ pure sine inverter"
     },
     {
       "name": "Sump Pump (1/2 HP submersible)",
       "running_watts_avg": 1050,
+      "daily_wh_raw": 1575,
       "startup_surge_watts": "2000-2500",
-      "min_recommended_inverter_watts": 2400
+      "min_recommended_inverter_watts": 2400,
+      "notes": "1.5h heavy rain pumping equals ~1,575 Wh raw; locked-rotor surge requires 2,400W+ pure sine inverter"
     },
     {
       "name": "Starlink Standard (Gen 3)",
       "running_watts_avg": 50,
       "snow_melt_watts": "100-150",
-      "ten_hour_raw_wh": 500
+      "ten_hour_raw_wh": 500,
+      "min_recommended_inverter_watts": 300
     },
     {
-      "name": "Starlink Mini (USB-C PD / DC)",
-      "running_watts_avg": 28,
-      "typical_range_watts": "22-30",
-      "ten_hour_raw_wh": 280
+      "name": "12V Portable Camping Fridge / Dual-Zone Cooler (DC)",
+      "running_watts_avg": 45,
+      "daily_wh_raw": 1080,
+      "typical_range_watts": "15-60W cycled DC",
+      "startup_surge_watts": 65,
+      "min_recommended_inverter_watts": 300,
+      "notes": "12V DC compressor cooler averages ~45W (~1,080 Wh/day) in warm weather and runs directly off a regulated 12V/10A car socket, skipping AC inverter conversion loss"
     },
     {
       "name": "Portable / Window AC (8,000 BTU)",
       "running_watts_avg": 800,
-      "startup_surge_watts": "1400-2000"
+      "daily_wh_raw": 3200,
+      "startup_surge_watts": "1400-2000",
+      "min_recommended_inverter_watts": 1800,
+      "notes": "4-hour evening cooling run uses ~3,200 Wh raw; compressor startup spikes trip 800-1,000W compact units"
     },
     {
-      "name": "Heated Electric Blanket",
-      "running_watts_avg": 100,
-      "startup_surge_watts": 100
+      "name": "Desktop Gaming PC + 27-Inch Monitor (in-game)",
+      "running_watts_avg": 450,
+      "eight_hour_raw_wh": 3600,
+      "typical_range_watts": "300-650W gaming (90-140W idle)",
+      "startup_surge_watts": 650,
+      "min_recommended_inverter_watts": 800,
+      "notes": "Modern ATX 3.0/3.1 active-PFC power supplies require <=10 ms UPS switchover to avoid instant reboot during grid blackouts"
     },
     {
       "name": "Pellet Stove (small / mid-size / large, auger & blowers)",
       "running_watts_avg": 120,
+      "daily_wh_raw": 1040,
       "typical_range_watts": "80-180",
       "igniter_peak_watts": "350-500",
       "min_recommended_inverter_watts": 1000,
-      "notes": "Small stoves draw ~80 W (350 W 10-min igniter), mid-size ~120 W (400 W 12-min igniter), large ~180 W (500 W 15-min igniter). Requires pure sine wave AC and 10-20 ms UPS pass-through; manual gel ignition avoids startup spikes"
+      "notes": "8h run (960 Wh) plus one 12-min 400W igniter start (80 Wh) equals ~1,040 Wh raw. Small stoves draw ~80 W (350 W 10-min igniter), mid-size ~120 W (400 W 12-min igniter), large ~180 W (500 W 15-min igniter). Requires pure sine wave AC and 10-20 ms UPS pass-through; manual gel ignition avoids startup spikes"
     },
     {
       "name": "Home Office UPS Setup (laptop + 27-inch monitor + Wi-Fi router/ONT)",
       "running_watts_avg": 120,
       "eight_hour_raw_wh": 960,
       "startup_surge_watts": 180,
+      "min_recommended_inverter_watts": 300,
       "notes": "Laptops ride through 20-30 ms EPS transfer on internal battery; ATX 3.1 desktop PSUs require <=10 ms UPS switchover to avoid reboots"
     },
     {
@@ -132,10 +156,11 @@
     {
       "name": "Submersible Well Pump (1/2 HP to 1 HP)",
       "running_watts_avg": 1000,
+      "daily_wh_raw": 1500,
       "typical_range_watts": "1000-1500",
       "startup_surge_watts": 4500,
       "min_recommended_inverter_watts": 2400,
-      "notes": "Many deep US well pumps are hardwired 240V (not 120V) and spike 3,000-6,000W on startup; single-unit 240V split-phase stations (BLUETTI Apex 300, Jackery Explorer 5000 Plus) or paired dual-120V units via a bonded transfer switch are required for 240V pumps"
+      "notes": "1.5h intermittent household pumping equals ~1,500 Wh raw. Many deep US well pumps are hardwired 240V (not 120V) and spike 3,000-6,000W on startup; single-unit 240V split-phase stations (BLUETTI Apex 300, Jackery Explorer 5000 Plus) or paired dual-120V units via a bonded transfer switch are required for 240V pumps"
     },
     {
       "name": "Aquarium Setup (150W Heater ~50% duty + Filter + Air Pump)",
@@ -143,6 +168,7 @@
       "typical_range_watts": "45-120",
       "twenty_four_hour_raw_wh": 2880,
       "startup_surge_watts": 150,
+      "min_recommended_inverter_watts": 300,
       "notes": "Heater duty cycle drives ~62% of drain (~2,880 Wh/day total vs ~1,080 Wh/day pumps-only at 45 W). Disable AC Eco/Auto-Off mode so inverters do not shut down under low pump loads"
     },
     {
@@ -151,6 +177,7 @@
       "typical_range_watts": "50-210",
       "twelve_hour_raw_wh": 1512,
       "startup_surge_watts": 0,
+      "min_recommended_inverter_watts": 300,
       "notes": "Pure resistive load (~7 to 9 W/ft). Thermostatic plugs cycle near 38 F and foam pipe insulation extends battery hours; disable AC Eco auto-off so the inverter stays awake between thermostat cycles"
     },
     {
@@ -172,20 +199,23 @@
       "notes": "1,024 Wh unit at 85% AC efficiency lasts ~35 minutes at 1,500 W; requires 1,800 W+ continuous output and 2,000 to 3,600 Wh+ capacity even for brief 1 to 2 hour spot heating"
     },
     {
-      "name": "12V Portable Diesel Heater (vented outdoors)",
-      "running_watts_avg": 40,
-      "igniter_peak_watts": 120,
-      "eight_hour_raw_wh": 330,
-      "notes": "120 W startup glow plug (~5 min) then ~40 W DC blower/pump; ~367 Wh battery needed over 8 hours at 90% direct DC efficiency"
+      "name": "Portable Induction Cooktop (120V Single Burner, med-high)",
+      "running_watts_avg": 1400,
+      "daily_wh_raw": 700,
+      "typical_range_watts": "600-1800W (30-min meal ~700 Wh)",
+      "startup_surge_watts": 1800,
+      "min_recommended_inverter_watts": 1800,
+      "notes": "Heats cookware directly via magnetic induction (~84% thermal efficiency vs ~70% electric coil); 1,800W continuous pure sine inverter required for max sear settings"
     },
     {
       "name": "Gas Tankless Water Heater (Rinnai / Navien / Rheem, active firing)",
       "running_watts_avg": 85,
+      "daily_wh_raw": 360,
       "typical_range_watts": "65-120",
       "standby_watts": 5,
       "freeze_protection_watts": 150,
       "min_recommended_inverter_watts": 600,
-      "notes": "Gas/propane tankless units only (electric tankless pulls 18-36 kW at 240V and cannot run on portable batteries). Requires pure sine wave AC, AC Eco auto-off disabled for 5W standby, and neutral-ground bonding if flame-rod sensors fault"
+      "notes": "3h active firing (255 Wh) plus 21h standby (105 Wh) equals ~360 Wh/day raw. Gas/propane tankless units only (electric tankless pulls 18-36 kW at 240V and cannot run on portable batteries). Requires pure sine wave AC, AC Eco auto-off disabled for 5W standby, and neutral-ground bonding if flame-rod sensors fault"
     },
     {
       "name": "Wi-Fi 6 Router + Fiber ONT / Cable Modem",
@@ -193,57 +223,65 @@
       "typical_range_watts": "12-25",
       "twenty_four_hour_raw_wh": 432,
       "startup_surge_watts": 25,
+      "min_recommended_inverter_watts": 200,
       "notes": "Leaving a 120V AC inverter enabled adds 15-30W continuous idle drain (roughly doubling total battery consumption); 12V DC barrel cables or pure-DC packs avoid AC inverter tare"
     },
     {
       "name": "13,500 BTU RV Roof Air Conditioner (Dometic / Coleman-Mach)",
       "running_watts_avg": 1400,
+      "daily_wh_raw": 2800,
       "typical_range_watts": "1200-1650",
       "startup_surge_watts": "2800-3500",
       "soft_start_surge_watts": "1500-1800",
       "min_recommended_inverter_watts": 2400,
-      "notes": "Steady compressor run averages ~1,400 W (~700 W at 50% thermostat cycling). Installing a soft-start kit reduces locked-rotor startup surge by ~60-65% so 2,400 W TT-30R stations avoid overload trips"
+      "notes": "2h steady compressor run equals ~2,800 Wh raw (~700 W avg at 50% thermostat cycling). Installing a soft-start kit reduces locked-rotor startup surge by ~60-65% so 2,400 W TT-30R stations avoid overload trips"
     },
     {
       "name": "6-Circuit Home Manual Transfer Switch Panel (Mixed Essentials)",
       "running_watts_avg": 300,
+      "daily_wh_raw": 7200,
       "winter_mixed_watts_avg": 600,
       "heavy_peak_watts": 1800,
       "min_recommended_inverter_watts": 2400,
-      "notes": "Typical 120V essential panel combines fridge (~150W avg), cycled gas furnace blower (~650W), router/LEDs (~60W), and intermittent sump pump (~800W). Panels with 240V well pumps or multi-wire branch circuits (MWBC) require native 120V/240V split-phase output"
+      "notes": "300W average over 24h equals ~7,200 Wh raw. Typical 120V essential panel combines fridge (~150W avg), cycled gas furnace blower (~650W), router/LEDs (~60W), and intermittent sump pump (~800W). Panels with 240V well pumps or multi-wire branch circuits (MWBC) require native 120V/240V split-phase output"
     },
     {
       "name": "Harman Pellet Stove (P43 / P68 / Accentra / XXV)",
       "running_watts_avg": 130,
+      "daily_wh_raw": 1360,
       "typical_range_watts": "80-200",
       "igniter_startup_watts": "300-460",
       "min_recommended_inverter_watts": 1000,
-      "notes": "Harman ESP probe and variable-speed auger/blower motors require clean pure sine wave AC; auto-ignition spikes to 300-460W for 5-10 min before settling around 100-150W steady (up to 180W on high-output P68)"
+      "notes": "10h run (1,300 Wh) plus one 10-min 350W igniter start (60 Wh) equals ~1,360 Wh raw. Harman ESP probe and variable-speed auger/blower motors require clean pure sine wave AC; auto-ignition spikes to 300-460W for 5-10 min before settling around 100-150W steady (up to 180W on high-output P68)"
     },
     {
       "name": "Rinnai Sensei / Navien NPE Gas Tankless Water Heater",
       "running_watts_avg": 95,
+      "daily_wh_raw": 411,
       "standby_watts": 6,
       "freeze_protection_watts": 150,
       "min_recommended_inverter_watts": 600,
-      "notes": "Rinnai RU160/RU199 and Navien NPE-240A2 control boards require earth-ground flame sensing (bonded neutral avoids Rinnai Error 11 and Navien E003) plus AC Eco timeout disabled for 5-10W standby"
+      "notes": "3h firing (285 Wh) plus 21h standby (126 Wh) equals ~411 Wh/day raw. Rinnai RU160/RU199 and Navien NPE-240A2 control boards require earth-ground flame sensing (bonded neutral avoids Rinnai Error 11 and Navien E003) plus AC Eco timeout disabled for 5-10W standby"
     },
     {
       "name": "12V Portable Diesel Heater (2kW / 5kW / 8kW)",
       "running_watts_avg": 35,
+      "daily_wh_raw": 364,
       "typical_range_watts": "15-45",
       "glow_plug_startup_watts": "120-156",
       "glow_plug_amps_12v": "10-13A",
       "min_recommended_inverter_watts": 300,
-      "notes": "Ceramic glow plug draws 10A-13A at 12V for 90-120s during startup and shutdown, tripping standard 12V/10A car sockets; solve with a 12V 20A AC-to-DC brick or 25A-30A Anderson/XT60 DC port"
+      "notes": "10h overnight run (350 Wh) plus two 3-min glow-plug cycles (14 Wh) equals ~364 Wh raw. Ceramic glow plug draws 10A-13A at 12V for 90-120s during startup and shutdown, tripping standard 12V/10A car sockets; solve with a 12V 20A AC-to-DC brick or 25A-30A Anderson/XT60 DC port"
     },
     {
       "name": "Starlink Mini Dish (USB-C PD 20V/5A)",
       "running_watts_avg": 25,
+      "daily_wh_raw": 200,
       "typical_range_watts": "20-40",
       "peak_boot_or_snow_melt_watts": 60,
       "min_usb_c_pd_watts": 100,
-      "notes": "Official Starlink USB-C to barrel-jack cable requires a 100W (20V/5A) USB-C PD source and E-marked 5A cable; direct DC bypasses AC inverter conversion and standby tare loss"
+      "min_recommended_inverter_watts": 300,
+      "notes": "8h workday at 25W equals ~200 Wh raw. Official Starlink USB-C to barrel-jack cable requires a 100W (20V/5A) USB-C PD source and E-marked 5A cable; direct DC bypasses AC inverter conversion and standby tare loss"
     },
     {
       "name": "Heated Electric Blanket (Single/Throw vs Dual-Zone Queen/King)",
@@ -671,10 +709,10 @@
       "cycles_rating": "4000 (>=70%)",
       "weight_lbs": 16.1,
       "continuous_runtime_hours_85pct": {
-        "fridge_150w": 3.6,
-        "furnace_650w": 0.8,
+        "fridge_150w": 0,
+        "furnace_650w": 0,
         "heated_cpap_55w": 9.8,
-        "sump_pump_800w": 0.7
+        "sump_pump_800w": 0
       },
       "motor_surge_safe_1500w_floor": false
     },
@@ -692,10 +730,10 @@
       "cycles_rating": "3000+ (>=80%)",
       "weight_lbs": 17.2,
       "continuous_runtime_hours_85pct": {
-        "fridge_150w": 4.4,
-        "furnace_650w": 1.0,
+        "fridge_150w": 0,
+        "furnace_650w": 0,
         "heated_cpap_55w": 11.9,
-        "sump_pump_800w": 0.8
+        "sump_pump_800w": 0
       },
       "motor_surge_safe_1500w_floor": false
     },
@@ -875,7 +913,7 @@
       "url": "https://exactwatt.com/bluetti-elite-300-vs-jackery-homepower-3000/",
       "capacity_wh": 3014,
       "usable_wh_85pct": 2562,
-      "usable_wh_cold_80pct": 2412,
+      "usable_wh_cold_80pct": 2411,
       "continuous_ac_watts": 2400,
       "surge_watts": 4800,
       "max_solar_watts": 1200,
@@ -1017,5 +1055,29 @@
       },
       "motor_surge_safe_1500w_floor": true
     }
-  ]
+  ],
+  "lifepo4_voltage_soc": {
+    "source_url": "https://exactwatt.com/lifepo4-battery-voltage-chart/",
+    "rest_time_minutes": 30,
+    "freeze_charge_cutoff_f": 32,
+    "bulk_charge_12v_v": "14.2-14.6",
+    "float_12v_v": "13.5-13.6",
+    "storage_soc_pct": "50-60",
+    "resting_curve": [
+      { "soc_pct": 100, "cell_v": 3.40, "bank_12v_4s": 13.60, "bank_24v_8s": 27.20, "bank_48v_16s": 54.40 },
+      { "soc_pct": 99, "cell_v": 3.35, "bank_12v_4s": 13.40, "bank_24v_8s": 26.80, "bank_48v_16s": 53.60 },
+      { "soc_pct": 90, "cell_v": 3.325, "bank_12v_4s": 13.30, "bank_24v_8s": 26.60, "bank_48v_16s": 53.20 },
+      { "soc_pct": 80, "cell_v": 3.3125, "bank_12v_4s": 13.25, "bank_24v_8s": 26.50, "bank_48v_16s": 53.00 },
+      { "soc_pct": 70, "cell_v": 3.30, "bank_12v_4s": 13.20, "bank_24v_8s": 26.40, "bank_48v_16s": 52.80 },
+      { "soc_pct": 60, "cell_v": 3.2875, "bank_12v_4s": 13.15, "bank_24v_8s": 26.30, "bank_48v_16s": 52.60 },
+      { "soc_pct": 50, "cell_v": 3.275, "bank_12v_4s": 13.10, "bank_24v_8s": 26.20, "bank_48v_16s": 52.40 },
+      { "soc_pct": 40, "cell_v": 3.2625, "bank_12v_4s": 13.05, "bank_24v_8s": 26.10, "bank_48v_16s": 52.20 },
+      { "soc_pct": 30, "cell_v": 3.25, "bank_12v_4s": 13.00, "bank_24v_8s": 26.00, "bank_48v_16s": 52.00 },
+      { "soc_pct": 20, "cell_v": 3.225, "bank_12v_4s": 12.90, "bank_24v_8s": 25.80, "bank_48v_16s": 51.60 },
+      { "soc_pct": 17, "cell_v": 3.20, "bank_12v_4s": 12.80, "bank_24v_8s": 25.60, "bank_48v_16s": 51.20 },
+      { "soc_pct": 14, "cell_v": 3.125, "bank_12v_4s": 12.50, "bank_24v_8s": 25.00, "bank_48v_16s": 50.00 },
+      { "soc_pct": 9, "cell_v": 3.00, "bank_12v_4s": 12.00, "bank_24v_8s": 24.00, "bank_48v_16s": 48.00 },
+      { "soc_pct": 0, "cell_v": 2.50, "bank_12v_4s": 10.00, "bank_24v_8s": 20.00, "bank_48v_16s": 40.00 }
+    ]
+  }
 }
