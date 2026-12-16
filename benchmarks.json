@@ -1,6 +1,6 @@
 {
   "dataset_name": "ExactWatt US Home Backup & LiFePO4 Power Station Benchmarks",
-  "version": "2026-12-14",
+  "version": "2026-12-16",
   "canonical_url": "https://exactwatt.com/methodology/",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "formulas": {
@@ -811,7 +811,7 @@
       "max_solar_watts": 800,
       "solar_port_notes": "XT60i 11V-60V, 17A max (800W solar) + 30A TT-30R RV port",
       "ups_ms": 10,
-      "cycles_rating": "3000+",
+      "cycles_rating": "4000+ (>=80%)",
       "expandable_max_wh": 4096,
       "rv_port": "30A TT-30R",
       "weight_lbs": 41.7,
@@ -1023,7 +1023,7 @@
       "surge_watts": 7200,
       "max_solar_watts": 1000,
       "solar_port_notes": "1,000W dual DC8020 ports (16-60V, 24A total); 120V single unit (240V when paired with a 2nd unit)",
-      "ups_ms": 20,
+      "ups_ms": 10,
       "cycles_rating": "6000+ (>=70%)",
       "weight_lbs": 76.1,
       "continuous_runtime_hours_85pct": {
@@ -1036,15 +1036,15 @@
     },
     {
       "model": "Jackery Explorer 5000 Plus",
-      "url": "https://exactwatt.com/transfer-switch-power-station-calculator/",
+      "url": "https://exactwatt.com/anker-solix-s5000-vs-jackery-5000-plus/",
       "capacity_wh": 5040,
       "usable_wh_85pct": 4284,
       "usable_wh_cold_80pct": 4032,
       "continuous_ac_watts": 7200,
       "surge_watts": 14400,
       "max_solar_watts": 4000,
-      "solar_port_notes": "Native 120V/240V dual-voltage output (single unit); high-voltage + low-voltage dual PV inputs",
-      "ups_ms": 20,
+      "solar_port_notes": "Native 120V/240V dual-voltage output (single unit); high-voltage + low-voltage dual PV inputs; app-selectable 0 ms Online UPS (120V) / <20 ms Backup UPS",
+      "ups_ms": 0,
       "cycles_rating": "4000+ (>=70%)",
       "weight_lbs": 134.5,
       "continuous_runtime_hours_85pct": {
@@ -1052,6 +1052,111 @@
         "furnace_650w": 6.6,
         "heated_cpap_55w": 77.9,
         "sump_pump_800w": 5.4
+      },
+      "motor_surge_safe_1500w_floor": true
+    },
+    {
+      "model": "BLUETTI Elite 100 mini",
+      "url": "https://exactwatt.com/bluetti-elite-100-mini-vs-elite-100-v2/",
+      "capacity_wh": 1004.8,
+      "usable_wh_85pct": 854,
+      "usable_wh_cold_80pct": 804,
+      "continuous_ac_watts": 700,
+      "surge_watts": 1400,
+      "max_solar_watts": 350,
+      "solar_port_notes": "350W solar input; 120V AC (700W continuous / 1,400W Power Lifting); <10 ms UPS",
+      "ups_ms": 10,
+      "cycles_rating": "6000+ (>=80%)",
+      "weight_lbs": 23.6,
+      "continuous_runtime_hours_85pct": {
+        "fridge_150w": 0,
+        "furnace_650w": 0,
+        "heated_cpap_55w": 15.5,
+        "sump_pump_800w": 0
+      },
+      "motor_surge_safe_1500w_floor": false
+    },
+    {
+      "model": "EcoFlow DELTA 3 Max Plus",
+      "url": "https://exactwatt.com/ecoflow-delta-3-max-vs-delta-3-max-plus/",
+      "capacity_wh": 2048,
+      "usable_wh_85pct": 1741,
+      "usable_wh_cold_80pct": 1638,
+      "continuous_ac_watts": 3000,
+      "surge_watts": 6000,
+      "max_solar_watts": 1000,
+      "solar_port_notes": "1,000W dual-500W MPPT solar inputs; 120V AC; expandable to 10 kWh",
+      "ups_ms": 10,
+      "cycles_rating": "4000 (>=80%)",
+      "weight_lbs": 48.7,
+      "continuous_runtime_hours_85pct": {
+        "fridge_150w": 11.6,
+        "furnace_650w": 2.7,
+        "heated_cpap_55w": 31.7,
+        "sump_pump_800w": 2.2
+      },
+      "motor_surge_safe_1500w_floor": true
+    },
+    {
+      "model": "Anker SOLIX S5000",
+      "url": "https://exactwatt.com/anker-solix-s5000-vs-jackery-5000-plus/",
+      "capacity_wh": 5024,
+      "usable_wh_85pct": 4270,
+      "usable_wh_cold_80pct": 4019,
+      "continuous_ac_watts": 4500,
+      "surge_watts": 8000,
+      "max_solar_watts": 3000,
+      "solar_port_notes": "3,000W dual MPPT solar; native 120V/240V split-phase (NEMA L14-30R + TT-30R); expandable to 30 kWh",
+      "ups_ms": 10,
+      "cycles_rating": "6000 (>=80%) / 10000 (>=60%)",
+      "weight_lbs": 97.0,
+      "continuous_runtime_hours_85pct": {
+        "fridge_150w": 28.5,
+        "furnace_650w": 6.6,
+        "heated_cpap_55w": 77.6,
+        "sump_pump_800w": 5.3
+      },
+      "motor_surge_safe_1500w_floor": true
+    },
+    {
+      "model": "EcoFlow DELTA Pro 3",
+      "url": "https://exactwatt.com/anker-solix-s5000-vs-ecoflow-delta-pro-3/",
+      "capacity_wh": 4096,
+      "usable_wh_85pct": 3482,
+      "usable_wh_cold_80pct": 3277,
+      "continuous_ac_watts": 4000,
+      "surge_watts": 8000,
+      "max_solar_watts": 2600,
+      "solar_port_notes": "2,600W dual MPPT solar; native 120V/240V split-phase (NEMA L14-30R, 6-20R, and 30A TT-30R); expandable to 12 kWh",
+      "ups_ms": 10,
+      "cycles_rating": "4000 (>=80%)",
+      "weight_lbs": 113.5,
+      "continuous_runtime_hours_85pct": {
+        "fridge_150w": 23.2,
+        "furnace_650w": 5.4,
+        "heated_cpap_55w": 63.3,
+        "sump_pump_800w": 4.4
+      },
+      "motor_surge_safe_1500w_floor": true
+    },
+    {
+      "model": "Anker SOLIX F3800 Plus",
+      "url": "https://exactwatt.com/anker-solix-s5000-vs-f3800-plus/",
+      "capacity_wh": 3840,
+      "usable_wh_85pct": 3264,
+      "usable_wh_cold_80pct": 3072,
+      "continuous_ac_watts": 6000,
+      "surge_watts": 9000,
+      "max_solar_watts": 3200,
+      "solar_port_notes": "3,200W solar input; native 120V/240V split-phase NEMA L14-30R + TT-30R (25A); expandable to 26.88 kWh",
+      "ups_ms": 20,
+      "cycles_rating": "3000+ (>=80%)",
+      "weight_lbs": 135.6,
+      "continuous_runtime_hours_85pct": {
+        "fridge_150w": 21.8,
+        "furnace_650w": 5.0,
+        "heated_cpap_55w": 59.3,
+        "sump_pump_800w": 4.1
       },
       "motor_surge_safe_1500w_floor": true
     }

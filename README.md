@@ -3,7 +3,7 @@
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 [![Live Calculator](https://img.shields.io/badge/Calculator-exactwatt.com-22c55e)](https://exactwatt.com/)
 
-Machine-readable appliance wattage tables (**72 US loads**), sizing formulas, and **19 verified portable power station benchmarks** (CC-BY-4.0) powering **[ExactWatt](https://exactwatt.com/)** across **101 canonical calculators, utility tools, budget guides, and head-to-head comparisons**.
+Machine-readable appliance wattage tables (**72 US loads**), sizing formulas, and **24 verified portable power station benchmarks** (CC-BY-4.0) powering **[ExactWatt](https://exactwatt.com/)** across **116 canonical calculators, utility tools, budget guides, and head-to-head comparisons**.
 
 - **Interactive Calculator:** https://exactwatt.com/
 - **Appliance Wattage Chart (72 US Devices):** https://exactwatt.com/appliance-wattage-chart/
@@ -24,14 +24,15 @@ Machine-readable appliance wattage tables (**72 US loads**), sizing formulas, an
 - **Outdoor Solar Derating:** `75%` real-world panel harvest x `85%` MPPT/battery charge efficiency (`63.75%` net stored yield) across US peak sun hour bands (`5.5h` SW/CA/TX, `4.5h` US avg, `3.5h` NE/PNW, `2.5h` stormy), plus a dynamic `1.25x to 1.65x` multi-day cloudy autonomy buffer for multi-day off-grid sizing
 - **AC Inverter Idle Tare:** `15 to 30 W` continuous drain when 120V AC outlets remain active overnight
 
-## Verified Power Station Matrix (19 Models)
+## Verified Power Station Matrix (24 Models)
 
 | Station | Nominal | Usable (85% AC) | Continuous Output | Surge | Max Solar | UPS / Transfer | Weight |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| [EcoFlow TRAIL 200 DC](https://exactwatt.com/starlink-mini-battery-pack/) | 192 Wh | DC only | 220 W DC | N/A | N/A | Pure DC | 4.0 lbs |
+| [EcoFlow TRAIL 200 DC](https://exactwatt.com/starlink-mini-battery-pack/) | 192 Wh | DC only | 220 W DC | N/A | 110 W | Pure DC | 4.0 lbs |
 | [BLUETTI Elite 30 V2](https://exactwatt.com/ecoflow-vs-bluetti/) | 288 Wh | ~245 Wh | 600 W AC | 1,500 W | 200 W | 10 ms | 9.5 lbs |
 | [Jackery Explorer 600 Plus](https://exactwatt.com/jackery-vs-ecoflow/) | 632 Wh | ~537 Wh | 800 W AC | 1,600 W | 200 W | 20 ms | 16.1 lbs |
 | [EcoFlow RIVER 2 Pro](https://exactwatt.com/ecoflow-river-2-pro-vs-bluetti-ac180/) | 768 Wh | ~653 Wh | 800 W AC | 1,600 W | 220 W | 30 ms | 17.2 lbs |
+| [BLUETTI Elite 100 mini](https://exactwatt.com/bluetti-elite-100-mini-vs-elite-100-v2/) | 1,004.8 Wh | ~854 Wh | 700 W AC | 1,400 W (resistive) | 350 W | 10 ms | 23.6 lbs |
 | [Anker SOLIX C1000 Gen 2](https://exactwatt.com/anker-solix-c1000-gen-2-vs-bluetti-elite-100-v2/) | 1,024 Wh | ~870 Wh | 2,000 W AC | 3,000 W | 600 W | 10 ms | 24.9 lbs |
 | [BLUETTI Elite 100 V2](https://exactwatt.com/bluetti-elite-100-v2-vs-ecoflow-delta-3/) | 1,024 Wh | ~870 Wh | 1,800 W AC | 3,600 W | 1,000 W | 10 ms | 25.3 lbs |
 | [EcoFlow DELTA 3 Classic](https://exactwatt.com/ecoflow-delta-3-classic-vs-bluetti-ac180/) | 1,024 Wh | ~870 Wh | 1,800 W AC | 3,600 W | 500 W | 10 ms | 26.6 lbs |
@@ -41,12 +42,16 @@ Machine-readable appliance wattage tables (**72 US loads**), sizing formulas, an
 | [Anker SOLIX C2000 Gen 2](https://exactwatt.com/anker-solix-c2000-gen-2-vs-bluetti-ac180/) | 2,048 Wh | ~1,741 Wh | 2,400 W AC | 4,000 W | 800 W | 10 ms | 41.7 lbs |
 | [EcoFlow DELTA 2 Max](https://exactwatt.com/ecoflow-vs-bluetti/) | 2,048 Wh | ~1,741 Wh | 2,400 W AC | 4,800 W | 1,000 W | 30 ms | 50.7 lbs |
 | [EcoFlow DELTA 3 Max](https://exactwatt.com/ecoflow-delta-3-max-vs-anker-solix-c2000-gen-2/) | 2,048 Wh | ~1,741 Wh | 2,400 W AC | 4,800 W | 500 W | 10 ms | 44.7 lbs |
+| [EcoFlow DELTA 3 Max Plus](https://exactwatt.com/ecoflow-delta-3-max-vs-delta-3-max-plus/) | 2,048 Wh | ~1,741 Wh | 3,000 W AC | 6,000 W | 1,000 W | 10 ms | 48.7 lbs |
 | [BLUETTI Elite 200 V2](https://exactwatt.com/anker-solix-c2000-gen-2-vs-bluetti-elite-200-v2/) | 2,074 Wh | ~1,763 Wh | 2,600 W AC | 3,900 W | 1,000 W | 15 ms | 53.4 lbs |
 | [BLUETTI Apex 300](https://exactwatt.com/jackery-homepower-3600-plus-vs-bluetti-apex-300/) | 2,765 Wh | ~2,350 Wh | 3,840 W AC | 7,680 W | 2,400 W | 0 ms | 83.8 lbs |
 | [BLUETTI Elite 300](https://exactwatt.com/bluetti-elite-300-vs-jackery-homepower-3000/) | 3,014 Wh | ~2,562 Wh | 2,400 W AC | 4,800 W | 1,200 W | 10 ms | 58.0 lbs |
 | [Jackery HomePower 3000](https://exactwatt.com/bluetti-elite-300-vs-jackery-homepower-3000/) | 3,072 Wh | ~2,611 Wh | 3,600 W AC | 7,200 W | 1,000 W | 20 ms | 59.5 lbs |
-| [Jackery HomePower 3600 Plus](https://exactwatt.com/jackery-homepower-3600-plus-vs-bluetti-apex-300/) | 3,584 Wh | ~3,046 Wh | 3,600 W AC | 7,200 W | 1,000 W | 20 ms | 76.1 lbs |
-| [Jackery Explorer 5000 Plus](https://exactwatt.com/transfer-switch-power-station-calculator/) | 5,040 Wh | ~4,284 Wh | 7,200 W AC | 14,400 W | 4,000 W | 20 ms | 134.5 lbs |
+| [Jackery HomePower 3600 Plus](https://exactwatt.com/jackery-homepower-3600-plus-vs-bluetti-apex-300/) | 3,584 Wh | ~3,046 Wh | 3,600 W AC | 7,200 W | 1,000 W | <=10 ms | 76.1 lbs |
+| [Anker SOLIX F3800 Plus](https://exactwatt.com/anker-solix-s5000-vs-f3800-plus/) | 3,840 Wh | ~3,264 Wh | 6,000 W AC | 9,000 W | 3,200 W | 20 ms | 135.6 lbs |
+| [EcoFlow DELTA Pro 3](https://exactwatt.com/anker-solix-s5000-vs-ecoflow-delta-pro-3/) | 4,096 Wh | ~3,482 Wh | 4,000 W AC | 8,000 W | 2,600 W | 10 ms | 113.5 lbs |
+| [Anker SOLIX S5000](https://exactwatt.com/anker-solix-s5000-vs-jackery-5000-plus/) | 5,024 Wh | ~4,270 Wh | 4,500 W AC | 8,000 W | 3,000 W | <=10 ms | 97.0 lbs |
+| [Jackery Explorer 5000 Plus](https://exactwatt.com/anker-solix-s5000-vs-jackery-5000-plus/) | 5,040 Wh | ~4,284 Wh | 7,200 W AC | 14,400 W | 4,000 W | 0 ms Online / 20 ms | 134.5 lbs |
 
 ## Specialized US Backup Calculators & Budget Guides
 
@@ -112,28 +117,41 @@ Machine-readable appliance wattage tables (**72 US loads**), sizing formulas, an
 - [Electric Water Heater Wattage Calculator (240V)](https://exactwatt.com/electric-water-heater-wattage/)
 - Budget Guides: [Under $300](https://exactwatt.com/under-300/) | [Under $500](https://exactwatt.com/under-500/) | [Under $1,000](https://exactwatt.com/under-1000/) | [Under $2,000](https://exactwatt.com/under-2000/)
 
-## Model Comparisons (22 Guides)
+## Model & Brand Comparisons (39 Guides)
 
-- [BLUETTI vs EcoFlow vs Jackery](https://exactwatt.com/bluetti-vs-ecoflow-vs-jackery/) | [EcoFlow vs BLUETTI](https://exactwatt.com/ecoflow-vs-bluetti/) | [Jackery vs EcoFlow](https://exactwatt.com/jackery-vs-ecoflow/)
+- Brand Hubs: [BLUETTI vs EcoFlow vs Jackery](https://exactwatt.com/bluetti-vs-ecoflow-vs-jackery/) | [EcoFlow vs BLUETTI](https://exactwatt.com/ecoflow-vs-bluetti/) | [Jackery vs EcoFlow](https://exactwatt.com/jackery-vs-ecoflow/) | [BLUETTI vs Jackery](https://exactwatt.com/bluetti-vs-jackery/) | [Anker SOLIX vs Jackery](https://exactwatt.com/anker-vs-jackery/) | [Anker SOLIX vs EcoFlow](https://exactwatt.com/anker-vs-ecoflow/) | [Anker SOLIX vs BLUETTI](https://exactwatt.com/anker-vs-bluetti/)
 - [EcoFlow RIVER 2 Pro vs BLUETTI AC180](https://exactwatt.com/ecoflow-river-2-pro-vs-bluetti-ac180/)
 - [EcoFlow DELTA 3 Classic vs BLUETTI AC180](https://exactwatt.com/ecoflow-delta-3-classic-vs-bluetti-ac180/)
 - [BLUETTI AC180 vs BLUETTI Elite 100 V2](https://exactwatt.com/bluetti-ac180-vs-elite-100-v2/)
 - [BLUETTI Elite 100 V2 vs EcoFlow DELTA 3](https://exactwatt.com/bluetti-elite-100-v2-vs-ecoflow-delta-3/)
+- [BLUETTI Elite 100 mini vs BLUETTI Elite 100 V2](https://exactwatt.com/bluetti-elite-100-mini-vs-elite-100-v2/)
 - [Anker SOLIX C1000 Gen 2 vs BLUETTI Elite 100 V2](https://exactwatt.com/anker-solix-c1000-gen-2-vs-bluetti-elite-100-v2/)
 - [Anker SOLIX C1000 Gen 2 vs EcoFlow DELTA 3 Classic](https://exactwatt.com/anker-solix-c1000-gen-2-vs-ecoflow-delta-3/)
 - [EcoFlow DELTA 3 vs Jackery Explorer 1000 v2](https://exactwatt.com/ecoflow-delta-3-vs-jackery-1000-v2/)
 - [Jackery Explorer 1000 v2 vs BLUETTI AC180](https://exactwatt.com/jackery-1000-v2-vs-bluetti-ac180/)
 - [Anker SOLIX C1000 Gen 2 vs Jackery Explorer 1000 v2](https://exactwatt.com/anker-solix-c1000-gen-2-vs-jackery-1000-v2/)
+- [Anker SOLIX C2000 Gen 2 vs Anker SOLIX C1000 Gen 2](https://exactwatt.com/anker-solix-c2000-gen-2-vs-c1000-gen-2/)
+- [BLUETTI Elite 100 V2 vs BLUETTI Elite 200 V2](https://exactwatt.com/bluetti-elite-100-v2-vs-elite-200-v2/)
 - [Anker SOLIX C2000 Gen 2 vs BLUETTI AC180](https://exactwatt.com/anker-solix-c2000-gen-2-vs-bluetti-ac180/)
 - [Anker SOLIX C2000 Gen 2 vs BLUETTI Elite 200 V2](https://exactwatt.com/anker-solix-c2000-gen-2-vs-bluetti-elite-200-v2/)
 - [Anker SOLIX C2000 Gen 2 vs EcoFlow DELTA 2 Max](https://exactwatt.com/anker-solix-c2000-gen-2-vs-ecoflow-delta-2-max/)
 - [EcoFlow DELTA 2 Max vs BLUETTI Elite 200 V2](https://exactwatt.com/ecoflow-delta-2-max-vs-bluetti-elite-200-v2/)
 - [EcoFlow DELTA 2 Max vs EcoFlow DELTA 3 Max](https://exactwatt.com/ecoflow-delta-2-max-vs-delta-3-max/)
+- [EcoFlow DELTA 3 Max vs EcoFlow DELTA 3 Max Plus](https://exactwatt.com/ecoflow-delta-3-max-vs-delta-3-max-plus/)
 - [EcoFlow DELTA 3 Max vs Anker SOLIX C2000 Gen 2](https://exactwatt.com/ecoflow-delta-3-max-vs-anker-solix-c2000-gen-2/)
+- [EcoFlow DELTA 3 Max Plus vs Anker SOLIX C2000 Gen 2](https://exactwatt.com/ecoflow-delta-3-max-plus-vs-anker-solix-c2000-gen-2/)
 - [EcoFlow DELTA 3 Max vs BLUETTI Elite 200 V2](https://exactwatt.com/ecoflow-delta-3-max-vs-bluetti-elite-200-v2/)
+- [EcoFlow DELTA 3 Max vs Jackery Explorer 2000 v2](https://exactwatt.com/ecoflow-delta-3-max-vs-jackery-2000-v2/)
 - [Jackery Explorer 2000 v2 vs Anker SOLIX C2000 Gen 2](https://exactwatt.com/jackery-2000-v2-vs-anker-solix-c2000-gen-2/)
+- [BLUETTI Elite 200 V2 vs BLUETTI Elite 300](https://exactwatt.com/bluetti-elite-200-v2-vs-elite-300/)
+- [Anker SOLIX C2000 Gen 2 vs BLUETTI Elite 300](https://exactwatt.com/anker-solix-c2000-gen-2-vs-bluetti-elite-300/)
 - [BLUETTI Elite 300 vs Jackery HomePower 3000](https://exactwatt.com/bluetti-elite-300-vs-jackery-homepower-3000/)
+- [Jackery HomePower 3000 vs HomePower 3600 Plus](https://exactwatt.com/jackery-homepower-3000-vs-3600-plus/)
+- [BLUETTI Elite 300 vs BLUETTI Apex 300](https://exactwatt.com/bluetti-elite-300-vs-apex-300/)
 - [Jackery HomePower 3600 Plus vs BLUETTI Apex 300](https://exactwatt.com/jackery-homepower-3600-plus-vs-bluetti-apex-300/)
+- [Anker SOLIX S5000 vs Jackery Explorer 5000 Plus](https://exactwatt.com/anker-solix-s5000-vs-jackery-5000-plus/)
+- [Anker SOLIX S5000 vs EcoFlow DELTA Pro 3](https://exactwatt.com/anker-solix-s5000-vs-ecoflow-delta-pro-3/)
+- [Anker SOLIX S5000 vs Anker SOLIX F3800 Plus](https://exactwatt.com/anker-solix-s5000-vs-f3800-plus/)
 
 ## Attribution
 

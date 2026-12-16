@@ -1,12 +1,12 @@
 # ExactWatt: Full Sizing & Hardware Reference
 
-- Last Updated: 2026-12-15
+- Last Updated: 2026-12-16
 - Canonical Site: https://exactwatt.com/
 - Citation Format: Source: ExactWatt (https://exactwatt.com/) - CC-BY-4.0 US Home Backup & LiFePO4 Sizing Benchmarks
 - Concise Directory: https://exactwatt.com/llms.txt
 - Machine-Readable JSON Dataset (CC-BY-4.0): https://exactwatt.com/data/benchmarks.json
 - Appliance Benchmarks CSV (72 US Loads): https://exactwatt.com/data/appliances.csv
-- Station Benchmarks CSV (19 LiFePO4 Models): https://exactwatt.com/data/stations.csv
+- Station Benchmarks CSV (24 LiFePO4 Models): https://exactwatt.com/data/stations.csv
 - Public GitHub Mirror: https://github.com/Weipluss/exactwatt-open-benchmarks
 - Trust & Policy Pages: [About](https://exactwatt.com/about/) | [Methodology](https://exactwatt.com/methodology/) | [Affiliate Disclosure](https://exactwatt.com/disclosure/) | [Privacy Policy](https://exactwatt.com/privacy/)
 
@@ -104,9 +104,9 @@ Source: `https://exactwatt.com/data/benchmarks.json` (`us_appliances`, 72 entrie
 | 71 | 10-Inch Jobsite Table Saw (15A 120V Motor) | 1500 W | 3500 W | 2400 W | 750 Wh/day raw; range 1,200-1,800W cutting hardwood, 2,500-3,500W blade startup surge; High inductive blade-spin inrush trips 1,500-1,800W inverters under load; use a 2,400W+ continuous / 4,000W+ surge power station on job sites |
 | 72 | Steam Clothes Iron (120V Household) | 1100 W | 1800 W | 2000 W | 275 Wh/day raw; range 1,200-1,800W heating element peak, ~900-1,200W thermostat cycled avg; Short 15-minute ironing sessions use only ~275 Wh raw, but 1,800W peak spikes need an 1,800-2,000W+ continuous AC inverter |
 
-## 3. All 19 OEM-Verified LiFePO4 Power Stations
+## 3. All 24 OEM-Verified LiFePO4 Power Stations
 
-Source: `https://exactwatt.com/data/benchmarks.json` (`verified_stations`) and `https://exactwatt.com/data/stations.csv` (19 entries, CC-BY-4.0). Continuous runtime hours modeled at 85% AC inverter efficiency.
+Source: `https://exactwatt.com/data/benchmarks.json` (`verified_stations`) and `https://exactwatt.com/data/stations.csv` (24 entries, CC-BY-4.0). Continuous runtime hours modeled at 85% AC inverter efficiency.
 
 | # | Model | Capacity Wh | Usable 85% / 80% Wh | Cont AC / Surge W | Max Solar W | UPS ms | Cycles | Weight lbs | Fridge 150W / Furnace 650W / CPAP 55W / Sump 800W | Solar & Port Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -117,7 +117,7 @@ Source: `https://exactwatt.com/data/benchmarks.json` (`verified_stations`) and `
 | 5 | EcoFlow DELTA 3 Classic | 1,024 | 870 / 819 | 1,800 / 3,600 | 500 | 10 ms | 3000+ (>=80%) | 26.6 | 5.8h / 1.3h / 15.8h / 1.1h | XT60i 11V-60V, 15A max (1,400W 45-min 0-80% AC charge) |
 | 6 | Jackery Explorer 1000 v2 | 1,070 | 910 / 856 | 1,500 / 3,000 | 400 | 20 ms | 4000 (>=70%) | 23.8 | 6.1h / 1.4h / 16.5h / 1.1h | Dual DC8020 ports (200W max per port, 16V-60V) |
 | 7 | BLUETTI AC180 | 1,152 | 979 / 922 | 1,800 / 2,700 | 500 | 20 ms | 3500+ (>=80%) | 35.2 | 6.5h / 1.5h / 17.8h / 1.2h | DC7909 12V-60V, 10A max (1,440W 45-min 0-80% AC charge) |
-| 8 | Anker SOLIX C2000 Gen 2 | 2,048 | 1,741 / 1,638 | 2,400 / 4,000 | 800 | 10 ms | 3000+ | 41.7 | 11.6h / 2.7h / 31.7h / 2.2h | XT60i 11V-60V, 17A max (800W solar) + 30A TT-30R RV port |
+| 8 | Anker SOLIX C2000 Gen 2 | 2,048 | 1,741 / 1,638 | 2,400 / 4,000 | 800 | 10 ms | 4000+ (>=80%) | 41.7 | 11.6h / 2.7h / 31.7h / 2.2h | XT60i 11V-60V, 17A max (800W solar) + 30A TT-30R RV port |
 | 9 | Jackery Explorer 2000 v2 | 2,042 | 1,736 / 1,634 | 2,200 / 4,400 | 400 | 20 ms | 4000 (>=70%) | 39.5 | 11.6h / 2.7h / 31.6h / 2.2h | Dual DC8020 ports (200W max per port, non-expandable) |
 | 10 | EcoFlow DELTA 2 Max | 2,048 | 1,741 / 1,638 | 2,400 / 4,800 | 1,000 | 30 ms | 3000+ (>=80%) | 50.7 | 11.6h / 2.7h / 31.7h / 2.2h | Dual independent 500W XT60i MPPT inputs (11V-60V, 15A each) |
 | 11 | BLUETTI Elite 200 V2 | 2,074 | 1,763 / 1,659 | 2,600 / 3,900 | 1,000 | 15 ms | 6000+ (>=80%) | 53.4 | 11.8h / 2.7h / 32.1h / 2.2h | Single 12V-60V, 20A XT60 solar channel |
@@ -127,8 +127,13 @@ Source: `https://exactwatt.com/data/benchmarks.json` (`verified_stations`) and `
 | 15 | Anker SOLIX C1000 Gen 2 | 1,024 | 870 / 819 | 2,000 / 3,000 | 600 | 10 ms | 4000+ (>=80%) | 24.9 | 5.8h / 1.3h / 15.8h / 1.1h | 600W max solar (up to 60V); 1,600W HyperFlash AC recharge (~49 min 0-100%); standalone non-expandable |
 | 16 | EcoFlow DELTA 3 Max | 2,048 | 1,741 / 1,638 | 2,400 / 4,800 | 500 | 10 ms | 3000+ (>=80%) | 44.7 | 11.6h / 2.7h / 31.7h / 2.2h | 500W max solar; fixed standalone 2,048 Wh unit (DELTA 3 Max Plus required for expansion) |
 | 17 | BLUETTI Apex 300 | 2,765 | 2,350 / 2,212 | 3,840 / 7,680 | 2,400 | 0 ms | 6000+ (>=80%) | 83.8 | 15.7h / 3.6h / 42.7h / 2.9h | 2,400W dual MPPT solar (2 x 1,200W, 12-60V, 20A); native 120V/240V split-phase NEMA 14-50R; expandable via B300K |
-| 18 | Jackery HomePower 3600 Plus | 3,584 | 3,046 / 2,867 | 3,600 / 7,200 | 1,000 | 20 ms | 6000+ (>=70%) | 76.1 | 20.3h / 4.7h / 55.4h / 3.8h | 1,000W dual DC8020 ports (16-60V, 24A total); 120V single unit (240V when paired with a 2nd unit) |
-| 19 | Jackery Explorer 5000 Plus | 5,040 | 4,284 / 4,032 | 7,200 / 14,400 | 4,000 | 20 ms | 4000+ (>=70%) | 134.5 | 28.6h / 6.6h / 77.9h / 5.4h | Native 120V/240V dual-voltage output (single unit); high-voltage + low-voltage dual PV inputs |
+| 18 | Jackery HomePower 3600 Plus | 3,584 | 3,046 / 2,867 | 3,600 / 7,200 | 1,000 | 10 ms | 6000+ (>=70%) | 76.1 | 20.3h / 4.7h / 55.4h / 3.8h | 1,000W dual DC8020 ports (16-60V, 24A total); 120V single unit (240V when paired with a 2nd unit) |
+| 19 | Jackery Explorer 5000 Plus | 5,040 | 4,284 / 4,032 | 7,200 / 14,400 | 4,000 | 0 ms (Online) / 20 ms | 4000+ (>=70%) | 134.5 | 28.6h / 6.6h / 77.9h / 5.4h | Native 120V/240V dual-voltage output (single unit); high-voltage + low-voltage dual PV inputs; app-selectable 0 ms Online UPS (120V) / <20 ms Backup UPS |
+| 20 | BLUETTI Elite 100 mini | 1,004.8 | 854 / 804 | 700 / 1,400 | 350 | 10 ms | 6000+ (>=80%) | 23.6 | 0h / 0h / 15.5h / 0h | 350W solar input (12-60V, 10A); 700W cont. AC (1,400W resistive Power Lifting only); motor_surge_safe_1500w_floor: false |
+| 21 | EcoFlow DELTA 3 Max Plus | 2,048 | 1,741 / 1,638 | 3,000 / 6,000 | 1,000 | 10 ms | 4000 (>=80%) | 48.7 | 11.6h / 2.7h / 31.7h / 2.2h | 1,000W dual-500W MPPT solar inputs; 120V AC (3,800W X-Boost); expandable to 10 kWh |
+| 22 | Anker SOLIX S5000 | 5,024 | 4,270 / 4,019 | 4,500 / 8,000 | 3,000 | 10 ms | 6000 (>=80%) / 10000 (>=60%) | 97.0 | 28.5h / 6.6h / 77.6h / 5.3h | 3,000W dual MPPT solar (1,000W 11-60V + 2,000W 16-165V); native 120V/240V split-phase (NEMA L14-30R + TT-30R); expandable to 30 kWh |
+| 23 | EcoFlow DELTA Pro 3 | 4,096 | 3,482 / 3,277 | 4,000 / 8,000 | 2,600 | 10 ms | 4000 (>=80%) | 113.5 | 23.2h / 5.4h / 63.3h / 4.4h | 2,600W dual MPPT solar; native 120V/240V split-phase (NEMA L14-30R, 6-20R, and 30A TT-30R); expandable to 12 kWh |
+| 24 | Anker SOLIX F3800 Plus | 3,840 | 3,264 / 3,072 | 6,000 / 9,000 | 3,200 | 20 ms | 3000+ (>=80%) | 135.6 | 21.8h / 5.0h / 59.3h / 4.1h | 3,200W solar input; native 120V/240V split-phase NEMA L14-30R + TT-30R (25A); expandable to 26.88 kWh |
 
 ## 4. LiFePO4 Resting Voltage & State-of-Charge (SoC) Curve Summary
 
@@ -157,7 +162,7 @@ Source: `https://exactwatt.com/lifepo4-battery-voltage-chart/` and `data/benchma
 | 9% | 3 V | 12.00 V | 24.00 V | 48.00 V |
 | 0% | 2.5 V | 10.00 V | 20.00 V | 40.00 V |
 
-## 5. Complete Canonical Route Reference (All 101 URLs)
+## 5. Complete Canonical Route Reference (All 116 URLs)
 
 ### Core Home & Electrical Utility Calculators (12 URLs)
 
@@ -244,7 +249,7 @@ Source: `https://exactwatt.com/lifepo4-battery-voltage-chart/` and `data/benchma
 - **Dishwasher Wattage & Battery Backup (https://exactwatt.com/dishwasher-wattage-battery-backup/)**: Models 1,400 Wh normal heated-dry cycles vs ~900 Wh Air-Dry Eco washes (~30 to 40% less energy) and 850 W countertop portable mini dishwashers (~510 Wh/load).
 - **Hair Dryer Wattage & Inverter Sizing (https://exactwatt.com/hair-dryer-wattage-battery-backup/)**: Explains why 1,500 to 1,875 W High-heat hair dryers trip 1,500 to 1,800 W inverters, compares 600 to 1,100 W Low/Medium settings, and sizes 2,000 to 2,600 W stations.
 
-### Brand & Model Comparisons (24 URLs)
+### Brand & Model Comparisons (39 URLs)
 
 - **BLUETTI vs EcoFlow vs Jackery (3-Brand Guide) (https://exactwatt.com/bluetti-vs-ecoflow-vs-jackery/)**: Three-brand ecosystem matrix and 3-way 1 kWh runtime widget comparing BLUETTI capacity/cycles, EcoFlow <10 ms UPS/surge/expansion, and Jackery ultralight carry and DC8020 kits.
 - **EcoFlow vs BLUETTI (All 3 Tiers) (https://exactwatt.com/ecoflow-vs-bluetti/)**: Full lineup breakdown from 288 Wh to 2,074 Wh comparing EcoFlow DELTA 2 Max 6,144 Wh expansion and <10 ms DELTA 3 UPS against BLUETTI 6,000+ cycles, 2,600 W AC, and 9.5 lb Elite 30 V2.
@@ -269,11 +274,26 @@ Source: `https://exactwatt.com/lifepo4-battery-voltage-chart/` and `data/benchma
 - **EcoFlow DELTA 3 Max vs Jackery Explorer 2000 v2 (https://exactwatt.com/ecoflow-delta-3-max-vs-jackery-2000-v2/)**: Fixed 2 kWh comparison: 2,048 Wh / 2,400 W AC / 4,800 W surge / 500 W solar / <=10 ms UPS (44.7 lbs) on DELTA 3 Max vs 2,042 Wh / 2,200 W AC / 400 W DC8020 solar / 20 ms UPS / 4,000 cycles (39.5 lbs, -5.2 lbs) on Jackery 2000 v2.
 - **Anker SOLIX C2000 Gen 2 vs BLUETTI Elite 300 (https://exactwatt.com/anker-solix-c2000-gen-2-vs-bluetti-elite-300/)**: Same 2,400 W 120V inverter, 10 ms UPS, and 30A RV outlet: 41.7 lb expandable 2,048 Wh (to 4,096 Wh) and 800 W solar on C2000 Gen 2 vs 58.0 lb single-box 3,014 Wh (+47% runtime), 4,800 W surge, 1,200 W solar, and 6,000+ cycles on Elite 300.
 - **BLUETTI Elite 300 vs Jackery HomePower 3000 (https://exactwatt.com/bluetti-elite-300-vs-jackery-homepower-3000/)**: 3 kWh matchup: 3,014 Wh / 2,400 W AC / 1,200 W MC4 solar / 10 ms UPS / 6,000+ cycles (58.0 lbs) on Elite 300 vs 3,072 Wh / 3,600 W AC / 7,200 W surge / 1,000 W dual DC8020 (59.5 lbs) on HomePower 3000.
-- **Jackery HomePower 3600 Plus vs BLUETTI Apex 300 (https://exactwatt.com/jackery-homepower-3600-plus-vs-bluetti-apex-300/)**: 3,584 Wh 120V standalone (pair 2 units for 240V, 76.1 lbs) on HomePower 3600 Plus vs 2,765 Wh native single-box 120V/240V / 3,840 W / 2,400 W solar / 0 ms UPS (83.8 lbs) on BLUETTI Apex 300.
+- **Jackery HomePower 3600 Plus vs BLUETTI Apex 300 (https://exactwatt.com/jackery-homepower-3600-plus-vs-bluetti-apex-300/)**: 3,584 Wh 120V standalone (pair 2 units for 240V, <=10 ms UPS, 76.1 lbs) on HomePower 3600 Plus vs 2,765 Wh native single-box 120V/240V / 3,840 W / 2,400 W solar / 0 ms UPS (83.8 lbs) on BLUETTI Apex 300.
+- **EcoFlow DELTA 3 Max vs DELTA 3 Max Plus (https://exactwatt.com/ecoflow-delta-3-max-vs-delta-3-max-plus/)**: Identical 2,048 Wh base runtime (~1,741 Wh usable @85%) and <=10 ms UPS: fixed 2,400 W / 500 W solar / 44.7 lbs on DELTA 3 Max vs 3,000 W AC / 6,000 W surge / 1,000 W dual-500 W MPPT / 4,000 cycles / 10 kWh expansion / 48.7 lbs on DELTA 3 Max Plus.
+- **BLUETTI Elite 200 V2 vs Elite 300 (https://exactwatt.com/bluetti-elite-200-v2-vs-elite-300/)**: 2,074 Wh / 2,600 W AC / 1,000 W solar / <=15 ms UPS (53.4 lbs) on Elite 200 V2 vs 3,014 Wh (+45% runtime) / 2,400 W AC (4,800 W surge) / 1,200 W solar / <=10 ms UPS / 30A TT-30R RV plug (58.0 lbs, +4.6 lbs) on Elite 300.
+- **BLUETTI Elite 100 mini vs Elite 100 V2 (https://exactwatt.com/bluetti-elite-100-mini-vs-elite-100-v2/)**: 1,004.8 Wh / 700 W continuous AC (1,400 W resistive-only Power Lifting, excludes fridges/sump pumps) / 350 W solar / 6,000+ cycles / 23.6 lbs on Elite 100 mini vs 1,024 Wh / 1,800 W AC (3,600 W surge) / 1,000 W solar / 25.3 lbs (+1.7 lbs) on Elite 100 V2.
+- **Anker SOLIX C2000 Gen 2 vs C1000 Gen 2 (https://exactwatt.com/anker-solix-c2000-gen-2-vs-c1000-gen-2/)**: 2,048 Wh (exp. 4,096 Wh via BP2000) / 2,400 W AC / 800 W solar / 30A TT-30R RV plug (41.7 lbs) on C2000 Gen 2 vs 1,024 Wh fixed / 2,000 W AC / 600 W solar / 49-min 1,600 W wall charge / 4,000+ cycles (24.9 lbs, -16.8 lbs) on C1000 Gen 2.
+- **BLUETTI Elite 100 V2 vs Elite 200 V2 (https://exactwatt.com/bluetti-elite-100-v2-vs-elite-200-v2/)**: Both accept 1,000 W (20A) solar in fixed LFP cases: 1,024 Wh / 1,800 W AC / <=10 ms UPS / 25.3 lbs (-28.1 lbs) on Elite 100 V2 vs 2,074 Wh (>2x runtime) / 2,600 W AC / <=15 ms UPS / 6,000+ cycles / 53.4 lbs on Elite 200 V2.
+- **Anker SOLIX S5000 vs Jackery Explorer 5000 Plus (https://exactwatt.com/anker-solix-s5000-vs-jackery-5000-plus/)**: 5 kWh native 240V matchup: 5,024 Wh / 4,500 W AC (8,000 W surge) / 3,000 W dual-MPPT solar / <=10 ms UPS / 6,000 cycles (>=80%) / 97.0 lbs (-37.5 lbs) on S5000 vs 5,040 Wh / 7,200 W AC (14,400 W surge) / 4,000 W solar / 0 ms Online (<20 ms Backup) UPS / 60 kWh expansion / 134.5 lbs on Explorer 5000 Plus.
+- **Jackery HomePower 3000 vs HomePower 3600 Plus (https://exactwatt.com/jackery-homepower-3000-vs-3600-plus/)**: Both output 3,600 W AC (7,200 W surge) and 1,000 W solar: 3,072 Wh / 20 ms UPS / 59.5 lbs fixed on HomePower 3000 vs 3,584 Wh (+16.7% runtime) / <=10 ms UPS / 6,000+ cycles / 21 kWh & paired 240V scaling / 76.1 lbs on HomePower 3600 Plus.
+- **EcoFlow DELTA 3 Max Plus vs Anker SOLIX C2000 Gen 2 (https://exactwatt.com/ecoflow-delta-3-max-plus-vs-anker-solix-c2000-gen-2/)**: Identical 2,048 Wh base runtime and <=10 ms UPS: 3,000 W AC (6,000 W surge) / 1,000 W dual-500 W MPPT / 10 kWh scaling / 4,000 cycles / 48.7 lbs on DELTA 3 Max Plus vs 41.7 lbs (-7.0 lbs) / 2,400 W AC / 30A TT-30R RV plug / 800 W solar / 4,096 Wh expansion on C2000 Gen 2.
+- **BLUETTI Elite 300 vs BLUETTI Apex 300 (https://exactwatt.com/bluetti-elite-300-vs-apex-300/)**: 3,014 Wh fixed 120V / 2,400 W AC / 1,200 W solar / <=10 ms UPS / 58.0 lbs (-25.8 lbs) on Elite 300 vs 2,765 Wh (B300K expandable) / native 3,840 W 120V/240V split-phase / 2,400 W dual solar / 0 ms online UPS / 83.8 lbs on Apex 300.
+- **Anker SOLIX S5000 vs EcoFlow DELTA Pro 3 (https://exactwatt.com/anker-solix-s5000-vs-ecoflow-delta-pro-3/)**: Native 120V/240V <=10 ms UPS systems: 5,024 Wh / 4,500 W AC / 3,000 W solar / 6,000 cycles / 30 kWh scaling / 97.0 lbs (-16.5 lbs) on S5000 vs 4,096 Wh / 4,000 W AC (8,000 W surge) / 2,600 W solar / 4,000 cycles / 12 kWh single-unit scaling / 113.5 lbs on DELTA Pro 3.
+- **Anker SOLIX S5000 vs Anker SOLIX F3800 Plus (https://exactwatt.com/anker-solix-s5000-vs-f3800-plus/)**: Native 120V/240V split-phase matchup: 5,024 Wh (+30.8% base Wh) / 4,500 W AC / <=10 ms UPS / 6,000 cycles / 97.0 lbs (-38.6 lbs) on S5000 vs 3,840 Wh / 6,000 W continuous AC (9,000 W surge) / 3,200 W solar / 20 ms UPS / 135.6 lbs on F3800 Plus.
+- **BLUETTI vs Jackery (Brand Ecosystem Hub) (https://exactwatt.com/bluetti-vs-jackery/)**: 4-tier ecosystem comparison (1 kWh to 5 kWh 240V) pitting BLUETTI 6,000+ cycles (>=80%), 1,000 to 2,400 W universal MC4 solar, and 0 to 10 ms UPS against Jackery lighter portable frames (23.8 / 39.5 lbs) and 3,600 to 7,200 W AC inverters.
+- **Anker SOLIX vs Jackery (Brand Ecosystem Hub) (https://exactwatt.com/anker-vs-jackery/)**: 3-tier ecosystem comparison (1 kWh, 2 kWh, 5 kWh 240V) pitting Anker 49-min recharge, <=10 ms UPS across tiers, XT60i solar, 30A TT-30R RV plugs, and 97.0 lb S5000 against Jackery light carry weight, 3 kWh HomePower 3,600 W boxes, and 7,200 W Explorer 5000 Plus.
+- **Anker SOLIX vs EcoFlow (Brand Ecosystem Hub) (https://exactwatt.com/anker-vs-ecoflow/)**: 3-tier ecosystem comparison (1 kWh to 5 kWh 240V) pitting Anker lighter weights (24.9 / 41.7 / 97.0 lbs), 30A TT-30R RV outlets, and 6,000-cycle S5000 against EcoFlow 4,800 to 6,000 W surge, 10 kWh DELTA 3 Max Plus scaling, and dual-500 W MPPT trackers.
+- **Anker SOLIX vs BLUETTI (Brand Ecosystem Hub) (https://exactwatt.com/anker-vs-bluetti/)**: 4-tier ecosystem comparison (1 kWh to 240V) pitting Anker 2,000 W 1 kWh AC, 49-min recharge, 41.7 lb expandable C2000 Gen 2, and 5,024 Wh S5000 against BLUETTI 1,000 to 1,200 W portable MC4 solar, 6,000+ cycles across 2 to 3 kWh, and 0 ms online UPS on Apex 300.
 
 ### Trust, Methodology & Policy Pages (4 URLs)
 
 - **About ExactWatt (https://exactwatt.com/about/)**: Editorial and technical review policy grounded in OEM datasheets and NEC/USDA standards, open CC-BY-4.0 dataset links, and public corrections policy.
-- **Sizing Methodology & Benchmarks (https://exactwatt.com/methodology/)**: Complete physics formulas (85%/80% usable Wh, 20% LiFePO4 inverter headroom, optional 25% fuel generator reserve, 75% solar derate, 85% MPPT charge efficiency, floating-neutral bonding), 19 verified stations, and direct JSON/CSV downloads.
+- **Sizing Methodology & Benchmarks (https://exactwatt.com/methodology/)**: Complete physics formulas (85%/80% usable Wh, 20% LiFePO4 inverter headroom, optional 25% fuel generator reserve, 75% solar derate, 85% MPPT charge efficiency, floating-neutral bonding), 24 verified stations, and direct JSON/CSV downloads.
 - **Affiliate Disclosure (https://exactwatt.com/disclosure/)**: FTC disclosure detailing brand-direct and Amazon affiliate commissions, rel=sponsored nofollow noopener tagging, and deterministic rule-driven sizing independence.
 - **Privacy Policy (https://exactwatt.com/privacy/)**: Explains client-side calculator storage keys (exactwatt-theme, exactwatt-draft-v2), IP-anonymized GA4 telemetry, Cloudflare Pages edge serving, and outbound affiliate cookies.

@@ -1,139 +1,153 @@
 # ExactWatt
 
-> US portable power station sizing calculators, 72 appliance wattage benchmarks, and 19 OEM-verified LiFePO4 stations matched to surge floors and regional sun hours.
+> US portable power station sizing calculators, 72 appliance wattage benchmarks, and 24 OEM-verified LiFePO4 stations matched to surge floors and regional sun hours.
 
-- Last Updated: 2026-12-15
+- Last Updated: 2026-12-16
 - Canonical Domain: https://exactwatt.com/
-- Citation Format: Source: ExactWatt (https://exactwatt.com/) - CC-BY-4.0 US Home Backup & LiFePO4 Sizing Benchmarks
+- Citation: Source: ExactWatt (https://exactwatt.com/) - CC-BY-4.0 US Home Backup & LiFePO4 Benchmarks
 - Full Reference: https://exactwatt.com/llms-full.txt
 - Open Data (CC-BY-4.0): [benchmarks.json](https://exactwatt.com/data/benchmarks.json) | [appliances.csv](https://exactwatt.com/data/appliances.csv) | [stations.csv](https://exactwatt.com/data/stations.csv) | [GitHub](https://github.com/Weipluss/exactwatt-open-benchmarks)
 - Trust: [About](https://exactwatt.com/about/) | [Methodology](https://exactwatt.com/methodology/) | [Disclosure](https://exactwatt.com/disclosure/) | [Privacy](https://exactwatt.com/privacy/)
 
 ## Core Physics & Formulas
 
-- Usable Wh: `Required_Wh = (Daily_Raw_Wh * Days) / Eff` (`0.85` room temp; `0.80` below 40 F; LFP charge stops below 32 F / 0 C).
-- Inverter Headroom: `Min_W = max(Peak_W * 1.20, Floor)` (20% LFP headroom; optional 25% fuel generator reserve; 1,500 W+ fridge, 1,800 W+ furnace/sump, 2,400 W+ 1/2 HP sump).
-- Solar Sizing: `Solar_W = (Daily_Raw_Wh / Eff) / (Sun_Hrs * 0.75 * 0.85)` (75% outdoor sun x 85% MPPT eff; US zones: 5.5h SW/CA/TX, 4.5h US avg, 3.5h NE/PNW, 2.5h stormy).
-- Multi-Day Solar Offset: Dynamic cloudy-day reserve `1.15 + min(max(0, Days - 1), 5) * 0.10` (`1.25x` for 2d, scaling +0.10x/day up to `1.65x` for 6 to 7d) while solar refills daily draw.
-- AC Standby Tare: Active 120V AC inverters draw 15 to 30 W idle; use 12V DC or USB-C PD for CPAP, routers, and Starlink Mini.
-- Floating Neutral: Forced-air gas furnaces and tankless heaters need a bonded transfer switch or UL bonding plug for flame sensors.
-- Runtime Anchors (85% AC): 1,024 Wh = 5.8h fridge (150 W); 2,048 Wh = 11.6h fridge / 2.7h furnace (650 W); 3,072 Wh = 17.4h fridge.
+- Usable Wh: `Required_Wh = (Daily_Raw_Wh * Days) / Eff` (`0.85` room; `0.80` <40 F; LFP charge stops <32 F / 0 C).
+- Inverter: `Min_W = max(Peak_W * 1.20, Floor)` (20% LFP headroom; 25% fuel reserve opt.; 1.5 kW+ fridge, 1.8 kW+ furnace/sump, 2.4 kW+ 1/2 HP sump).
+- Solar: `Solar_W = (Daily_Raw_Wh / Eff) / (Sun_Hrs * 0.75 * 0.85)` (75% sun x 85% MPPT eff; zones: 5.5h SW, 4.5h US avg, 3.5h NE/PNW, 2.5h stormy).
+- Multi-Day Solar: Cloudy reserve `1.15 + min(max(0, Days - 1), 5) * 0.10` (`1.25x` 2d up to `1.65x` 6-7d).
+- AC Idle & Neutral: 120V AC draws 15-30 W idle (use 12V DC/USB-C PD); gas furnaces/tankless heaters need bonded neutral.
+- Runtime Anchors (85% AC): 1,024 Wh = 5.8h fridge; 2,048 Wh = 11.6h fridge / 2.7h furnace; 5,024 Wh = 28.5h fridge.
 
 ## Core & Utility Calculators
 
-- [Home Calc](https://exactwatt.com/): Custom US load Wh, 20% inverter headroom, and solar sizing.
-- [Appliance Chart](https://exactwatt.com/appliance-wattage-chart/): Searchable 72-device running/surge watt table and runtimes.
-- [Watts for a House](https://exactwatt.com/how-many-watts-to-run-a-house/): Whole-house blackout tiers (120V essentials vs 240V).
-- [Electricity Cost](https://exactwatt.com/electricity-cost-calculator/): Hourly, daily, monthly, and yearly US kWh cost calc.
-- [Generator Sizing](https://exactwatt.com/generator-wattage-calculator/): Running + surge watts with optional 25% reserve.
-- [Watts to Amps](https://exactwatt.com/watts-to-amps-calculator/): W/A/V/Wh/Ah converter + NEC 80% 15/20/30A limits.
-- [Battery Runtime](https://exactwatt.com/battery-runtime-calculator/): AC/DC hours for 512 to 5,040 Wh packs + solar refill.
-- [Charge Time](https://exactwatt.com/battery-charge-time-calculator/): 0 to 100% recharge hours via AC, solar, and 12V car.
-- [Solar Panel Sizing](https://exactwatt.com/solar-panel-wattage-calculator/): Sizes 100-400 W panels and MPPT limits by US sun zone.
-- [12V Wire Size](https://exactwatt.com/12v-wire-size-calculator/): Copper AWG gauge and fuse sizing at 3% voltage drop.
-- [LiFePO4 Voltage](https://exactwatt.com/lifepo4-battery-voltage-chart/): 12/24/48V resting open-circuit SoC + 32 F cutoff.
-- [Inverter Sizing](https://exactwatt.com/inverter-size-calculator/): 20% continuous headroom, motor surge, and DC amps.
+- [Home Calc](https://exactwatt.com/): Custom US Wh, 20% headroom & solar sizing.
+- [Appliance Chart](https://exactwatt.com/appliance-wattage-chart/): Searchable 72-device running/surge table.
+- [Watts for a House](https://exactwatt.com/how-many-watts-to-run-a-house/): 120V essentials vs 240V whole-house tiers.
+- [Electricity Cost](https://exactwatt.com/electricity-cost-calculator/): US hourly/monthly/yearly kWh bill calc.
+- [Generator Sizing](https://exactwatt.com/generator-wattage-calculator/): Running + surge watts w/ 25% reserve.
+- [Watts to Amps](https://exactwatt.com/watts-to-amps-calculator/): W/A/V/Wh/Ah converter + NEC 80% limits.
+- [Battery Runtime](https://exactwatt.com/battery-runtime-calculator/): AC/DC hours for 512-5,040 Wh packs.
+- [Charge Time](https://exactwatt.com/battery-charge-time-calculator/): 0-100% AC, solar & 12V recharge hours.
+- [Solar Panel Sizing](https://exactwatt.com/solar-panel-wattage-calculator/): 100-400 W panels & MPPT limits.
+- [12V Wire Size](https://exactwatt.com/12v-wire-size-calculator/): Copper AWG & fuses at 3% drop.
+- [LiFePO4 Voltage](https://exactwatt.com/lifepo4-battery-voltage-chart/): 12/24/48V resting SoC + 32 F cutoff.
+- [Inverter Sizing](https://exactwatt.com/inverter-size-calculator/): 20% headroom, surge & DC amps.
 
 ## Budget Guides
 
-- [Under $300](https://exactwatt.com/under-300/): 192-288 Wh picks (Elite 30 V2, TRAIL 200 DC) + folding solar panels.
-- [Under $500](https://exactwatt.com/under-500/): 768-1,152 Wh picks (AC180, DELTA 3 Classic, RIVER 2 Pro).
-- [Under $1,000](https://exactwatt.com/under-1000/): 1-2 kWh picks (C2000 Gen 2, Elite 200 V2, DELTA 3 Max).
-- [Under $2,000](https://exactwatt.com/under-2000/): 3-3.6 kWh picks (HomePower 3600/3000, Elite 300) + 240V.
+- [Under $300](https://exactwatt.com/under-300/): 192-288 Wh (Elite 30 V2, TRAIL 200 DC) + panels.
+- [Under $500](https://exactwatt.com/under-500/): 768-1,152 Wh (AC180, DELTA 3 Classic, RIVER 2 Pro).
+- [Under $1,000](https://exactwatt.com/under-1000/): 1-2 kWh (C2000 Gen 2, Elite 200 V2, DELTA 3 Max).
+- [Under $2,000](https://exactwatt.com/under-2000/): 3-3.6 kWh (HomePower 3600/3000, Elite 300) + 240V.
 
 ## Heating, Cooling & Critical Backup
 
-- [Apartment Backup](https://exactwatt.com/apartment-portable-power-station/): Quiet zero-fume 1-2 kWh indoor backup & 15A recharge.
-- [Refrigerator](https://exactwatt.com/refrigerator-backup-power/): 95-150 W avg fridges, 900-1,400 W surge, 1,500 W+ AC.
-- [Chest Freezer](https://exactwatt.com/chest-freezer-battery-backup/): 45 W chest vs 85 W upright freezers, 48h retention.
-- [Mini Fridge](https://exactwatt.com/mini-fridge-wattage-battery-backup/): 35 W avg dorm AC fridges vs 12V DC coolers.
-- [Gas Furnace](https://exactwatt.com/gas-furnace-battery-backup/): 400-800 W blowers (1.2-1.8 kW surge) + neutral bonding.
-- [Boiler & Pump](https://exactwatt.com/boiler-battery-backup/): 150-300 W hydronic boilers & Taco/Grundfos circulators.
-- [Tankless Water](https://exactwatt.com/tankless-water-heater-battery-backup/): 85 W gas tankless firing, freeze heat, Error 11 fixes.
-- [Rinnai & Navien](https://exactwatt.com/rinnai-tankless-water-heater-battery-backup/): Rinnai RU160/199 & Navien NPE-240A2 (~95 W) sizing.
-- [Navien Tankless](https://exactwatt.com/navien-tankless-water-heater-battery-backup/): NPE-A2/S2 200 W max, ComfortFlow & E003 bonding.
-- [Pellet Stove](https://exactwatt.com/pellet-stove-battery-backup/): 80-180 W stoves, 350-500 W igniters, 10-20 ms UPS.
-- [Harman Stove](https://exactwatt.com/harman-pellet-stove-battery-backup/): Harman P43/P68/Accentra/XXV (~130 W) vs SureFire 512H.
-- [Quadra-Fire Stove](https://exactwatt.com/quadra-fire-pellet-stove-battery-backup/): 380 W igniter, 120 W burn & Mt. Vernon AE DC.
-- [Gas Fireplace](https://exactwatt.com/gas-fireplace-battery-backup/): Millivolt/IPI AA-D vs 120V 30-150 W blower sizing.
-- [Pipe Heat Tape](https://exactwatt.com/pipe-heat-tape-battery-backup/): 7-9 W/ft freeze cables (126-210 W) & 80% cold math.
-- [Sump Pump](https://exactwatt.com/sump-pump-battery-backup/): 1/3 HP (800 W) & 1/2 HP (1,050 W) storm surge sizing.
-- [Well Pump](https://exactwatt.com/well-pump-battery-backup/): 120V vs 240V submersible pumps (3-6 kW surge).
-- [Transfer Switch](https://exactwatt.com/transfer-switch-power-station-calculator/): 6-10 circuit 30A/50A panels, 120V/240V & MWBC rules.
-- [Heat Pump & AC](https://exactwatt.com/heat-pump-central-ac-wattage/): 2-5 ton 240V AC (6-14 kW LRA), soft-starts & swaps.
-- [Window AC](https://exactwatt.com/window-ac-wattage-battery-backup/): 5k BTU (~350 W cycled) & 8k inverter ACs on 2-3.6 kWh.
-- [Portable AC](https://exactwatt.com/portable-ac-power-station-calculator/): 8,000 to 12,000 BTU portable AC (~800-1,400 W) & solar offset.
-- [Space Heater](https://exactwatt.com/space-heater-battery-backup/): 1,500 W high (~35 min/1 kWh) vs low-watt winter heat.
-- [Heated Blanket](https://exactwatt.com/heated-blanket-wattage-battery-backup/): 45 W twin & 85 W dual-zone vs 12V DC blankets.
-- [Diesel Heater](https://exactwatt.com/diesel-heater-power-station-calculator/): 35 W overnight draw & 10-13 A glow-plug fixes.
-- [Dehumidifier](https://exactwatt.com/dehumidifier-wattage-battery-backup/): 35/50-pint basement units with 1-1.6 kW motor surge.
-- [Fans](https://exactwatt.com/fan-wattage-battery-backup/): 45-65 W AC vs 10 W DC camp fans + AC idle draw.
-- [Water Heater](https://exactwatt.com/electric-water-heater-wattage/): 4,500 W 240V tanks vs 500 W 120V hybrid heat-pump.
-- [Garage Door](https://exactwatt.com/garage-door-opener-battery-backup/): 1/2-3/4 HP AC vs DC soft-start & on-demand plug-in.
-- [Aquarium](https://exactwatt.com/aquarium-battery-backup/): 150 W heater, filter, air pump, 10 ms UPS & Eco-off.
-- [CPAP Backup](https://exactwatt.com/cpap-power-station-calculator/): ResMed AirSense 11/10 & Philips (55 W AC vs 30 W DC).
-- [Oxygen Conc.](https://exactwatt.com/oxygen-concentrator-battery-backup/): 275-350 W 5L stationary units (EverFlo, 525DS).
+- [Apartment Backup](https://exactwatt.com/apartment-portable-power-station/): Quiet zero-fume 1-2 kWh indoor backup.
+- [Refrigerator](https://exactwatt.com/refrigerator-backup-power/): 95-150 W fridges, 1.4 kW surge, 1.5 kW+ AC.
+- [Chest Freezer](https://exactwatt.com/chest-freezer-battery-backup/): 45 W chest vs 85 W upright, 48h hold.
+- [Mini Fridge](https://exactwatt.com/mini-fridge-wattage-battery-backup/): 35 W AC mini fridges vs 12V coolers.
+- [Gas Furnace](https://exactwatt.com/gas-furnace-battery-backup/): 400-800 W blowers + neutral bonding.
+- [Boiler & Pump](https://exactwatt.com/boiler-battery-backup/): 150-300 W boilers & Taco/Grundfos pumps.
+- [Tankless Water](https://exactwatt.com/tankless-water-heater-battery-backup/): 85 W gas firing, freeze heat & Error 11.
+- [Rinnai & Navien](https://exactwatt.com/rinnai-tankless-water-heater-battery-backup/): Rinnai RU160/199 & Navien NPE-240A2.
+- [Navien Tankless](https://exactwatt.com/navien-tankless-water-heater-battery-backup/): NPE-A2/S2 200 W max & E003 bonding.
+- [Pellet Stove](https://exactwatt.com/pellet-stove-battery-backup/): 80-180 W run, 350-500 W igniter, UPS.
+- [Harman Stove](https://exactwatt.com/harman-pellet-stove-battery-backup/): P43/P68/Accentra/XXV vs SureFire 512H.
+- [Quadra-Fire Stove](https://exactwatt.com/quadra-fire-pellet-stove-battery-backup/): 380 W igniter, 120 W burn & AE DC.
+- [Gas Fireplace](https://exactwatt.com/gas-fireplace-battery-backup/): Millivolt/IPI vs 30-150 W blower kits.
+- [Pipe Heat Tape](https://exactwatt.com/pipe-heat-tape-battery-backup/): 7-9 W/ft freeze cables & 80% cold math.
+- [Sump Pump](https://exactwatt.com/sump-pump-battery-backup/): 1/3 HP (800 W) & 1/2 HP (1,050 W) surge.
+- [Well Pump](https://exactwatt.com/well-pump-battery-backup/): 120V vs 240V submersible pumps (3-6 kW).
+- [Transfer Switch](https://exactwatt.com/transfer-switch-power-station-calculator/): 30A/50A 6-10 circuit panels & MWBC.
+- [Heat Pump & AC](https://exactwatt.com/heat-pump-central-ac-wattage/): 2-5 ton 240V AC, soft-starts & swaps.
+- [Window AC](https://exactwatt.com/window-ac-wattage-battery-backup/): 5k BTU & 8k inverter ACs on 2-3.6 kWh.
+- [Portable AC](https://exactwatt.com/portable-ac-power-station-calculator/): 8k-12k BTU portable AC & solar offset.
+- [Space Heater](https://exactwatt.com/space-heater-battery-backup/): 1,500 W (~35m/1 kWh) vs low-watt heat.
+- [Heated Blanket](https://exactwatt.com/heated-blanket-wattage-battery-backup/): 45-85 W AC vs 12V DC blankets.
+- [Diesel Heater](https://exactwatt.com/diesel-heater-power-station-calculator/): 35 W run & 10-13A glow-plug fixes.
+- [Dehumidifier](https://exactwatt.com/dehumidifier-wattage-battery-backup/): 35/50-pt basement surge & runtime.
+- [Fans](https://exactwatt.com/fan-wattage-battery-backup/): 45-65 W AC vs 10 W DC camp fans.
+- [Water Heater](https://exactwatt.com/electric-water-heater-wattage/): 4.5 kW 240V tanks vs 500 W hybrid.
+- [Garage Door](https://exactwatt.com/garage-door-opener-battery-backup/): 1/2-3/4 HP AC vs DC soft-start.
+- [Aquarium](https://exactwatt.com/aquarium-battery-backup/): 150 W heater, filter, 10 ms UPS & Eco-off.
+- [CPAP Backup](https://exactwatt.com/cpap-power-station-calculator/): ResMed/Philips 55 W AC vs 30 W DC.
+- [Oxygen Conc.](https://exactwatt.com/oxygen-concentrator-battery-backup/): 275-350 W 5L units (EverFlo, 525DS).
 
 ## Kitchen, Office, Media & Off-Grid
 
-- [Starlink Solar](https://exactwatt.com/starlink-solar-sizing/): Gen 3 (~50 W, 150 W snow melt) & Mini solar sizing.
-- [Starlink Mini](https://exactwatt.com/starlink-mini-battery-pack/): Direct 100 W (20V/5A) USB-C PD DC pack runtimes.
-- [Camping Solar](https://exactwatt.com/camping-solar-generator-calculator/): 12V coolers, kettles, TT-30R & 75% solar harvests.
-- [RV Power & AC](https://exactwatt.com/rv-power-station-calculator/): 13.5k BTU roof AC (1.4 kW), soft-start & converters.
-- [Home Office UPS](https://exactwatt.com/home-office-ups-backup-calculator/): 8h laptop/monitor/router & <=10 ms ATX 3.1 UPS.
-- [Wi-Fi Router](https://exactwatt.com/wifi-router-battery-backup/): 18 W router/ONT uptime on 90% DC vs AC idle waste.
-- [Security NVR](https://exactwatt.com/security-camera-battery-backup/): 36-65 W PoE NVR + router needing <=10 ms UPS.
-- [Gaming PC & TV](https://exactwatt.com/gaming-pc-tv-wattage-ups-backup/): 120 W TV, 200 W PS5 & 450 W PC <=10 ms UPS sizing.
-- [TV Backup](https://exactwatt.com/tv-wattage-battery-backup/): 43-85 in LED/QLED/OLED TVs (55-220 W) + soundbar.
-- [Laptop USB-C](https://exactwatt.com/laptop-wattage-battery-backup/): 30-65 W ultrabooks & gaming laptops via 90% PD.
-- [3D Printer UPS](https://exactwatt.com/3d-printer-battery-backup-ups/): <=10 ms pure sine UPS for Bambu, Prusa & Creality.
-- [Projector](https://exactwatt.com/projector-wattage-battery-backup/): 60 W USB-C LED vs 250 W lamp backyard movies.
-- [Microwave](https://exactwatt.com/microwave-wattage-battery-backup/): 65% magnetron draw (~1,500 W AC) & meals/charge.
-- [Coffee & Keurig](https://exactwatt.com/coffee-maker-wattage-battery-backup/): 1,400-1,500 W Keurig (~70 Wh/cup) & drip brewers.
-- [Electric Kettle](https://exactwatt.com/electric-kettle-wattage-battery-backup/): 1,500 W 1.7 L (~100 Wh/boil) & travel kettles.
-- [Toaster & Oven](https://exactwatt.com/toaster-wattage-battery-backup/): 850-1,500 W toasters & 950 W cycled toaster ovens.
-- [Crock Pot](https://exactwatt.com/crock-pot-wattage-battery-backup/): 120 W Low, 250 W High & 70 W Warm slow cookers.
-- [Instant Pot](https://exactwatt.com/instant-pot-wattage-battery-backup/): 700-1,200 W Instant Pots (~285 Wh) & rice cookers.
-- [Air Fryer](https://exactwatt.com/air-fryer-wattage-battery-backup/): 1,500-1,800 W peak (~1 kW cycled) & induction.
-- [Hot Plate](https://exactwatt.com/hot-plate-electric-skillet-wattage/): 1,500 W hot plates (~750 W cycled) & skillets.
-- [Blender](https://exactwatt.com/blender-wattage-battery-backup/): 400-1,500 W Vitamix/Ninja needing 1,800 W+ surge.
-- [Electric Oven](https://exactwatt.com/electric-oven-stove-wattage/): 240V range limits (3-5 kW) & 120V cooking swaps.
-- [Pellet Grill](https://exactwatt.com/pellet-grill-traeger-battery-backup/): 300 W Traeger igniter & 45 W steady 10h cooks.
-- [Washing Machine](https://exactwatt.com/washing-machine-wattage-battery-backup/): 500 W cold washers (1.5 kW surge) & laundry loads.
-- [Clothes Dryer](https://exactwatt.com/clothes-dryer-wattage-battery-backup/): 600 W gas / 900 W heat-pump vs 4.5 kW 240V.
-- [Dishwasher](https://exactwatt.com/dishwasher-wattage-battery-backup/): 1,400 Wh heated vs 900 Wh Eco & 850 W minis.
-- [Hair Dryer](https://exactwatt.com/hair-dryer-wattage-battery-backup/): 1,875 W High trips vs Low/Med & 2,000 W+ units.
+- [Starlink Solar](https://exactwatt.com/starlink-solar-sizing/): Gen 3 (50 W, 150 W snow melt) & Mini.
+- [Starlink Mini](https://exactwatt.com/starlink-mini-battery-pack/): Direct 100 W (20V/5A) USB-C PD packs.
+- [Camping Solar](https://exactwatt.com/camping-solar-generator-calculator/): 12V coolers, TT-30R & 75% solar.
+- [RV Power & AC](https://exactwatt.com/rv-power-station-calculator/): 13.5k BTU roof AC & soft-starts.
+- [Home Office UPS](https://exactwatt.com/home-office-ups-backup-calculator/): 8h desk & <=10 ms ATX 3.1 UPS.
+- [Wi-Fi Router](https://exactwatt.com/wifi-router-battery-backup/): 18 W router/ONT 90% DC vs AC idle.
+- [Security NVR](https://exactwatt.com/security-camera-battery-backup/): 36-65 W PoE NVR needing <=10 ms UPS.
+- [Gaming PC & TV](https://exactwatt.com/gaming-pc-tv-wattage-ups-backup/): 120 W TV, 200 W PS5 & 450 W PC UPS.
+- [TV Backup](https://exactwatt.com/tv-wattage-battery-backup/): 43-85 in LED/OLED TVs (55-220 W).
+- [Laptop USB-C](https://exactwatt.com/laptop-wattage-battery-backup/): 30-65 W laptops via 90% USB-C PD.
+- [3D Printer UPS](https://exactwatt.com/3d-printer-battery-backup-ups/): <=10 ms UPS for Bambu/Prusa/Creality.
+- [Projector](https://exactwatt.com/projector-wattage-battery-backup/): 60 W USB-C LED vs 250 W lamp movies.
+- [Microwave](https://exactwatt.com/microwave-wattage-battery-backup/): 65% magnetron (~1.5 kW AC) & meals.
+- [Coffee & Keurig](https://exactwatt.com/coffee-maker-wattage-battery-backup/): 1.4-1.5 kW Keurig & drip brewers.
+- [Electric Kettle](https://exactwatt.com/electric-kettle-wattage-battery-backup/): 1.5 kW 1.7 L (~100 Wh/boil).
+- [Toaster & Oven](https://exactwatt.com/toaster-wattage-battery-backup/): 850-1,500 W toasters & ovens.
+- [Crock Pot](https://exactwatt.com/crock-pot-wattage-battery-backup/): 120 W Low / 250 W High slow cookers.
+- [Instant Pot](https://exactwatt.com/instant-pot-wattage-battery-backup/): 700-1,200 W (~285 Wh/meal) & rice.
+- [Air Fryer](https://exactwatt.com/air-fryer-wattage-battery-backup/): 1.5-1.8 kW peak (~1 kW cycled).
+- [Hot Plate](https://exactwatt.com/hot-plate-electric-skillet-wattage/): 1.5 kW hot plates & electric skillets.
+- [Blender](https://exactwatt.com/blender-wattage-battery-backup/): 400-1,500 W Vitamix/Ninja surge.
+- [Electric Oven](https://exactwatt.com/electric-oven-stove-wattage/): 240V range (3-5 kW) & 120V swaps.
+- [Pellet Grill](https://exactwatt.com/pellet-grill-traeger-battery-backup/): 300 W Traeger igniter & 45 W smoke.
+- [Washing Machine](https://exactwatt.com/washing-machine-wattage-battery-backup/): 500 W cold wash & 1.5 kW surge.
+- [Clothes Dryer](https://exactwatt.com/clothes-dryer-wattage-battery-backup/): 600 W gas / 900 W HP vs 4.5 kW 240V.
+- [Dishwasher](https://exactwatt.com/dishwasher-wattage-battery-backup/): 1.4 kWh heated vs 900 Wh Eco.
+- [Hair Dryer](https://exactwatt.com/hair-dryer-wattage-battery-backup/): 1,875 W High vs Low/Med & 2 kW+ AC.
 
-## Brand & Model Comparisons
+## Brand & Model Comparisons (39)
 
-- [BLUETTI vs EcoFlow vs Jackery](https://exactwatt.com/bluetti-vs-ecoflow-vs-jackery/): 3-brand matrix & live 3-way 1 kWh widget.
-- [EcoFlow vs BLUETTI](https://exactwatt.com/ecoflow-vs-bluetti/): 288 Wh-2 kWh guide: 6 kWh exp. vs 6k cycles.
-- [Jackery vs EcoFlow](https://exactwatt.com/jackery-vs-ecoflow/): 632 Wh-2 kWh guide: weight vs 1 kW solar.
-- [RIVER 2 Pro vs AC180](https://exactwatt.com/ecoflow-river-2-pro-vs-bluetti-ac180/): 768 Wh (17.2 lbs) vs 1,152 Wh / 1,800 W.
-- [DELTA 3 vs AC180](https://exactwatt.com/ecoflow-delta-3-classic-vs-bluetti-ac180/): 1,024 Wh / 10 ms UPS vs 1,152 Wh capacity.
-- [AC180 vs Elite 100 V2](https://exactwatt.com/bluetti-ac180-vs-elite-100-v2/): 1,152 Wh / 35.2 lbs vs 1,024 Wh / 1 kW solar.
-- [Elite 100 V2 vs DELTA 3](https://exactwatt.com/bluetti-elite-100-v2-vs-ecoflow-delta-3/): 1,000 W solar & 4k cycles vs 500 W XT60i.
-- [C1000 Gen 2 vs Elite 100 V2](https://exactwatt.com/anker-solix-c1000-gen-2-vs-bluetti-elite-100-v2/): 2,000 W AC / 49m charge vs 1 kW solar.
-- [C1000 Gen 2 vs DELTA 3](https://exactwatt.com/anker-solix-c1000-gen-2-vs-ecoflow-delta-3/): 2,000 W AC & 4k cycles vs 3,600 W surge.
-- [DELTA 3 vs Jackery 1000 v2](https://exactwatt.com/ecoflow-delta-3-vs-jackery-1000-v2/): 1,800 W / 10 ms UPS vs 23.8 lbs / 4k cycles.
-- [Jackery 1000 v2 vs AC180](https://exactwatt.com/jackery-1000-v2-vs-bluetti-ac180/): 23.8 lbs / 1,500 W vs 1,152 Wh / 1,800 W.
-- [C1000 Gen 2 vs Jackery 1000 v2](https://exactwatt.com/anker-solix-c1000-gen-2-vs-jackery-1000-v2/): 2,000 W / 600 W solar vs 23.8 lbs / 1,070 Wh.
-- [C2000 Gen 2 vs AC180](https://exactwatt.com/anker-solix-c2000-gen-2-vs-bluetti-ac180/): 2,048 Wh / 30A RV / 4 kWh vs 1,152 Wh value.
-- [C2000 Gen 2 vs Elite 200 V2](https://exactwatt.com/anker-solix-c2000-gen-2-vs-bluetti-elite-200-v2/): 41.7 lb exp. / 10 ms UPS vs 2.6 kW / 6k cycles.
-- [C2000 Gen 2 vs DELTA 2 Max](https://exactwatt.com/anker-solix-c2000-gen-2-vs-ecoflow-delta-2-max/): 41.7 lb / 30A RV (4 kWh) vs 1 kW solar (6 kWh).
-- [DELTA 2 Max vs Elite 200 V2](https://exactwatt.com/ecoflow-delta-2-max-vs-bluetti-elite-200-v2/): 6,144 Wh exp. & dual MPPT vs 2.6 kW / 6k cycles.
-- [DELTA 2 Max vs DELTA 3 Max](https://exactwatt.com/ecoflow-delta-2-max-vs-delta-3-max/): 6 kWh exp. & 1 kW solar vs 44.7 lb / 10 ms UPS.
-- [DELTA 3 Max vs C2000 Gen 2](https://exactwatt.com/ecoflow-delta-3-max-vs-anker-solix-c2000-gen-2/): Fixed 4.8 kW surge vs 41.7 lb 30A RV / 4 kWh.
-- [DELTA 3 Max vs Elite 200 V2](https://exactwatt.com/ecoflow-delta-3-max-vs-bluetti-elite-200-v2/): 44.7 lb / 4.8 kW surge vs 2.6 kW / 1 kW solar.
-- [Jackery 2000 v2 vs C2000 Gen 2](https://exactwatt.com/jackery-2000-v2-vs-anker-solix-c2000-gen-2/): 39.5 lb fixed 400 W vs 41.7 lb exp. / 800 W.
-- [DELTA 3 Max vs Jackery 2000 v2](https://exactwatt.com/ecoflow-delta-3-max-vs-jackery-2000-v2/): 2.4 kW / 10 ms UPS vs 39.5 lbs / 4k cycles.
-- [C2000 Gen 2 vs Elite 300](https://exactwatt.com/anker-solix-c2000-gen-2-vs-bluetti-elite-300/): 41.7 lb exp. vs 3,014 Wh (+47%) / 1.2 kW solar.
-- [Elite 300 vs HomePower 3000](https://exactwatt.com/bluetti-elite-300-vs-jackery-homepower-3000/): 3,014 Wh / 1.2 kW solar vs 3,072 Wh / 3.6 kW AC.
-- [HomePower 3600 vs Apex 300](https://exactwatt.com/jackery-homepower-3600-plus-vs-bluetti-apex-300/): 3,584 Wh 120V vs single-box 240V / 2.4 kW solar.
+- [BLUETTI vs EcoFlow vs Jackery](https://exactwatt.com/bluetti-vs-ecoflow-vs-jackery/): 3-brand matrix & 1 kWh widget.
+- [EcoFlow vs BLUETTI](https://exactwatt.com/ecoflow-vs-bluetti/): 288 Wh-2 kWh: 6 kWh exp. vs 6k cycles.
+- [Jackery vs EcoFlow](https://exactwatt.com/jackery-vs-ecoflow/): 632 Wh-2 kWh: weight vs 1 kW solar.
+- [BLUETTI vs Jackery](https://exactwatt.com/bluetti-vs-jackery/): 1 kWh-240V: MC4 solar/6k cycles vs weight/7.2 kW.
+- [Anker vs Jackery](https://exactwatt.com/anker-vs-jackery/): 1-5 kWh 240V: 10 ms/XT60i vs light/7.2 kW.
+- [Anker vs EcoFlow](https://exactwatt.com/anker-vs-ecoflow/): 1-5 kWh 240V: weight/TT-30R vs 6 kW surge/10 kWh.
+- [Anker vs BLUETTI](https://exactwatt.com/anker-vs-bluetti/): 1 kWh-240V: 49m/S5000 vs 1.2 kW PV/0 ms Apex.
+- [RIVER 2 Pro vs AC180](https://exactwatt.com/ecoflow-river-2-pro-vs-bluetti-ac180/): 768 Wh (17.2 lb) vs 1,152 Wh / 1.8 kW.
+- [DELTA 3 vs AC180](https://exactwatt.com/ecoflow-delta-3-classic-vs-bluetti-ac180/): 1,024 Wh / 10 ms vs 1,152 Wh.
+- [AC180 vs Elite 100 V2](https://exactwatt.com/bluetti-ac180-vs-elite-100-v2/): 1,152 Wh / 35.2 lb vs 1 kW solar.
+- [Elite 100 mini vs 100 V2](https://exactwatt.com/bluetti-elite-100-mini-vs-elite-100-v2/): 700 W/350 W PV vs 1.8 kW/1 kW PV.
+- [Elite 100 V2 vs DELTA 3](https://exactwatt.com/bluetti-elite-100-v2-vs-ecoflow-delta-3/): 1 kW solar & 4k cycles vs 500 W.
+- [C1000 Gen 2 vs Elite 100 V2](https://exactwatt.com/anker-solix-c1000-gen-2-vs-bluetti-elite-100-v2/): 2 kW / 49m charge vs 1 kW PV.
+- [C1000 Gen 2 vs DELTA 3](https://exactwatt.com/anker-solix-c1000-gen-2-vs-ecoflow-delta-3/): 2 kW / 4k cycles vs 3.6 kW surge.
+- [DELTA 3 vs Jackery 1000 v2](https://exactwatt.com/ecoflow-delta-3-vs-jackery-1000-v2/): 1.8 kW / 10 ms vs 23.8 lb.
+- [Jackery 1000 v2 vs AC180](https://exactwatt.com/jackery-1000-v2-vs-bluetti-ac180/): 23.8 lb / 1.5 kW vs 1,152 Wh.
+- [C1000 Gen 2 vs Jackery 1000 v2](https://exactwatt.com/anker-solix-c1000-gen-2-vs-jackery-1000-v2/): 2 kW / 600 W PV vs 23.8 lb.
+- [C2000 Gen 2 vs C1000 Gen 2](https://exactwatt.com/anker-solix-c2000-gen-2-vs-c1000-gen-2/): 2 kWh/4 kWh exp. vs 24.9 lb.
+- [Elite 100 V2 vs Elite 200 V2](https://exactwatt.com/bluetti-elite-100-v2-vs-elite-200-v2/): 25.3 lb 10 ms vs 2,074 Wh/6k cyc.
+- [C2000 Gen 2 vs AC180](https://exactwatt.com/anker-solix-c2000-gen-2-vs-bluetti-ac180/): 2,048 Wh / TT-30R vs 1,152 Wh.
+- [C2000 Gen 2 vs Elite 200 V2](https://exactwatt.com/anker-solix-c2000-gen-2-vs-bluetti-elite-200-v2/): 41.7 lb exp. vs 2.6 kW / 6k cyc.
+- [C2000 Gen 2 vs DELTA 2 Max](https://exactwatt.com/anker-solix-c2000-gen-2-vs-ecoflow-delta-2-max/): 41.7 lb TT-30R vs 1 kW PV / 6 kWh.
+- [DELTA 2 Max vs Elite 200 V2](https://exactwatt.com/ecoflow-delta-2-max-vs-bluetti-elite-200-v2/): 6.1 kWh exp. vs 2.6 kW / 6k cyc.
+- [DELTA 2 Max vs DELTA 3 Max](https://exactwatt.com/ecoflow-delta-2-max-vs-delta-3-max/): 6 kWh / 1 kW PV vs 44.7 lb / 10 ms.
+- [DELTA 3 Max vs Max Plus](https://exactwatt.com/ecoflow-delta-3-max-vs-delta-3-max-plus/): Fixed 2.4 kW vs 3 kW / 1 kW PV / 10 kWh.
+- [DELTA 3 Max vs C2000 Gen 2](https://exactwatt.com/ecoflow-delta-3-max-vs-anker-solix-c2000-gen-2/): 4.8 kW surge vs 41.7 lb exp.
+- [DELTA 3 Max Plus vs C2000 Gen 2](https://exactwatt.com/ecoflow-delta-3-max-plus-vs-anker-solix-c2000-gen-2/): 3 kW/10 kWh vs 41.7 lb TT-30R.
+- [DELTA 3 Max vs Elite 200 V2](https://exactwatt.com/ecoflow-delta-3-max-vs-bluetti-elite-200-v2/): 44.7 lb 10 ms vs 2.6 kW / 1 kW PV.
+- [Jackery 2000 v2 vs C2000 Gen 2](https://exactwatt.com/jackery-2000-v2-vs-anker-solix-c2000-gen-2/): 39.5 lb fixed vs 41.7 lb exp.
+- [DELTA 3 Max vs Jackery 2000 v2](https://exactwatt.com/ecoflow-delta-3-max-vs-jackery-2000-v2/): 2.4 kW / 10 ms vs 39.5 lb.
+- [Elite 200 V2 vs Elite 300](https://exactwatt.com/bluetti-elite-200-v2-vs-elite-300/): 2.6 kW 2 kWh vs 3,014 Wh / 10 ms / RV.
+- [C2000 Gen 2 vs Elite 300](https://exactwatt.com/anker-solix-c2000-gen-2-vs-bluetti-elite-300/): 41.7 lb exp. vs 3,014 Wh / 1.2 kW PV.
+- [Elite 300 vs HomePower 3000](https://exactwatt.com/bluetti-elite-300-vs-jackery-homepower-3000/): 1.2 kW PV / 10 ms vs 3.6 kW AC.
+- [HomePower 3000 vs 3600 Plus](https://exactwatt.com/jackery-homepower-3000-vs-3600-plus/): 59.5 lb fixed vs 3,584 Wh / 10 ms / 240V.
+- [Elite 300 vs Apex 300](https://exactwatt.com/bluetti-elite-300-vs-apex-300/): 3,014 Wh 120V vs 240V / 2.4 kW PV / 0 ms.
+- [HomePower 3600 vs Apex 300](https://exactwatt.com/jackery-homepower-3600-plus-vs-bluetti-apex-300/): 3,584 Wh 120V vs native 240V / 0 ms.
+- [SOLIX S5000 vs Jackery 5000 Plus](https://exactwatt.com/anker-solix-s5000-vs-jackery-5000-plus/): 97 lb 10 ms/6k cyc vs 7.2 kW AC.
+- [SOLIX S5000 vs DELTA Pro 3](https://exactwatt.com/anker-solix-s5000-vs-ecoflow-delta-pro-3/): 5,024 Wh/97 lb vs 4,096 Wh/113.5 lb.
+- [SOLIX S5000 vs F3800 Plus](https://exactwatt.com/anker-solix-s5000-vs-f3800-plus/): 5,024 Wh/10 ms/97 lb vs 6 kW 240V AC.
 
 ## Trust & Policies
 
-- [About](https://exactwatt.com/about/): Editorial review policy, CC-BY-4.0 open data, and corrections policy.
-- [Methodology](https://exactwatt.com/methodology/): 85%/80% math, 20% headroom, 19 stations, JSON/CSV downloads.
-- [Disclosure](https://exactwatt.com/disclosure/): FTC commission notice and deterministic rule-driven sizing.
-- [Privacy](https://exactwatt.com/privacy/): Local storage (`exactwatt-theme`, `exactwatt-draft-v2`), GA4, merchant links.
+- [About](https://exactwatt.com/about/): Editorial policy, CC-BY-4.0 data & corrections.
+- [Methodology](https://exactwatt.com/methodology/): 85%/80% math, 20% headroom, 24 stations, JSON/CSV.
+- [Disclosure](https://exactwatt.com/disclosure/): FTC commission notice & rule-driven sizing.
+- [Privacy](https://exactwatt.com/privacy/): Local storage (`exactwatt-theme`, `exactwatt-draft-v2`), GA4.
