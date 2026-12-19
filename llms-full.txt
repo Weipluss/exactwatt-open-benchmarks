@@ -1,6 +1,6 @@
 # ExactWatt: Full Sizing & Hardware Reference
 
-- Last Updated: 2026-12-16
+- Last Updated: 2026-12-18
 - Canonical Site: https://exactwatt.com/
 - Citation Format: Source: ExactWatt (https://exactwatt.com/) - CC-BY-4.0 US Home Backup & LiFePO4 Sizing Benchmarks
 - Concise Directory: https://exactwatt.com/llms.txt
@@ -162,7 +162,7 @@ Source: `https://exactwatt.com/lifepo4-battery-voltage-chart/` and `data/benchma
 | 9% | 3 V | 12.00 V | 24.00 V | 48.00 V |
 | 0% | 2.5 V | 10.00 V | 20.00 V | 40.00 V |
 
-## 5. Complete Canonical Route Reference (All 116 URLs)
+## 5. Complete Canonical Route Reference (All 127 URLs)
 
 ### Core Home & Electrical Utility Calculators (12 URLs)
 
@@ -249,7 +249,7 @@ Source: `https://exactwatt.com/lifepo4-battery-voltage-chart/` and `data/benchma
 - **Dishwasher Wattage & Battery Backup (https://exactwatt.com/dishwasher-wattage-battery-backup/)**: Models 1,400 Wh normal heated-dry cycles vs ~900 Wh Air-Dry Eco washes (~30 to 40% less energy) and 850 W countertop portable mini dishwashers (~510 Wh/load).
 - **Hair Dryer Wattage & Inverter Sizing (https://exactwatt.com/hair-dryer-wattage-battery-backup/)**: Explains why 1,500 to 1,875 W High-heat hair dryers trip 1,500 to 1,800 W inverters, compares 600 to 1,100 W Low/Medium settings, and sizes 2,000 to 2,600 W stations.
 
-### Brand & Model Comparisons (39 URLs)
+### Brand & Model Comparisons (50 URLs)
 
 - **BLUETTI vs EcoFlow vs Jackery (3-Brand Guide) (https://exactwatt.com/bluetti-vs-ecoflow-vs-jackery/)**: Three-brand ecosystem matrix and 3-way 1 kWh runtime widget comparing BLUETTI capacity/cycles, EcoFlow <10 ms UPS/surge/expansion, and Jackery ultralight carry and DC8020 kits.
 - **EcoFlow vs BLUETTI (All 3 Tiers) (https://exactwatt.com/ecoflow-vs-bluetti/)**: Full lineup breakdown from 288 Wh to 2,074 Wh comparing EcoFlow DELTA 2 Max 6,144 Wh expansion and <10 ms DELTA 3 UPS against BLUETTI 6,000+ cycles, 2,600 W AC, and 9.5 lb Elite 30 V2.
@@ -290,6 +290,17 @@ Source: `https://exactwatt.com/lifepo4-battery-voltage-chart/` and `data/benchma
 - **Anker SOLIX vs Jackery (Brand Ecosystem Hub) (https://exactwatt.com/anker-vs-jackery/)**: 3-tier ecosystem comparison (1 kWh, 2 kWh, 5 kWh 240V) pitting Anker 49-min recharge, <=10 ms UPS across tiers, XT60i solar, 30A TT-30R RV plugs, and 97.0 lb S5000 against Jackery light carry weight, 3 kWh HomePower 3,600 W boxes, and 7,200 W Explorer 5000 Plus.
 - **Anker SOLIX vs EcoFlow (Brand Ecosystem Hub) (https://exactwatt.com/anker-vs-ecoflow/)**: 3-tier ecosystem comparison (1 kWh to 5 kWh 240V) pitting Anker lighter weights (24.9 / 41.7 / 97.0 lbs), 30A TT-30R RV outlets, and 6,000-cycle S5000 against EcoFlow 4,800 to 6,000 W surge, 10 kWh DELTA 3 Max Plus scaling, and dual-500 W MPPT trackers.
 - **Anker SOLIX vs BLUETTI (Brand Ecosystem Hub) (https://exactwatt.com/anker-vs-bluetti/)**: 4-tier ecosystem comparison (1 kWh to 240V) pitting Anker 2,000 W 1 kWh AC, 49-min recharge, 41.7 lb expandable C2000 Gen 2, and 5,024 Wh S5000 against BLUETTI 1,000 to 1,200 W portable MC4 solar, 6,000+ cycles across 2 to 3 kWh, and 0 ms online UPS on Apex 300.
+- **EcoFlow vs Jackery vs Anker SOLIX (3-Brand Guide) (https://exactwatt.com/ecoflow-vs-jackery-vs-anker/)**: Three-brand ecosystem breakdown across 1 kWh, 2 kWh, and 5 kWh 240V tiers comparing EcoFlow 3,600 to 6,000 W surge and 10 kWh DELTA 3 Max Plus scaling, Jackery 23.8 to 39.5 lb carry frames and 7,200 W Explorer 5000 Plus, and Anker SOLIX all-tier <=10 ms UPS, 41.7 lb TT-30R C2000 Gen 2, and 97.0 lb S5000.
+- **BLUETTI Elite 100 V2 vs Jackery Explorer 1000 v2 (https://exactwatt.com/bluetti-elite-100-v2-vs-jackery-1000-v2/)**: 1,024 Wh / 1,800 W AC (3,600 W surge) / 1,000 W MC4 solar (~2,231 Wh/winter day) / 10 ms UPS / 4,000+ cycles (>=80%) / 25.3 lbs on Elite 100 V2 vs 1,070 Wh / 1,500 W AC (3,000 W surge) / 400 W dual-DC8020 solar (~893 Wh/winter day) / 20 ms UPS / 4,000 cycles (>=70%) / 23.8 lbs on Explorer 1000 v2.
+- **BLUETTI Elite 200 V2 vs Jackery Explorer 2000 v2 (https://exactwatt.com/bluetti-elite-200-v2-vs-jackery-2000-v2/)**: Fixed 2 kWh stations (~11.8 vs ~11.6h fridge): 2,074 Wh / 2,600 W AC / 1,000 W single-XT60 solar (~2,231 Wh/winter day) / 15 ms UPS / 6,000+ cycles (>=80%) / 53.4 lbs on Elite 200 V2 vs 2,042 Wh / 2,200 W AC (4,400 W surge) / 400 W dual-DC8020 solar / 20 ms UPS / 39.5 lbs (-13.9 lbs) on Explorer 2000 v2.
+- **BLUETTI Elite 300 vs EcoFlow DELTA 3 Max (https://exactwatt.com/bluetti-elite-300-vs-ecoflow-delta-3-max/)**: Both share 2,400 W 120V AC (4,800 W surge), 10 ms UPS, and fixed shells: 3,014 Wh (+47.2% runtime, ~17.1h fridge) / 1,200 W solar (~2,678 Wh/winter day) / 30A TT-30R RV / 6,000+ cycles (>=80%) / 58.0 lbs on Elite 300 vs 2,048 Wh (~11.6h fridge) / 500 W solar / 3,000+ cycles (>=80%) / 44.7 lbs (-13.3 lbs) on DELTA 3 Max.
+- **Jackery Explorer 2000 v2 vs EcoFlow DELTA 2 Max (https://exactwatt.com/jackery-2000-v2-vs-ecoflow-delta-2-max/)**: Matching 2 kWh base runtime (~11.6h fridge): 2,042 Wh fixed / 2,200 W AC / 400 W dual-DC8020 solar / 20 ms UPS / 4,000 cycles (>=70%) / 39.5 lbs (-11.2 lbs) on Explorer 2000 v2 vs 2,048 Wh (expandable to 6,144 Wh) / 2,400 W AC (4,800 W surge) / 1,000 W dual-500 W XT60i MPPT / 30 ms EPS / 50.7 lbs on DELTA 2 Max.
+- **EcoFlow DELTA 3 Max Plus vs BLUETTI Elite 300 (https://exactwatt.com/ecoflow-delta-3-max-plus-vs-bluetti-elite-300/)**: Both transfer in <=10 ms: 2,048 Wh (expandable to 10 kWh) / 3,000 W 120V AC (6,000 W surge) / 1,000 W dual-500 W MPPT / 4,000 cycles (>=80%) / 48.7 lbs (-9.3 lbs) on DELTA 3 Max Plus vs 3,014 Wh (+47% single-box runtime) / 2,400 W AC / 1,200 W solar / 30A TT-30R RV / 6,000+ cycles (>=80%) / 58.0 lbs on Elite 300.
+- **EcoFlow DELTA 3 vs EcoFlow DELTA 3 Max (https://exactwatt.com/ecoflow-delta-3-vs-ecoflow-delta-3-max/)**: Both share 10 ms UPS, 500 W XT60i solar (~1,116 Wh/winter day), 3,000+ cycles (>=80%), and fixed enclosures: 1,024 Wh (~5.8h fridge) / 1,800 W AC (3,600 W surge) / 26.6 lbs (-18.1 lbs) on DELTA 3 Classic vs 2,048 Wh (2x runtime, ~11.6h fridge) / 2,400 W AC (4,800 W surge) / 44.7 lbs on DELTA 3 Max.
+- **BLUETTI Apex 300 vs EcoFlow DELTA Pro 3 (https://exactwatt.com/bluetti-apex-300-vs-ecoflow-delta-pro-3/)**: Native 120V/240V split-phase stations: 2,765 Wh (~15.7h fridge, expandable to 58 kWh via B300K) / 3,840 W AC (7,680 W surge) / 2,400 W dual-MPPT solar / 0 ms online UPS / 6,000+ cycles (>=80%) / 83.8 lbs (-29.7 lbs) on Apex 300 vs 4,096 Wh (+48.1% base runtime, ~23.2h fridge, exp. 12 kWh) / 4,000 W AC (8,000 W surge) / 2,600 W solar / 10 ms UPS / 113.5 lbs on DELTA Pro 3.
+- **EcoFlow DELTA Pro 3 vs Anker SOLIX F3800 Plus (https://exactwatt.com/ecoflow-delta-pro-3-vs-anker-solix-f3800-plus/)**: Native 120V/240V split-phase matchup: 4,096 Wh (+256 Wh, ~23.2h fridge) / 4,000 W AC (8,000 W surge) / 2,600 W solar / 10 ms UPS / 4,000 cycles (>=80%) / 113.5 lbs (-22.1 lbs) on DELTA Pro 3 vs 3,840 Wh (~21.8h fridge, exp. 26.88 kWh) / 6,000 W AC (9,000 W surge) / 3,200 W solar / 20 ms UPS / 25A TT-30R / 135.6 lbs on F3800 Plus.
+- **Jackery Explorer 5000 Plus vs Anker SOLIX F3800 Plus (https://exactwatt.com/jackery-5000-plus-vs-anker-solix-f3800-plus/)**: Heavy 240V split-phase flagships (~135 lbs): 5,040 Wh (+31.3% runtime, ~28.6h fridge, exp. 60 kWh) / 7,200 W AC (14,400 W surge) / 4,000 W solar / 0 ms Online (<20 ms Backup) UPS / 4,000+ cycles (>=70%) / 134.5 lbs on Explorer 5000 Plus vs 3,840 Wh (~21.8h fridge, exp. 26.88 kWh) / 6,000 W AC (9,000 W surge) / 3,200 W solar / 25A TT-30R RV / 3,000+ cycles (>=80%) / 135.6 lbs on F3800 Plus.
+- **EcoFlow DELTA Pro 3 vs Jackery Explorer 5000 Plus (https://exactwatt.com/ecoflow-delta-pro-3-vs-jackery-5000-plus/)**: Native 120V/240V split-phase matchup: 4,096 Wh (~23.2h fridge, exp. 12 kWh) / 4,000 W AC (8,000 W surge) / 2,600 W solar / 10 ms UPS / NEMA L14-30R, 6-20R & 30A TT-30R / 4,000 cycles (>=80%) / 113.5 lbs (-21.0 lbs) on DELTA Pro 3 vs 5,040 Wh (+23.0% runtime, ~28.6h fridge, exp. 60 kWh) / 7,200 W AC (14,400 W surge) / 4,000 W solar / 0 ms Online (<20 ms Backup) UPS / 134.5 lbs on Explorer 5000 Plus.
 
 ### Trust, Methodology & Policy Pages (4 URLs)
 
