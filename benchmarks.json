@@ -1,6 +1,6 @@
 {
   "dataset_name": "ExactWatt US Home Backup & LiFePO4 Power Station Benchmarks",
-  "version": "2026-12-16",
+  "version": "2026-12-23",
   "canonical_url": "https://exactwatt.com/methodology/",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "formulas": {
@@ -1157,6 +1157,195 @@
         "furnace_650w": 5.0,
         "heated_cpap_55w": 59.3,
         "sump_pump_800w": 4.1
+      },
+      "motor_surge_safe_1500w_floor": true
+    },
+    {
+      "model": "EcoFlow RIVER 3 Plus",
+      "url": "https://exactwatt.com/ecoflow-river-3-plus-vs-bluetti-elite-30-v2/",
+      "capacity_wh": 286,
+      "usable_wh_85pct": 243,
+      "usable_wh_cold_80pct": 229,
+      "continuous_ac_watts": 600,
+      "surge_watts": 1200,
+      "max_solar_watts": 220,
+      "solar_port_notes": "220W solar (11-55V, 13A max); <10 ms UPS; <30 dB low-load operation; expandable to 858 Wh (EB300/EB600)",
+      "ups_ms": 10,
+      "cycles_rating": "3000 (>=80%)",
+      "weight_lbs": 10.4,
+      "continuous_runtime_hours_85pct": {
+        "fridge_150w": 0,
+        "furnace_650w": 0,
+        "heated_cpap_55w": 4.4,
+        "sump_pump_800w": 0
+      },
+      "motor_surge_safe_1500w_floor": false
+    },
+    {
+      "model": "EcoFlow DELTA 2",
+      "url": "https://exactwatt.com/ecoflow-delta-2-vs-delta-3/",
+      "capacity_wh": 1024,
+      "usable_wh_85pct": 870,
+      "usable_wh_cold_80pct": 819,
+      "continuous_ac_watts": 1800,
+      "surge_watts": 2700,
+      "max_solar_watts": 500,
+      "solar_port_notes": "500W XT60i solar (11-60V, 15A max); ~30 ms EPS switchover; expandable to 2,048 Wh or 3,040 Wh",
+      "ups_ms": 30,
+      "cycles_rating": "3000+ (>=80%)",
+      "weight_lbs": 27.0,
+      "continuous_runtime_hours_85pct": {
+        "fridge_150w": 5.8,
+        "furnace_650w": 1.3,
+        "heated_cpap_55w": 15.8,
+        "sump_pump_800w": 1.1
+      },
+      "motor_surge_safe_1500w_floor": true
+    },
+    {
+      "model": "EcoFlow DELTA 3 Plus",
+      "url": "https://exactwatt.com/ecoflow-delta-3-vs-delta-3-plus/",
+      "capacity_wh": 1024,
+      "usable_wh_85pct": 870,
+      "usable_wh_cold_80pct": 819,
+      "continuous_ac_watts": 1800,
+      "surge_watts": 3600,
+      "max_solar_watts": 1000,
+      "solar_port_notes": "1,000W dual-MPPT solar (2 x 500W, 11-60V); <10 ms UPS with NAS HID support; expandable up to 5 kWh",
+      "ups_ms": 10,
+      "cycles_rating": "4000 (>=80%)",
+      "weight_lbs": 27.6,
+      "continuous_runtime_hours_85pct": {
+        "fridge_150w": 5.8,
+        "furnace_650w": 1.3,
+        "heated_cpap_55w": 15.8,
+        "sump_pump_800w": 1.1
+      },
+      "motor_surge_safe_1500w_floor": true
+    },
+    {
+      "model": "Anker SOLIX C1000",
+      "url": "https://exactwatt.com/anker-solix-c1000-vs-c1000-gen-2/",
+      "capacity_wh": 1056,
+      "usable_wh_85pct": 898,
+      "usable_wh_cold_80pct": 845,
+      "continuous_ac_watts": 1800,
+      "surge_watts": 2400,
+      "max_solar_watts": 600,
+      "solar_port_notes": "600W XT60 solar (11-60V); 1,300W HyperFlash AC recharge (~58 min 0-100%); expandable to 2,112 Wh via BP1000",
+      "ups_ms": 20,
+      "cycles_rating": "3000 (>=80%)",
+      "weight_lbs": 28.4,
+      "continuous_runtime_hours_85pct": {
+        "fridge_150w": 6.0,
+        "furnace_650w": 1.4,
+        "heated_cpap_55w": 16.3,
+        "sump_pump_800w": 1.1
+      },
+      "motor_surge_safe_1500w_floor": true
+    },
+    {
+      "model": "DJI Power 1000 V2",
+      "url": "https://exactwatt.com/dji-power-1000-v2-vs-anker-solix-c1000-gen-2/",
+      "capacity_wh": 1024,
+      "usable_wh_85pct": 870,
+      "usable_wh_cold_80pct": 819,
+      "continuous_ac_watts": 2600,
+      "surge_watts": 4400,
+      "max_solar_watts": 1800,
+      "solar_port_notes": "Optional SDC solar: 400W (standard MPPT adapter) or up to 1,800W (1.8 kW Super Fast Charger); expandable up to 11,264 Wh (five 2,048 Wh packs)",
+      "ups_ms": 10,
+      "cycles_rating": "4000 (>=80%)",
+      "weight_lbs": 31.3,
+      "continuous_runtime_hours_85pct": {
+        "fridge_150w": 5.8,
+        "furnace_650w": 1.3,
+        "heated_cpap_55w": 15.8,
+        "sump_pump_800w": 1.1
+      },
+      "motor_surge_safe_1500w_floor": true
+    },
+    {
+      "model": "Jackery Explorer 1000 Plus",
+      "url": "https://exactwatt.com/jackery-1000-plus-vs-1000-v2/",
+      "capacity_wh": 1264,
+      "usable_wh_85pct": 1074,
+      "usable_wh_cold_80pct": 1011,
+      "continuous_ac_watts": 2000,
+      "surge_watts": 4000,
+      "max_solar_watts": 800,
+      "solar_port_notes": "800W dual-port DC8020 solar; <20 ms UPS; expandable up to 5 kWh (3 extra packs)",
+      "ups_ms": 20,
+      "cycles_rating": "4000 (>=70%)",
+      "weight_lbs": 32.0,
+      "continuous_runtime_hours_85pct": {
+        "fridge_150w": 7.2,
+        "furnace_650w": 1.7,
+        "heated_cpap_55w": 19.5,
+        "sump_pump_800w": 1.3
+      },
+      "motor_surge_safe_1500w_floor": true
+    },
+    {
+      "model": "Jackery Explorer 2000 Plus",
+      "url": "https://exactwatt.com/jackery-2000-v2-vs-2000-plus/",
+      "capacity_wh": 2042.8,
+      "usable_wh_85pct": 1736,
+      "usable_wh_cold_80pct": 1634,
+      "continuous_ac_watts": 3000,
+      "surge_watts": 6000,
+      "max_solar_watts": 1400,
+      "solar_port_notes": "1,400W dual-port solar; 20 ms EPS/UPS; expandable to 12 kWh (5 packs) or 24 kWh (2 parallel units for 240V)",
+      "ups_ms": 20,
+      "cycles_rating": "4000 (>=70%)",
+      "weight_lbs": 61.5,
+      "continuous_runtime_hours_85pct": {
+        "fridge_150w": 11.6,
+        "furnace_650w": 2.7,
+        "heated_cpap_55w": 31.6,
+        "sump_pump_800w": 2.2
+      },
+      "motor_surge_safe_1500w_floor": true
+    },
+    {
+      "model": "BLUETTI AC200L",
+      "url": "https://exactwatt.com/bluetti-ac200l-vs-elite-200-v2/",
+      "capacity_wh": 2048,
+      "usable_wh_85pct": 1741,
+      "usable_wh_cold_80pct": 1638,
+      "continuous_ac_watts": 2400,
+      "surge_watts": 7200,
+      "max_solar_watts": 1200,
+      "solar_port_notes": "1,200W solar (12-145V, 15A); built-in 30A NEMA TT-30R RV port; expandable via B210/B230/B300/B300K",
+      "ups_ms": 20,
+      "cycles_rating": "3000+ (>=80%)",
+      "weight_lbs": 62.4,
+      "continuous_runtime_hours_85pct": {
+        "fridge_150w": 11.6,
+        "furnace_650w": 2.7,
+        "heated_cpap_55w": 31.7,
+        "sump_pump_800w": 2.2
+      },
+      "motor_surge_safe_1500w_floor": true
+    },
+    {
+      "model": "EcoFlow DELTA Pro Ultra",
+      "url": "https://exactwatt.com/jackery-5000-plus-vs-ecoflow-delta-pro-ultra/",
+      "capacity_wh": 6144,
+      "usable_wh_85pct": 5222,
+      "usable_wh_cold_80pct": 4915,
+      "continuous_ac_watts": 7200,
+      "surge_watts": 10800,
+      "max_solar_watts": 5600,
+      "solar_port_notes": "5,600W dual solar (4,000W 80-450V HV + 1,600W 30-150V LV); native 120V/240V split-phase; 0 ms Online UPS; IP54; expandable to 30 kWh/inverter (90 kWh system)",
+      "ups_ms": 0,
+      "cycles_rating": "3500 (>=80%)",
+      "weight_lbs": 181.8,
+      "continuous_runtime_hours_85pct": {
+        "fridge_150w": 34.8,
+        "furnace_650w": 8.0,
+        "heated_cpap_55w": 95.0,
+        "sump_pump_800w": 6.5
       },
       "motor_surge_safe_1500w_floor": true
     }

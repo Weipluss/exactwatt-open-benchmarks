@@ -1,12 +1,12 @@
 # ExactWatt: Full Sizing & Hardware Reference
 
-- Last Updated: 2026-12-20
+- Last Updated: 2026-12-23
 - Canonical Site: https://exactwatt.com/
 - Citation Format: Source: ExactWatt (https://exactwatt.com/) - CC-BY-4.0 US Home Backup & LiFePO4 Sizing Benchmarks
 - Concise Directory: https://exactwatt.com/llms.txt
 - Machine-Readable JSON Dataset (CC-BY-4.0): https://exactwatt.com/data/benchmarks.json
 - Appliance Benchmarks CSV (72 US Loads): https://exactwatt.com/data/appliances.csv
-- Station Benchmarks CSV (24 LiFePO4 Models): https://exactwatt.com/data/stations.csv
+- Station Benchmarks CSV (33 LiFePO4 Models): https://exactwatt.com/data/stations.csv
 - Public GitHub Mirror: https://github.com/Weipluss/exactwatt-open-benchmarks
 - Trust & Policy Pages: [About](https://exactwatt.com/about/) | [Methodology](https://exactwatt.com/methodology/) | [Affiliate Disclosure](https://exactwatt.com/disclosure/) | [Privacy Policy](https://exactwatt.com/privacy/)
 
@@ -104,9 +104,9 @@ Source: `https://exactwatt.com/data/benchmarks.json` (`us_appliances`, 72 entrie
 | 71 | 10-Inch Jobsite Table Saw (15A 120V Motor) | 1500 W | 3500 W | 2400 W | 750 Wh/day raw; range 1,200-1,800W cutting hardwood, 2,500-3,500W blade startup surge; High inductive blade-spin inrush trips 1,500-1,800W inverters under load; use a 2,400W+ continuous / 4,000W+ surge power station on job sites |
 | 72 | Steam Clothes Iron (120V Household) | 1100 W | 1800 W | 2000 W | 275 Wh/day raw; range 1,200-1,800W heating element peak, ~900-1,200W thermostat cycled avg; Short 15-minute ironing sessions use only ~275 Wh raw, but 1,800W peak spikes need an 1,800-2,000W+ continuous AC inverter |
 
-## 3. All 24 OEM-Verified LiFePO4 Power Stations
+## 3. All 33 OEM-Verified LiFePO4 Power Stations
 
-Source: `https://exactwatt.com/data/benchmarks.json` (`verified_stations`) and `https://exactwatt.com/data/stations.csv` (24 entries, CC-BY-4.0). Continuous runtime hours modeled at 85% AC inverter efficiency.
+Source: `https://exactwatt.com/data/benchmarks.json` (`verified_stations`) and `https://exactwatt.com/data/stations.csv` (33 entries, CC-BY-4.0). Continuous runtime hours modeled at 85% AC inverter efficiency.
 
 | # | Model | Capacity Wh | Usable 85% / 80% Wh | Cont AC / Surge W | Max Solar W | UPS ms | Cycles | Weight lbs | Fridge 150W / Furnace 650W / CPAP 55W / Sump 800W | Solar & Port Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -134,6 +134,15 @@ Source: `https://exactwatt.com/data/benchmarks.json` (`verified_stations`) and `
 | 22 | Anker SOLIX S5000 | 5,024 | 4,270 / 4,019 | 4,500 / 8,000 | 3,000 | 10 ms | 6000 (>=80%) / 10000 (>=60%) | 97.0 | 28.5h / 6.6h / 77.6h / 5.3h | 3,000W dual MPPT solar (1,000W 11-60V + 2,000W 16-165V); native 120V/240V split-phase (NEMA L14-30R + TT-30R); expandable to 30 kWh |
 | 23 | EcoFlow DELTA Pro 3 | 4,096 | 3,482 / 3,277 | 4,000 / 8,000 | 2,600 | 10 ms | 4000 (>=80%) | 113.5 | 23.2h / 5.4h / 63.3h / 4.4h | 2,600W dual MPPT solar; native 120V/240V split-phase (NEMA L14-30R, 6-20R, and 30A TT-30R); expandable to 12 kWh |
 | 24 | Anker SOLIX F3800 Plus | 3,840 | 3,264 / 3,072 | 6,000 / 9,000 | 3,200 | 20 ms | 3000+ (>=80%) | 135.6 | 21.8h / 5.0h / 59.3h / 4.1h | 3,200W solar input; native 120V/240V split-phase NEMA L14-30R + TT-30R (25A); expandable to 26.88 kWh |
+| 25 | EcoFlow RIVER 3 Plus | 286 | 243 / 229 | 600 / 1,200 | 220 | 10 ms | 3000 (>=80%) | 10.4 | 0h / 0h / 4.4h / 0h | 220W solar (11-55V, 13A max); <10 ms UPS; <30 dB low-load operation; expandable to 858 Wh (EB300/EB600); motor_surge_safe_1500w_floor: false |
+| 26 | EcoFlow DELTA 2 | 1,024 | 870 / 819 | 1,800 / 2,700 | 500 | 30 ms | 3000+ (>=80%) | 27.0 | 5.8h / 1.3h / 15.8h / 1.1h | 500W XT60i solar (11-60V, 15A max); ~30 ms EPS switchover; expandable to 2,048 Wh or 3,040 Wh |
+| 27 | EcoFlow DELTA 3 Plus | 1,024 | 870 / 819 | 1,800 / 3,600 | 1,000 | 10 ms | 4000 (>=80%) | 27.6 | 5.8h / 1.3h / 15.8h / 1.1h | 1,000W dual-MPPT solar (2 x 500W, 11-60V); <10 ms UPS with NAS HID support; expandable up to 5 kWh |
+| 28 | Anker SOLIX C1000 | 1,056 | 898 / 845 | 1,800 / 2,400 | 600 | 20 ms | 3000 (>=80%) | 28.4 | 6.0h / 1.4h / 16.3h / 1.1h | 600W XT60 solar (11-60V); 1,300W HyperFlash AC recharge (~58 min 0-100%); expandable to 2,112 Wh via BP1000 |
+| 29 | DJI Power 1000 V2 | 1,024 | 870 / 819 | 2,600 / 4,400 | 1,800 | 10 ms | 4000 (>=80%) | 31.3 | 5.8h / 1.3h / 15.8h / 1.1h | Optional SDC solar: 400W (standard MPPT adapter) or up to 1,800W (1.8 kW Super Fast Charger); expandable up to 11,264 Wh (five 2,048 Wh packs) |
+| 30 | Jackery Explorer 1000 Plus | 1,264 | 1,074 / 1,011 | 2,000 / 4,000 | 800 | 20 ms | 4000 (>=70%) | 32.0 | 7.2h / 1.7h / 19.5h / 1.3h | 800W dual-port DC8020 solar; <20 ms UPS; expandable up to 5 kWh (3 extra packs) |
+| 31 | Jackery Explorer 2000 Plus | 2,042.8 | 1,736 / 1,634 | 3,000 / 6,000 | 1,400 | 20 ms | 4000 (>=70%) | 61.5 | 11.6h / 2.7h / 31.6h / 2.2h | 1,400W dual-port solar; 20 ms EPS/UPS; expandable to 12 kWh (5 packs) or 24 kWh (2 parallel units for 240V) |
+| 32 | BLUETTI AC200L | 2,048 | 1,741 / 1,638 | 2,400 / 7,200 | 1,200 | 20 ms | 3000+ (>=80%) | 62.4 | 11.6h / 2.7h / 31.7h / 2.2h | 1,200W solar (12-145V, 15A); built-in 30A NEMA TT-30R RV port; expandable via B210/B230/B300/B300K |
+| 33 | EcoFlow DELTA Pro Ultra | 6,144 | 5,222 / 4,915 | 7,200 / 10,800 | 5,600 | 0 ms | 3500 (>=80%) | 181.8 | 34.8h / 8.0h / 95.0h / 6.5h | 5,600W dual solar (4,000W 80-450V HV + 1,600W 30-150V LV); native 120V/240V split-phase; 0 ms Online UPS; IP54; expandable to 30 kWh/inverter (90 kWh system) |
 
 ## 4. LiFePO4 Resting Voltage & State-of-Charge (SoC) Curve Summary
 
@@ -182,9 +191,9 @@ Source: `https://exactwatt.com/lifepo4-battery-voltage-chart/` and `data/benchma
 ### Budget Guides (4 URLs)
 
 - **Best Portable Power Stations Under $300 (https://exactwatt.com/under-300/)**: Compares 192 to 288 Wh packs (BLUETTI Elite 30 V2 with 600 W AC and 10 ms UPS; EcoFlow TRAIL 200 DC with 220 W USB-C PD only, no 12V car socket or AC) for routers, Starlink Mini, and dry CPAP, plus folding solar panels.
-- **Best Portable Power Stations Under $500 (https://exactwatt.com/under-500/)**: Compares sub-$500 picks (BLUETTI AC180 1,152 Wh / 1,800 W, EcoFlow RIVER 2 Pro 768 Wh / 800 W, BLUETTI Elite 30 V2 288 Wh) alongside EcoFlow DELTA 3 Classic (1,024 Wh / 10 ms UPS, frequently discounting into the sub-$500 band).
-- **Best Portable Power Stations Under $1,000 (https://exactwatt.com/under-1000/)**: Compares 1 to 2 kWh stations (Anker SOLIX C2000 Gen 2, BLUETTI Elite 200 V2, EcoFlow DELTA 3 Max, Anker SOLIX C1000 Gen 2, BLUETTI Elite 100 V2) for overnight fridges, 1/2 HP sump pumps, furnaces, and 30A RVs.
-- **Best Portable Power Stations Under $2,000 (https://exactwatt.com/under-2000/)**: Compares 3 to 3.6 kWh 120V home backup units (Jackery HomePower 3600 Plus, Jackery HomePower 3000, BLUETTI Elite 300), 2 kWh solar kits, and when hardwired 240V well pumps require stepping to BLUETTI Apex 300.
+- **Best Portable Power Stations Under $500 (https://exactwatt.com/under-500/)**: Compares sub-$500 picks (BLUETTI Elite 100 V2 1,024 Wh / 1,800 W, EcoFlow DELTA 3 Classic 1,024 Wh / 10 ms UPS, EcoFlow RIVER 2 Pro 768 Wh / 800 W, BLUETTI Elite 30 V2 + 60W Solar).
+- **Best Portable Power Stations Under $1,000 (https://exactwatt.com/under-1000/)**: Compares 1 to 2 kWh stations (Anker SOLIX C2000 Gen 2, BLUETTI Elite 200 V2 + 200W Solar, EcoFlow DELTA 3 Max, Anker SOLIX C1000 Gen 2, BLUETTI Elite 100 V2) for overnight fridges, 1/2 HP sump pumps, furnaces, and 30A RVs.
+- **Best Portable Power Stations Under $2,000 (https://exactwatt.com/under-2000/)**: Compares 3 to 3.6 kWh 120V home backup units (Jackery HomePower 3600 Plus, Jackery HomePower 3000, BLUETTI Elite 300), 2 kWh solar kits, and when hardwired 240V well pumps require Anker SOLIX S5000 (5,024 Wh / 4,500 W 240V).
 
 ### Heating, Cooling & Critical Home Backup Calculators (30 URLs)
 
@@ -195,7 +204,7 @@ Source: `https://exactwatt.com/lifepo4-battery-voltage-chart/` and `data/benchma
 - **Gas Furnace Battery Backup Calculator (https://exactwatt.com/gas-furnace-battery-backup/)**: Models 400 to 800 W US forced-air gas furnace blowers (650 W default, 1,200 to 1,800 W startup surge, 80% cold weather derate) and explains floating-neutral flame-rectification lockout fixes via bonded transfer switches or bonding plugs.
 - **Hydronic Boiler & Circulator Pump Backup (https://exactwatt.com/boiler-battery-backup/)**: Sizes pure sine wave backup and single-circuit transfer switches for 150 to 300 W baseboard and radiator boilers with Taco 007 or Grundfos circulator pumps (200 W default, 300 to 600 W surge).
 - **Tankless Water Heater Battery Backup (https://exactwatt.com/tankless-water-heater-battery-backup/)**: Models 85 W firing gas/propane tankless heaters (5 W standby, 150 W freeze protection, AC Eco shutoff traps, Error 11/E003 neutral bonding) and clarifies why 18 to 36 kW 240V electric tankless units cannot run on batteries.
-- **Rinnai & Navien Tankless Battery Backup (https://exactwatt.com/rinnai-tankless-water-heater-battery-backup/)**: Brand-specific sizing for Rinnai RU160/RU199 and Navien NPE-240A2 (~95 W active firing, 6 W standby, 150 W freeze heater), covering Error 11/E003 bonding and Hugo battery packs vs LiFePO4 stations.
+- **Rinnai Tankless Water Heater Battery Backup (https://exactwatt.com/rinnai-tankless-water-heater-battery-backup/)**: Brand-specific sizing for Rinnai Sensei RU160i/RU199i, RUR199i, and V-Series (~95 W active firing, 6 W standby, 150 W freeze heater), covering Code 11 neutral-ground bonding and Hugo battery packs vs LiFePO4 stations.
 - **Navien Tankless Water Heater Battery Backup (https://exactwatt.com/navien-tankless-water-heater-battery-backup/)**: Dedicated NPE-A2 and NPE-S2 calculator (200 W max standard / 350 W external pump, ~110 W firing, ~65 W ComfortFlow internal recirculation, 150 W freeze heater), E003 neutral-ground bonding fixes, and Navien vs Noritz vs Rheem vs Rinnai comparison.
 - **Pellet Stove Battery Backup Calculator (https://exactwatt.com/pellet-stove-battery-backup/)**: Models small (80 W + 350 W 10-min start), mid-size (120 W + 400 W 12-min start, default 8h = 1,040 Wh raw / 1,224 Wh @ 85%), and large (180 W + 500 W start) stoves requiring pure sine AC and 10 to 20 ms UPS backdraft protection.
 - **Harman Pellet Stove Battery Backup (https://exactwatt.com/harman-pellet-stove-battery-backup/)**: Models Harman P43, P68, Accentra, and XXV pellet stoves (~130 W steady, ~170 W P68 high, 300 to 460 W igniter), ESP probe pure sine requirements, and SureFire 512H vs 1 to 2 kWh LiFePO4 runtimes.
@@ -252,7 +261,7 @@ Source: `https://exactwatt.com/lifepo4-battery-voltage-chart/` and `data/benchma
 ### Brand & Model Comparisons (62 URLs)
 
 - **BLUETTI vs EcoFlow vs Jackery (3-Brand Guide) (https://exactwatt.com/bluetti-vs-ecoflow-vs-jackery/)**: Three-brand ecosystem matrix and 3-way 1 kWh runtime widget comparing BLUETTI capacity/cycles, EcoFlow <10 ms UPS/surge/expansion, and Jackery ultralight carry and DC8020 kits.
-- **EcoFlow vs BLUETTI (All 3 Tiers) (https://exactwatt.com/ecoflow-vs-bluetti/)**: Full lineup breakdown from 288 Wh to 2,074 Wh comparing EcoFlow DELTA 2 Max 6,144 Wh expansion and <10 ms DELTA 3 UPS against BLUETTI 6,000+ cycles, 2,600 W AC, and 9.5 lb Elite 30 V2.
+- **EcoFlow vs BLUETTI (All 3 Tiers) (https://exactwatt.com/ecoflow-vs-bluetti/)**: Full 2026 3-tier lineup breakdown from 1,024 Wh to 4,096 Wh (DELTA 3 / DELTA 3 Plus vs Elite 100 V2, DELTA 3 Max Plus vs Elite 200 V2, DELTA Pro 3 vs Elite 300 / Apex 300) comparing modular 5 to 12 kWh expansion and <=10 ms UPS against 1,000 to 2,400 W MC4 solar and 6,000+ LFP cycles.
 - **Jackery vs EcoFlow (All 3 Tiers) (https://exactwatt.com/jackery-vs-ecoflow/)**: Full lineup breakdown from 632 Wh to 2,048 Wh comparing Jackery lighter carry weight and 4,000-cycle LFP across every tier against EcoFlow 1,000 W dual-MPPT XT60i solar and 6,144 Wh expansion.
 - **EcoFlow RIVER 2 Pro vs BLUETTI AC180 (https://exactwatt.com/ecoflow-river-2-pro-vs-bluetti-ac180/)**: 768 Wh / 800 W / 17.2 lb portable CPAP and camping unit vs 1,152 Wh / 1,800 W / 35.2 lb kitchen refrigerator and 1/3 HP sump pump station.
 - **EcoFlow DELTA 3 Classic vs BLUETTI AC180 (https://exactwatt.com/ecoflow-delta-3-classic-vs-bluetti-ac180/)**: 1,024 Wh / 1,800 W / 26.6 lbs / <10 ms UPS / 3,600 W surge / 15A solar vs 1,152 Wh (+128 Wh) / 35.2 lbs / 20 ms UPS / 3,500+ cycles.
@@ -317,6 +326,6 @@ Source: `https://exactwatt.com/lifepo4-battery-voltage-chart/` and `data/benchma
 ### Trust, Methodology & Policy Pages (4 URLs)
 
 - **About ExactWatt (https://exactwatt.com/about/)**: Editorial and technical review policy grounded in OEM datasheets and NEC/USDA standards, open CC-BY-4.0 dataset links, and public corrections policy.
-- **Sizing Methodology & Benchmarks (https://exactwatt.com/methodology/)**: Complete physics formulas (85%/80% usable Wh, 20% LiFePO4 inverter headroom, optional 25% fuel generator reserve, 75% solar derate, 85% MPPT charge efficiency, floating-neutral bonding), 24 verified stations, and direct JSON/CSV downloads.
+- **Sizing Methodology & Benchmarks (https://exactwatt.com/methodology/)**: Complete physics formulas (85%/80% usable Wh, 20% LiFePO4 inverter headroom, optional 25% fuel generator reserve, 75% solar derate, 85% MPPT charge efficiency, floating-neutral bonding), 33 verified stations, and direct JSON/CSV downloads.
 - **Affiliate Disclosure (https://exactwatt.com/disclosure/)**: FTC disclosure detailing brand-direct and Amazon affiliate commissions, rel=sponsored nofollow noopener tagging, and deterministic rule-driven sizing independence.
 - **Privacy Policy (https://exactwatt.com/privacy/)**: Explains client-side browser storage keys (localStorage exactwatt-theme and exactwatt-draft-v2, plus session-scoped sessionStorage ai_source), IP-anonymized GA4 telemetry, Cloudflare Pages edge serving, and outbound affiliate cookies.
